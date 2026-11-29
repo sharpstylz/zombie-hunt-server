@@ -687,11 +687,16 @@ $("backHubBtn")?.addEventListener("click", (e) => {
   }
 });
 
+// 3. New Chat Directory: Only Real Players
 function renderNewChatList(query = "") {
   const list = $("quickDirectoryList");
   if (!list) return;
   
-  let roster = window.ZH_CONFIG.TOP_HUNTERS_ROSTER || [];
+  const botHandles = ["VIKRAM_APEX", "SHADOW_QUEEN", "RAVEN_X", "BLAZE_HUNTER", "NIGHT_WOLF", "ZOMBIE_SLAYER", "CYBER_MONK", "VALKYRIE_99", "GHOST_RECON", "KAI_STALKER", "MASON_PRO", "LUNA_99", "BLAKE_AI"];
+  
+  // सिर्फ वो प्लेयर्स जो बॉट लिस्ट में नहीं हैं
+  let roster = (window.ZH_CONFIG.TOP_HUNTERS_ROSTER || []).filter(r => !botHandles.includes(r.handle.toUpperCase()));
+  
   if (query) {
      roster = roster.filter(r => r.handle.toLowerCase().includes(query) || r.name.toLowerCase().includes(query));
   }

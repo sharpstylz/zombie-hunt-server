@@ -167,7 +167,7 @@ function openInspectModal(name, avatarFullSrc, team, isHuman) {
     if (isHuman) {
       followBtn.style.display = "none";
     } else {
-      followBtn.style.display = "block";
+      followBtn.style.display = "none";
       const followedList = JSON.parse(localStorage.getItem("zh_followed_players") || "[]");
       const isFollowed = followedList.includes(name);
       followBtn.textContent = isFollowed ? "✓ FOLLOWING OPERATIVE" : "+ FOLLOW OPERATIVE";

@@ -883,25 +883,6 @@ h1 strong { display: block; color: #d63d2a; font-weight: 400; margin-left: 40px;
   gap: 10px;
 }
 
-.toast {
-  position: fixed;
-  bottom: 25px;
-  left: 50%;
-  transform: translate(-50%, 20px);
-  background: #26322c;
-  color: #fff4d2;
-  padding: 12px 22px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 800;
-  opacity: 0;
-  pointer-events: none;
-  transition: .25s;
-  z-index: 600;
-}
-
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
-
 /* Desktop par action grid hide rakhein */
 .mobile-action-grid {
   display: none;
@@ -1060,4 +1041,28 @@ h1 strong { display: block; color: #d63d2a; font-weight: 400; margin-left: 40px;
   .daily-grid { grid-template-columns: repeat(4, 1fr); gap: 4px; }
   .daily-day-card { padding: 8px 4px; }
   .guide-visual-stage { flex-direction: column; min-height: 260px; padding: 18px; }
+}
+
+
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  background: #18221d;
+  color: #fff3cd;
+  padding: 12px 22px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.25s ease;
+  z-index: 999999 !important; /* 🔥 ये लाइन इसे हमेशा सबसे ऊपर रखेगी */
+}
+
+.toast.show { 
+  opacity: 1; 
+  transform: translate(-50%, 0); 
 }

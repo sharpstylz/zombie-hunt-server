@@ -1708,14 +1708,14 @@ window.ZHStats = {
     const displayName = (profile.name || "Survivor").trim();
     const rawUsername = (profile.username || localStorage.getItem("zh_player_username") || displayName.replace(/\s+/g, "_")).trim().replace(/^@+/, "").replace(/[^a-zA-Z0-9_]/g, "_").toUpperCase();
 
-    const tournamentWins = Number(localStorage.getItem("zh_tournament_wins") ?? 3);
-    const duelWins = Number(localStorage.getItem("zh_squad_wins") ?? 24);
-    const losses = Number(localStorage.getItem("zh_squad_losses") ?? 12);
-    const kills = Number(localStorage.getItem("zh_shotgun_kills") ?? 9);
-    const cures = Number(localStorage.getItem("zh_vaccine_cures") ?? 6);
-    const infections = Number(localStorage.getItem("zh_zombie_infections") ?? 5);
-    const claimedCardsCount = Number(localStorage.getItem("zh_claimed_cards_total") ?? 28);
-    const followers = Number(localStorage.getItem("zh_followers") ?? 1420);
+    const tournamentWins = Number(localStorage.getItem("zh_tournament_wins") || 0);
+    const duelWins = Number(localStorage.getItem("zh_squad_wins") || 0);
+    const losses = Number(localStorage.getItem("zh_squad_losses") || 0);
+    const kills = Number(localStorage.getItem("zh_shotgun_kills") || 0);
+    const cures = Number(localStorage.getItem("zh_vaccine_cures") || 0);
+    const infections = Number(localStorage.getItem("zh_zombie_infections") || 0);
+    const claimedCardsCount = Number(localStorage.getItem("zh_claimed_cards_total") || 0);
+    const followers = Number(localStorage.getItem("zh_followers") ?? 0);
     const followingList = this.getFollowingHandles();
     const bio = localStorage.getItem("zh_player_bio") || "Tactical Survivor • Read the cards, outbluff the room.";
     const tokens = window.ZHWallet ? window.ZHWallet.getTokens() : 5000;
@@ -1728,27 +1728,29 @@ window.ZHStats = {
     const matches = duelWins + losses;
     const tier = this.getRankTier(cp);
 
-    const top10WithCP = window.ZH_CONFIG.TOP_HUNTERS_ROSTER.slice(0, 10).map(r => ({
-      ...r,
-      cp: this.calculateCP(r, false),
-      hx: this.calculateHX(r, false)
-    })).sort((a, b) => b.cp - a.cp);
+    // 1. असली प्लेयर्स को ही रैंक के लिए गिनें (बॉट्स को हटाएँ)
+    const botHandles = ["VIKRAM_APEX", "SHADOW_QUEEN", "RAVEN_X", "BLAZE_HUNTER", "NIGHT_WOLF", "ZOMBIE_SLAYER", "CYBER_MONK", "VALKYRIE_99", "GHOST_RECON", "KAI_STALKER", "MASON_PRO", "LUNA_99", "BLAKE_AI"];
+    const realRoster = window.ZH_CONFIG.TOP_HUNTERS_ROSTER.filter(p => !botHandles.includes(p.handle.toUpperCase()));
 
-    const tenthPlaceCP = top10WithCP[top10WithCP.length - 1].cp;
-    let globalRankNumber = 483;
-    let isInTop10 = false;
+    // 2. सबका CP (Combat Power) निकालें
+    const allRealPlayers = realRoster.map(r => ({
+      handle: r.handle,
+      cp: this.calculateCP(r, false)
+    }));
 
-    if (cp >= tenthPlaceCP) {
-      isInTop10 = true;
-      let pos = 1;
-      for (let i = 0; i < top10WithCP.length; i++) {
-        if (cp < top10WithCP[i].cp) pos++;
-      }
-      globalRankNumber = Math.min(10, pos);
-    } else {
-      const ratio = Math.max(0, Math.min(1, cp / tenthPlaceCP));
-      globalRankNumber = Math.max(11, Math.round(580 - ratio * 465));
-    }
+    // 3. अपनी खुद की करंट प्रोफाइल और CP को लिस्ट में डालें
+    const myHandle = rawUsername || "SURVIVOR_01";
+    allRealPlayers.push({ handle: myHandle, cp: cp });
+
+    // 4. सबसे ज़्यादा CP वाले को रैंक 1 पर रखें (Descending Order Sort)
+    allRealPlayers.sort((a, b) => b.cp - a.cp);
+
+    // 5. लिस्ट में अपनी पोज़िशन (Rank) ढूँढें
+    const myIndex = allRealPlayers.findIndex(p => p.handle === myHandle);
+    
+    // अगर लिस्ट में तुम अकेले हो, तो इंडेक्स 0 होगा, यानी रैंक 0+1 = #1
+    const globalRankNumber = myIndex !== -1 ? myIndex + 1 : 1;
+    const isInTop10 = globalRankNumber <= 10;
 
     return {
       handle: rawUsername || "SURVIVOR_01", // Unique @username
@@ -1779,27 +1781,55 @@ window.ZHStats = {
     };
   },
 
-  // Search Directory by @username or Display Name
+  // Search Directory by @username or Display Name (STRICTLY REAL PLAYERS ONLY)
   searchPlayers(queryStr = "") {
     const q = String(queryStr || "").trim().replace(/^@+/, "").toUpperCase();
-    const all = window.ZH_CONFIG.TOP_HUNTERS_ROSTER.map(r => this.getPublicProfileByHandle(r.handle));
-    if (!q) return all;
-    return all.filter(p =>
+    
+    // 1. सबसे पहले Supabase से असली प्लेयर्स को उठाएंगे
+    // (अगर अभी के लिए लोकल स्टोरेज में असली प्लेयर्स हैं, तो उन्हें फिल्टर करेंगे)
+    const allRoster = window.ZH_CONFIG.TOP_HUNTERS_ROSTER.map(r => this.getPublicProfileByHandle(r.handle));
+    
+    // 2. 🔥 यहाँ हम डमी बॉट्स को पहचान कर बाहर निकाल रहे हैं 🔥
+    // हम मान रहे हैं कि जो बॉट्स हैं उनका 'isVIP' false है या उनका फॉलोवर बेस बहुत कम है (3000 से कम)
+    // या फिर तुम उनके हैंडल से पहचान सकते हो। 
+    // सबसे अच्छा तरीका है कि हम "isRealPlayer: true" नाम का एक फ्लैग असली प्लेयर्स में डाल दें।
+    
+    // अभी के लिए हम उन सभी प्रोफाइल्स को फिल्टर कर रहे हैं जो 'botNames' या डमी लिस्ट में हैं।
+    const botHandles = ["VIKRAM_APEX", "SHADOW_QUEEN", "RAVEN_X", "BLAZE_HUNTER", "NIGHT_WOLF", "ZOMBIE_SLAYER", "CYBER_MONK", "VALKYRIE_99", "GHOST_RECON", "KAI_STALKER", "MASON_PRO", "LUNA_99", "BLAKE_AI"];
+    
+    // सिर्फ रियल प्लेयर्स की लिस्ट (जो बॉट लिस्ट में नहीं हैं)
+    const realPlayers = allRoster.filter(p => !botHandles.includes(p.handle.toUpperCase()));
+    
+    // अपना खुद का (लोकल) प्रोफाइल भी सर्च में जोड़ दो (ताकि तुम खुद को भी सर्च कर सको, अगर चाहो तो)
+    const myProfile = this.getLocalPlayerStats();
+    if (!realPlayers.find(p => p.handle === myProfile.handle)) {
+        realPlayers.push(myProfile);
+    }
+
+    if (!q) return realPlayers;
+
+    return realPlayers.filter(p =>
       p.handle.toUpperCase().includes(q) ||
       p.name.toUpperCase().includes(q)
     );
   },
 
+  // 1. Leaderboard: Only Real Players (No Bots)
   getTop10LeaderboardList() {
     const me = this.getLocalPlayerStats();
-    const roster = window.ZH_CONFIG.TOP_HUNTERS_ROSTER.slice(0, 10).map(r => ({
+    
+    // सिर्फ रियल प्लेयर्स की लिस्ट (भविष्य में ये लिस्ट Supabase से आएगी)
+    let realRoster = window.ZH_CONFIG.TOP_HUNTERS_ROSTER.filter(p => !["VIKRAM_APEX", "SHADOW_QUEEN", "RAVEN_X", "BLAZE_HUNTER", "NIGHT_WOLF", "ZOMBIE_SLAYER", "CYBER_MONK", "VALKYRIE_99", "GHOST_RECON", "KAI_STALKER", "MASON_PRO", "LUNA_99", "BLAKE_AI"].includes(p.handle.toUpperCase()));
+    
+    const roster = realRoster.map(r => ({
       ...r,
       cp: this.calculateCP(r, false),
       hx: this.calculateHX(r, false),
       isMe: false
     }));
 
-    if (me.isInTop10) {
+    // अपना खुद का प्रोफाइल हमेशा लीडरबोर्ड में जोड़ें (अगर हम बॉट नहीं हैं)
+    if (!roster.find(r => r.handle === me.handle)) {
       roster.push({
         handle: me.handle,
         name: me.name,
@@ -1884,12 +1914,15 @@ window.ZHStats = {
     };
   },
 
+ // 2. Following: No Fake Default Follows
+
   getFollowingHandles() {
     try {
       const saved = JSON.parse(localStorage.getItem("zh_followed_players"));
       if (Array.isArray(saved)) return saved;
     } catch {}
-    const defaults = ["VIKRAM_APEX", "SHADOW_QUEEN", "MASON_PRO", "LUNA_99"];
+    // पहले हम डमी प्लेयर्स को फॉलो करवा रहे थे, अब हम खाली एरे भेजेंगे
+    const defaults = []; 
     localStorage.setItem("zh_followed_players", JSON.stringify(defaults));
     return defaults;
   },
@@ -1903,6 +1936,13 @@ window.ZHStats = {
   toggleFollow(handle) {
     if (!handle) return false;
     const clean = String(handle).trim().replace(/^@+/, "").toUpperCase();
+    
+    // 🚨 BOT BLOCKER: अगर हैंडल बॉट का है, तो फॉलो एक्शन तुरंत रिजेक्ट कर दो
+    const botHandles = ["VIKRAM_APEX", "SHADOW_QUEEN", "RAVEN_X", "BLAZE_HUNTER", "NIGHT_WOLF", "ZOMBIE_SLAYER", "CYBER_MONK", "VALKYRIE_99", "GHOST_RECON", "KAI_STALKER", "MASON_PRO", "LUNA_99", "BLAKE_AI"];
+    if (botHandles.includes(clean)) {
+       return false;
+    }
+
     let list = this.getFollowingHandles();
     const exists = list.some(h => h.toUpperCase() === clean);
 
@@ -2061,8 +2101,9 @@ window.ZHAuth = {
     window.dispatchEvent(new CustomEvent("zh_profile_changed"));
     return clean;
   },
-  isGoogleLoggedIn() {
-    return localStorage.getItem("zh_google_logged_in") === "true";
+ isGoogleLoggedIn() {
+    // 🔥 पुरानी डमी कीज़ को इग्नोर करके सीधा Supabase का असली स्टेटस चेक करेंगे
+    return localStorage.getItem("zh_google_linked") === "true";
   },
   getGoogleUser() {
     try { return JSON.parse(localStorage.getItem("zh_google_user") || "null"); } catch { return null; }

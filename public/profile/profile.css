@@ -805,12 +805,26 @@ html, body {
 }
 
 .toast {
-  position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 20px);
-  background: #18221d; color: #fff3cd; padding: 11px 22px; border-radius: 20px;
-  font-size: 12px; font-weight: 800; opacity: 0; pointer-events: none; transition: .25s; z-index: 10000;
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  background: #18221d;
+  color: #fff3cd;
+  padding: 12px 22px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.25s ease;
+  z-index: 999999 !important; /* 🔥 ये लाइन इसे हमेशा सबसे ऊपर रखेगी */
 }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+.toast.show { 
+  opacity: 1; 
+  transform: translate(-50%, 0); 
+}
 /* =========================================================
    STRICT MOBILE RESPONSIVE FIX (NO-SCROLL & PERFECT GRID)
 ========================================================= */

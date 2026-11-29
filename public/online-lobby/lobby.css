@@ -163,9 +163,27 @@ body {
 .btn-cancel { border: 1px solid var(--line); background: white; color: var(--muted); padding: 10px 18px; border-radius: 10px; font-family: "Oswald", sans-serif; font-size: 11px; font-weight: 700; cursor: pointer; }
 .btn-confirm { border: 0; background: #2e7d5b; color: white; padding: 10px 20px; border-radius: 10px; font-family: "Oswald", sans-serif; font-size: 11px; font-weight: 700; cursor: pointer; }
 
-.toast { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 20px); padding: 10px 16px; border-radius: 12px; background: #24221e; color: white; font-size: 9.5px; font-weight: 800; opacity: 0; pointer-events: none; transition: .2s ease; z-index: 200; }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  background: #18221d;
+  color: #fff3cd;
+  padding: 12px 22px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.25s ease;
+  z-index: 999999 !important; /* 🔥 ये लाइन इसे हमेशा सबसे ऊपर रखेगी */
+}
 
+.toast.show { 
+  opacity: 1; 
+  transform: translate(-50%, 0); 
+}
 /* =========================================================
    STRICT MOBILE RESPONSIVE FIX (NO-SCROLL & PERFECT GRID)
 ========================================================= */

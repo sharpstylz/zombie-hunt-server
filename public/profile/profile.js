@@ -238,7 +238,8 @@ function openNetworkModal(mode = "following") {
     displayList = handles.map(h => window.ZHStats.getPublicProfileByHandle(h));
   } else {
     if (heading) heading.textContent = `FOLLOWERS (${activeProfileData.followers.toLocaleString()})`;
-    displayList = roster.slice(0, 8).map(r => window.ZHStats.getPublicProfileByHandle(r.handle));
+    // डमी बॉट्स को फॉलोवर्स में रेंडर होने से रोक दिया (अब ये असली फॉलोवर्स के लिए खाली रहेगा)
+    displayList = []; 
   }
 
   if (displayList.length === 0) {

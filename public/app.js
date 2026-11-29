@@ -183,9 +183,22 @@ function renderHomeSearchResults(query = "") {
     return;
   }
 
-  container.innerHTML = results.map(p => {
+container.innerHTML = results.map(p => {
     const isFollowed = window.ZHStats.isFollowing(p.handle);
     const tickHtml = p.isVIP ? window.ZHIcons.renderVerifiedTickHTML("zh-inline-vip-tick") : "";
+    
+    // 1. चेक करो कि क्या सर्च रिजल्ट वाला प्लेयर तुम खुद हो
+    const me = window.ZHStats.getLocalPlayerStats();
+    const isMe = (p.handle.toUpperCase() === me.handle.toUpperCase());
+
+    // 2. INVITE बटन को हमेशा के लिए हटा दिया गया है
+    // 3. अगर ये तुम्हारी खुद की प्रोफाइल है, तो FOLLOW बटन भी नहीं दिखेगा
+    const actionButtons = isMe ? '' : `
+      <button type="button" data-search-follow="${p.handle}" style="border:1.5px solid ${isFollowed ? 'rgba(24,34,29,0.28)' : '#2e7d5b'};background:${isFollowed ? 'transparent' : '#2e7d5b'};color:${isFollowed ? '#18221d' : '#fff'};padding:6px 12px;border-radius:9px;font-family:'Oswald',sans-serif;font-size:10.5px;font-weight:800;cursor:pointer;">
+        ${isFollowed ? "UNFOLLOW" : "FOLLOW"}
+      </button>
+    `;
+
     return `
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff9ed;border:1.5px solid rgba(24,34,29,0.13);padding:10px 12px;border-radius:15px;">
         <div data-search-profile="${p.handle}" style="display:flex;align-items:center;gap:10px;cursor:pointer;flex:1;min-width:0;">
@@ -197,12 +210,7 @@ function renderHomeSearchResults(query = "") {
         </div>
 
         <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-          <button type="button" data-search-invite="${p.handle}" title="Send Room Invite" style="border:1px solid #d49a1a;background:#fff3cd;color:#18221d;padding:6px 10px;border-radius:9px;font-family:'Oswald',sans-serif;font-size:10.5px;font-weight:800;cursor:pointer;">
-            ⚔️ INVITE
-          </button>
-          <button type="button" data-search-follow="${p.handle}" style="border:1.5px solid ${isFollowed ? 'rgba(24,34,29,0.28)' : '#2e7d5b'};background:${isFollowed ? 'transparent' : '#2e7d5b'};color:${isFollowed ? '#18221d' : '#fff'};padding:6px 12px;border-radius:9px;font-family:'Oswald',sans-serif;font-size:10.5px;font-weight:800;cursor:pointer;">
-            ${isFollowed ? "UNFOLLOW" : "FOLLOW"}
-          </button>
+          ${actionButtons}
         </div>
       </div>
     `;
@@ -226,17 +234,6 @@ function renderHomeSearchResults(query = "") {
     });
   });
 
-  container.querySelectorAll("[data-search-invite]").forEach(btn => {
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const h = btn.dataset.searchInvite;
-      const code = window.ZHNotify.sendRoomInviteToPlayer(h);
-      toast(`ROOM INVITE (${code}) SENT TO @${h.toLowerCase()}!`);
-      setTimeout(() => {
-        window.location.href = `messages/messages.html?to=${encodeURIComponent(h)}`;
-      }, 650);
-    });
-  });
 }
 
 $("openSearchModalBtn")?.addEventListener("click", () => {
@@ -256,7 +253,7 @@ $("closeSearchModalBtn")?.addEventListener("click", () => {
 });
 
 /* ---------------------------------------------------------
-   4. MODE SELECTION & ARENA LAUNCH
+4. MODE SELECTION & ARENA LAUNCH (WITH GUEST LIMITATION)
 --------------------------------------------------------- */
 function updateModeSelectionUI() {
   $("onlineBtn")?.classList.toggle("selected", selectedMode === "online");
@@ -277,13 +274,68 @@ $("botBtn")?.addEventListener("click", () => {
   updateModeSelectionUI();
 });
 
+// 🔥 GUEST MODE CHECKER LOGIC 🔥
+function enforceGuestLimitation() {
+  // 1. पुरानी डमी कीज़ को हमेशा के लिए उड़ा दो
+  localStorage.removeItem("zh_google_logged_in");
+  
+  // 2. सिर्फ असली Supabase लॉगिन को चेक करो
+  const isGoogleLinked = localStorage.getItem("zh_google_linked") === "true";
+  
+  const option8P = document.querySelector('.tier-option-card[data-size="8P"]');
+  const option16P = document.querySelector('.tier-option-card[data-size="16P"]');
+  
+  if (!isGoogleLinked) {
+    // गेस्ट के लिए लॉक
+    if (option8P) {
+      option8P.style.opacity = "0.5";
+      option8P.innerHTML = `<span class="tier-tag" style="color:#d63d2a;">🔒 LOCKED</span><h3>8P CLASH</h3><div class="tier-prize">POOL: <b>8,000</b></div><button type="button" class="tier-launch-btn" style="background:#d63d2a;">LOGIN TO UNLOCK</button>`;
+    }
+    if (option16P) {
+      option16P.style.opacity = "0.5";
+      option16P.innerHTML = `<span class="tier-tag" style="color:#d63d2a;">🔒 LOCKED</span><h3>16P ARENA</h3><div class="tier-prize">POOL: <b>16,000</b></div><button type="button" class="tier-launch-btn" style="background:#d63d2a;">LOGIN TO UNLOCK</button>`;
+    }
+  } else {
+    // असली प्लेयर के लिए अनलॉक
+    if (option8P) {
+      option8P.style.opacity = "1";
+      option8P.innerHTML = `<span class="tier-tag">4 SQUADS</span><h3>8P CLASH</h3><div class="tier-prize">POOL: <b>8,000</b></div><button type="button" class="tier-launch-btn">PLAY →</button>`;
+    }
+    if (option16P) {
+      option16P.style.opacity = "1";
+      option16P.innerHTML = `<span class="tier-tag">4 SQUADS</span><h3>16P ARENA</h3><div class="tier-prize">POOL: <b>16,000</b></div><button type="button" class="tier-launch-btn">PLAY →</button>`;
+    }
+  }
+}
+
 $("arenaBtn")?.addEventListener("click", () => {
   window.ZHSound?.play("lock");
   if (selectedMode === "computer") {
     window.location.href = "computer-lobby/lobby.html";
   } else {
+    enforceGuestLimitation(); // मोडल खुलने से पहले चेक करो
     $("modeSizeModal")?.classList.remove("hidden");
   }
+});
+
+// क्लिक करने पर भी रोक लगानी होगी
+document.querySelectorAll(".tier-option-card").forEach(card => {
+  card.addEventListener("click", () => {
+    const size = card.dataset.size || "16P";
+    const isGoogleLinked = localStorage.getItem("zh_google_linked") === "true";
+    
+    // अगर गेस्ट 8P या 16P पर क्लिक करे, तो उसे टोस्ट दिखाओ
+    if (!isGoogleLinked && (size === "8P" || size === "16P")) {
+      window.ZHSound?.play("error");
+      toast("LOGIN WITH GOOGLE TO UNLOCK 8P & 16P ARENA!");
+      return; 
+    }
+
+    window.ZHSound?.play("lock");
+    localStorage.setItem("zh_preferred_online_mode", size);
+    localStorage.removeItem("zh_custom_room_code");
+    window.location.href = `online-lobby/lobby.html?mode=${size}`;
+  });
 });
 
 $("closeModeSizeModal")?.addEventListener("click", () => $("modeSizeModal")?.classList.add("hidden"));
