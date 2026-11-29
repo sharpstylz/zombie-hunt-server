@@ -21,7 +21,7 @@
   <!-- TOP NAVIGATION BAR -->
   <header class="topbar">
     <button type="button" class="nav-pill-btn" id="backHubBtn">
-      <span>←</span> <b>HOME HUB</b>
+      <span>←</span> <b id="backBtnText">HOME HUB</b>
     </button>
 
     <div class="top-handle-brand">
@@ -30,15 +30,6 @@
     </div>
 
     <div class="top-right-actions">
-      <div class="wallet-pill" id="topWalletBtn" title="Your Bounty Tokens">
-        <img src="../icons/bounty-token.png" alt="Tokens" class="custom-ui-icon" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';">
-        <svg viewBox="0 0 24 24" class="fallback-svg-icon" style="display:none;width:16px;height:16px;">
-          <circle cx="12" cy="12" r="9" fill="#f5c85b" stroke="#b38618" stroke-width="2"/>
-          <path d="M9 9h6l-6 6h6" stroke="#18201c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        </svg>
-        <strong id="headerTokenCount">5,000</strong>
-      </div>
-
       <button type="button" class="nav-pill-btn inbox-btn" id="openInboxPageBtn" title="Direct Messages & Requests">
         <img src="../icons/icon-messages.png" alt="Messages" class="custom-ui-icon" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';">
         <svg viewBox="0 0 24 24" class="fallback-svg-icon" style="display:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;">
@@ -52,20 +43,22 @@
 
   <!-- FULL-PAGE INSTAGRAM-STYLE PROFILE SHELL -->
   <main class="insta-page-shell">
-
     <section class="insta-header-section">
-
-      <!-- LEFT: AVATAR CIRCLE WITH PINNED BOTTOM-RIGHT VERIFIED TICK -->
+      <!-- LEFT: AVATAR CIRCLE & EDIT BUTTON (Desktop) -->
       <div class="insta-avatar-column">
         <div class="insta-avatar-outer" id="instaAvatarCircle">
           <img id="profileMainAvatar" src="avatars/char1.jpg" alt="Profile Avatar">
           <div id="avatarPinnedTickSlot"></div>
         </div>
+        
+        <!-- Desktop Only: Edit Button under Avatar -->
+        <div class="owner-actions-group desktop-only-edit" id="ownerActionsGroupDesktop">
+          <button type="button" class="insta-action-btn primary-edit-btn" id="openEditDrawerBtnDesktop">EDIT PROFILE</button>
+        </div>
       </div>
 
-      <!-- RIGHT: DISPLAY NAME, @USERNAME, 3 COUNTERS, BIO & 2-LINE STATS -->
+      <!-- RIGHT: DISPLAY NAME, WALLET, 3 COUNTERS, BIO & CLEAN STATS -->
       <div class="insta-info-column">
-
         <div class="insta-name-actions-row">
           <div>
             <div class="insta-title-wrap">
@@ -73,20 +66,26 @@
               <span id="nameInlineTickSlot"></span>
               <span class="callsign-pill" id="profileCallsignBadge">BRONZE RECRUIT</span>
             </div>
-            <div id="profileSubUsernameTag" style="font-family:'Oswald',sans-serif;font-size:13px;font-weight:700;color:#2e7d5b;letter-spacing:0.6px;margin-top:2px;">@survivor_01</div>
           </div>
 
-          <!-- OWNER BUTTONS -->
-          <div class="owner-actions-group" id="ownerActionsGroup">
-            <button type="button" class="insta-action-btn primary-edit-btn" id="openEditDrawerBtn">EDIT PROFILE</button>
+          <div class="wallet-pill" id="topWalletBtn" title="Your Bounty Tokens">
+            <img src="../icons/bounty-token.png" alt="Tokens" class="custom-ui-icon" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';">
+            <svg viewBox="0 0 24 24" class="fallback-svg-icon" style="display:none;width:16px;height:16px;">
+              <circle cx="12" cy="12" r="9" fill="#f5c85b" stroke="#b38618" stroke-width="2"/>
+              <path d="M9 9h6l-6 6h6" stroke="#18201c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+            <strong id="headerTokenCount">5,000</strong>
+          </div>
+
+          <!-- Mobile Only: Edit Button aligned with Wallet -->
+          <div class="owner-actions-group mobile-only-edit hidden" id="ownerActionsGroupMobile">
+            <button type="button" class="insta-action-btn primary-edit-btn" id="openEditDrawerBtnMobile">EDIT PROFILE</button>
           </div>
 
           <!-- VISITOR BUTTONS (ON OTHER PLAYERS' PUBLIC PROFILES) -->
           <div class="visitor-actions-group hidden" id="visitorActionsGroup">
             <button type="button" class="insta-action-btn follow-action-btn" id="visitorFollowBtn">FOLLOW</button>
             <button type="button" class="insta-action-btn message-action-btn" id="visitorMessageBtn">MESSAGE</button>
-            <button type="button" class="insta-action-btn store-link-btn" id="visitorInviteRoomBtn">⚔️ INVITE TO ROOM</button>
-            <button type="button" class="insta-action-btn back-my-profile-btn" id="returnMyProfileBtn">MY PROFILE</button>
           </div>
         </div>
 
@@ -96,53 +95,28 @@
             <strong id="bigRankNumber">#483</strong>
             <span>GLOBAL RANK <i>›</i></span>
           </button>
-
           <button type="button" class="counter-box" id="openFollowersModalBtn">
             <strong id="bigFollowersCount">1,420</strong>
             <span>FOLLOWERS</span>
           </button>
-
           <button type="button" class="counter-box" id="openFollowingModalBtn">
             <strong id="bigFollowingCount">4</strong>
             <span>FOLLOWING</span>
           </button>
         </div>
 
-        <!-- BIO & 2-LINE COMPACT TELEMETRY -->
+        <!-- BIO & CLEAN 1-LINE TELEMETRY -->
         <div class="insta-bio-block">
           <p class="bio-paragraph" id="profileBioParagraph">Tactical Survivor • Read the cards, outbluff the room.</p>
-
-          <div class="telemetry-two-lines">
+          <div class="telemetry-two-lines" style="flex-direction: row; align-items: center; flex-wrap: wrap;">
             <div class="telemetry-line">
-              <span class="t-item">
-                <b>CP:</b> <em id="subStatCP">1,450</em>
-              </span>
-              <span class="t-dot">•</span>
-              <span class="t-item">
-                <b>HX:</b> <em id="subStatHX" class="hx-highlight">4.50</em>
-              </span>
-              <span class="t-dot">•</span>
-              <span class="t-item">
-                <b>MATCHES:</b> <em id="subStatMatches">36</em> <small id="subStatWinLoss">(24W / 12L)</small>
-              </span>
-            </div>
-
-            <div class="telemetry-line">
-              <span class="t-item">
-                <b>SHOTGUN KILLS:</b> <em id="subStatKills">9</em>
-              </span>
-              <span class="t-dot">•</span>
-              <span class="t-item">
-                <b>VACCINE CURES:</b> <em id="subStatCures">6</em>
-              </span>
-              <span class="t-dot">•</span>
-              <span class="t-item">
-                <b>BOUNTY:</b> <em id="subStatTokens" class="gold-highlight">5,000 TOKENS</em>
-              </span>
+              <span class="t-item"><b>MATCHES:</b> <em id="subStatMatches">36</em></span><span class="t-dot">•</span>
+              <span class="t-item"><b>SHOTGUN KILLS:</b> <em id="subStatKills">9</em></span><span class="t-dot">•</span>
+              <span class="t-item"><b>VACCINE CURES:</b> <em id="subStatCures">6</em></span><span class="t-dot">•</span>
+              <span class="t-item"><b>BOUNTY:</b> <em id="subStatTokens" class="gold-highlight">5,000 TOKENS</em></span>
             </div>
           </div>
         </div>
-
       </div>
     </section>
 
@@ -190,7 +164,6 @@
         </div>
       </div>
     </section>
-
   </main>
 
   <!-- MODAL 1: TOP-10 GLOBAL HUNTERS LEADERBOARD -->
@@ -201,7 +174,6 @@
       <span class="modal-eyebrow">OFFICIAL STANDINGS • RANKED BY CP & HX</span>
       <h2>TOP 10 APEX HUNTERS</h2>
       <p class="modal-subnote" id="myRankBannerNote">Your Global Rank: #483 • Climb into the Top 10 to get highlighted on the board!</p>
-
       <div class="people-list" id="top10LeaderboardContainer"></div>
     </section>
   </div>
@@ -217,31 +189,32 @@
     </section>
   </div>
 
-  <!-- MODAL 3: EDIT PROFILE -->
+  <!-- 🔥 MODAL 3: EDIT PROFILE (FORCE SETUP FOR FIRST TIME) -->
   <div class="modal hidden" id="editProfileModal">
     <div class="modal-backdrop" id="closeEditModalBackdrop"></div>
     <section class="modal-box wide-modal-box">
       <button type="button" class="modal-close" id="closeEditModalBtn">×</button>
       <span class="modal-eyebrow">OPERATIVE CUSTOMIZATION</span>
-      <h2>EDIT PROFILE & @USERNAME</h2>
+      <h2 id="editProfileMainHeading">EDIT PROFILE & @USERNAME</h2>
 
-      <div class="gender-switch">
-        <button type="button" class="g-btn male-btn selected" id="btnMale">
-          <span class="dot blue"></span> MALE (BLUE GUEST)
+      <!-- 🔥 GENDER SELECTION (REQUIRED) - NO DEFAULT SELECTED -->
+      <div class="gender-switch" id="genderSwitchContainer" style="transition: background-color 0.2s, border 0.2s; border-radius: 12px; padding: 4px;">
+        <button type="button" class="g-btn male-btn" id="btnMale">
+          <span class="dot blue"></span> MALE (BLUE CHAT)
         </button>
         <button type="button" class="g-btn female-btn" id="btnFemale">
-          <span class="dot pink"></span> FEMALE (PINK GUEST)
+          <span class="dot pink"></span> FEMALE (PINK CHAT)
         </button>
       </div>
 
       <div class="edit-fields-row">
         <div class="field-group">
           <label for="usernameInput">UNIQUE @USERNAME (SEARCH ID)</label>
-          <input type="text" id="usernameInput" maxlength="18" placeholder="e.g. seenu_07">
+          <input type="text" id="usernameInput" maxlength="18" placeholder="e.g. user_01">
         </div>
         <div class="field-group">
           <label for="nameInput">DISPLAY NAME</label>
-          <input type="text" id="nameInput" maxlength="18" placeholder="e.g. Seenu Rathore">
+          <input type="text" id="nameInput" maxlength="18" placeholder="e.g. Survivor">
         </div>
       </div>
 
@@ -250,22 +223,18 @@
         <input type="text" id="bioInput" maxlength="95" placeholder="Your tactical bio...">
       </div>
 
-      <!-- ==========================================
-           NEW DYNAMIC GOOGLE AUTH CONTAINER
-      =========================================== -->
+      <!-- GOOGLE AUTH CONTAINER -->
       <div id="dynamicAuthContainer" style="margin-bottom: 15px;">
         
-        <!-- STATE 1: LOGGED OUT -->
         <div id="authLoggedOutState" style="display: flex; flex-direction: column; gap: 8px;">
           <button type="button" id="realGoogleLoginBtn" style="width:100%;padding:11px;border-radius:12px;border:1.5px solid #d1d5db;background:#ffffff;font-family:'Oswald',sans-serif;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 6px rgba(0,0,0,0.05);transition:0.2s;">
             <svg viewBox="0 0 48 48" style="width:18px;height:18px;">
               <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-2.99s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
             </svg>
-            CONTINUE WITH GOOGLE (SIGN IN / SIGN UP)
+            CONTINUE WITH GOOGLE (OPTIONAL)
           </button>
         </div>
 
-        <!-- STATE 2: LOGGED IN -->
         <div id="authLoggedInState" style="display: none; align-items: center; justify-content: space-between; background: #f0fdf4; border: 1.5px solid #22c55e; padding: 10px 14px; border-radius: 12px;">
           <div style="display: flex; align-items: center; gap: 8px; color: #15803d; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 11.5px; letter-spacing: 0.5px;">
             <span style="font-size:14px;">✅</span> GOOGLE ACCOUNT LINKED
@@ -274,8 +243,8 @@
             LOGOUT
           </button>
         </div>
-
       </div>
+
       <div class="avatars-header">
         <span>SELECT CHARACTER AVATAR (17 FREE)</span>
         <small id="avatarLockHint">Sign in with Google to unlock</small>
@@ -283,31 +252,30 @@
 
       <div class="avatars-grid" id="avatarsGrid"></div>
 
-      <button type="button" class="save-profile-btn" id="saveProfileBtn">SAVE CHANGES</button>
+      <button type="button" class="save-profile-btn" id="saveProfileBtn">SAVE PROFILE</button>
     </section>
   </div>
 
   <div class="toast" id="toast"></div>
   <script src="profile.js"></script>
-<!-- ==========================================
+
+  <!-- ==========================================
        ULTIMATE AUTH & 14-DAY USERNAME LOGIC
   =========================================== -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       setTimeout(async () => {
-        // 1. Get UI Elements
         const loggedOutState = document.getElementById("authLoggedOutState");
         const loggedInState = document.getElementById("authLoggedInState");
         const loginBtn = document.getElementById("realGoogleLoginBtn");
         const logoutBtn = document.getElementById("realLogoutBtn");
         
-        // 2. Check REAL Supabase Session
         const { data: { session } } = await window.ZHSupabase.client.auth.getSession();
 
         function lockAvatars(isLocked) {
           const avatars = document.querySelectorAll(".avatar-option");
           avatars.forEach((opt, index) => {
-            if (index >= 3) { // Lock all except first 3
+            if (index >= 3) {
               if (isLocked) {
                 opt.classList.add("locked");
                 opt.style.opacity = "0.4";
@@ -321,18 +289,16 @@
           });
         }
 
-        // 3. Apply State
         if (session) {
           loggedOutState.style.display = "none";
           loggedInState.style.display = "flex";
-          lockAvatars(false); // Unlock
+          lockAvatars(false); 
         } else {
           loggedOutState.style.display = "flex";
           loggedInState.style.display = "none";
-          lockAvatars(true); // Lock
+          lockAvatars(true); 
         }
 
-        // 4. REAL Login Action
         if(loginBtn) {
           loginBtn.onclick = async (e) => {
             e.preventDefault();
@@ -345,7 +311,6 @@
           };
         }
 
-        // 5. REAL Logout Action
         if(logoutBtn) {
           logoutBtn.onclick = async (e) => {
             e.preventDefault();
@@ -355,14 +320,11 @@
           };
         }
 
-        // ==========================================
         // 14-DAY USERNAME COOLDOWN LOGIC
-        // ==========================================
         const saveBtn = document.getElementById("saveProfileBtn");
         const usernameInput = document.getElementById("usernameInput");
         
         if(saveBtn && usernameInput && window.ZHStats) {
-          // Store old save function if it exists
           const oldSaveClick = saveBtn.onclick; 
           
           saveBtn.onclick = (e) => {
@@ -371,46 +333,35 @@
             const oldUsername = currentStats.handle;
 
             // Only check rule if they are actually changing the @username
-            if (newUsername !== "" && newUsername !== oldUsername) {
-              
-              // Get history from local storage
+            if (newUsername !== "" && newUsername !== oldUsername.toLowerCase()) {
               let history = JSON.parse(localStorage.getItem("zh_username_history") || "[]");
               const now = Date.now();
               const fourteenDaysMs = 14 * 24 * 60 * 60 * 1000;
-              
-              // Filter out changes older than 14 days
               history = history.filter(time => (now - time) < fourteenDaysMs);
 
               if (history.length >= 2) {
-                // Rule Broken: Already changed 2 times in 14 days
                 e.preventDefault();
-                e.stopImmediatePropagation(); // Stop profile from saving
+                e.stopImmediatePropagation();
                 window.ZHSound?.play("error");
                 
-                // Calculate days left until the oldest change expires
                 const timePassed = now - history[0];
                 const daysLeft = Math.ceil((fourteenDaysMs - timePassed) / (24 * 60 * 60 * 1000));
                 
                 alert(`SECURITY RESTRICTION:\nYou can only change your @username 2 times every 14 days.\n\nPlease wait ${daysLeft} more days before changing it again. (You can still change your Display Name)`);
-                
-                // Revert input field
                 usernameInput.value = oldUsername; 
                 return false; 
               } else {
-                // Allowed: Save the timestamp of this change
                 history.push(now);
                 localStorage.setItem("zh_username_history", JSON.stringify(history));
               }
             }
 
-            // Let the original save function run (or your default logic)
             if(typeof oldSaveClick === "function") {
                oldSaveClick.call(saveBtn, e);
             }
           };
         }
-
-      }, 300); // 300ms delay to ensure dummy code is overridden
+      }, 300);
     });
   </script>
 </body>

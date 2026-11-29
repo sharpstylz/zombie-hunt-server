@@ -22,16 +22,18 @@
   <div class="bg-orb orb-three"></div>
   <div class="grain"></div>
 
-  <!-- TOP BAR -->
-  <header class="topbar">
-    <div class="game-title">
+ <!-- TOP BAR -->
+  <header class="topbar" style="position: relative;">
+    <button type="button" class="header-leave-btn" id="leaveBottomBtn" title="Leave to Lobby">
+      <span>🚪</span> LEAVE
+    </button>
+
+    <div class="game-title" style="position: absolute; left: 50%; transform: translateX(-50%);">
       <span>ZOMBIE</span> <strong>HUNT</strong>
     </div>
 
-    <div style="display:flex;align-items:center;gap:10px;">
-      <button type="button" id="toggleIntelDrawerBtn" style="border:1px solid rgba(48,75,92,0.25);background:#fff;padding:6px 12px;border-radius:10px;font-family:'Oswald',sans-serif;font-size:11px;font-weight:700;cursor:pointer;">
-        📡 ENEMY SECTORS & INTEL (<span id="intelCount">0</span>)
-      </button>
+    <!-- RIGHT: ROUND -->
+    <div style="display:flex; align-items:center; gap:10px; margin-left: auto;">
       <div class="round-box">
         <small>NEXT</small>
         <strong id="nextRound">2</strong>
@@ -52,17 +54,25 @@
 
   <!-- SQUAD-FIRST MAIN VIEW (YOUR 4 TEAMMATES + LARGE SQUAD COMMS) -->
   <main class="room-layout" style="grid-template-columns: 1.05fr 1.35fr;">
-    <!-- LEFT: YOUR 4 SQUAD MEMBERS -->
+   <!-- LEFT: YOUR 4 SQUAD MEMBERS -->
     <section class="team-panel">
       <div class="panel-heading-row">
         <div>
-          <small>YOUR PRIVATE SQUAD (ISOLATED COMMS)</small>
+          <small>YOUR PRIVATE SQUAD</small>
           <h2 id="teamName">TEAM B</h2>
         </div>
-        <span class="live-dot" id="squadStatusDot">● <b id="onlineCount">4</b>/4 ALIVE</span>
+        
+        <!-- 🔥 ENEMY SECTORS BUTTON MOVED HERE 🔥 -->
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="live-dot" id="squadStatusDot">● <b id="onlineCount">4</b>/4 ALIVE</span>
+          <button type="button" id="toggleIntelDrawerBtn" class="compact-enemy-btn">
+            📡 SECTORS (<span id="intelCount">0</span>)
+          </button>
+        </div>
       </div>
-
-      <div class="team-grid" id="teamGrid" style="grid-template-columns:1fr;gap:10px;"></div>
+      
+      <!-- Team Grid ... (बीच का कोड वैसा ही रहेगा) ... -->
+      <div class="team-grid" id="teamGrid" style="grid-template-columns:1fr 1fr;gap:10px;"></div>
 
       <div class="round-summary" style="margin-top:auto;">
         <span>PREPARING FOR</span>
@@ -70,14 +80,15 @@
       </div>
     </section>
 
-    <!-- RIGHT: LARGE SQUAD RADIO & TACTICAL CHAT (YOUR TEAM ONLY) -->
+    <!-- RIGHT: TACTICAL CHAT (TEXT ONLY) -->
     <aside class="chat-panel">
       <div class="panel-heading-row">
         <div>
-          <small>ENCRYPTED SQUAD CHANNEL (ONLY VISIBLE TO YOUR 4-MEMBER TEAM)</small>
-          <h2>SQUAD RADIO & VOICE COMMS</h2>
+          <!-- 🔥 TEXT CHANGED TO MATCH BOT GAME 🔥 -->
+          <small>ENCRYPTED SQUAD CHANNEL (AI BOTS CAN READ & RESPOND)</small>
+          <h2>SQUAD TACTICAL CHAT</h2>
         </div>
-        <span class="live-status">🎙️ TEAM ONLY</span>
+        <span class="live-status" style="color: var(--blue-dark); font-size: 9px; font-weight: 800;">💬 TEXT ONLY</span>
       </div>
 
       <div class="chat-messages" id="chatMessages"></div>
@@ -96,14 +107,12 @@
       <span id="footerStatusText">TACTICAL RECON IN PROGRESS...</span>
     </div>
 
-    <div class="footer-buttons">
+   <div class="footer-buttons">
       <label class="auto-ready-wrap" for="autoReadyToggle" title="Toggle Auto-Ready to skip 60s timer">
         <input type="checkbox" id="autoReadyToggle">
         <span class="toggle-slider"></span>
         <span class="toggle-label">AUTO READY</span>
       </label>
-
-      <button id="leaveBottomBtn" class="leave-room-btn" type="button">EXIT TO LOBBY</button>
 
       <button id="actionBtn" class="deploy-btn" type="button" disabled>
         <span id="actionBtnText">WAIT (3s)</span>
@@ -180,6 +189,21 @@
         <span>RETURN TO LOBBY</span>
         <b>→</b>
       </button>
+    </section>
+  </div>
+
+<!-- 🔥 MODAL: LEAVE CONFIRMATION (BOT ROOM) 🔥 -->
+  <div class="modal hidden" id="leaveConfirmModal">
+    <div class="modal-backdrop" id="closeLeaveBackdrop"></div>
+    <section class="modal-box" style="max-width: 320px; text-align: center; padding: 24px; background: var(--cream-soft); border: 1px solid var(--box-blue-border); border-radius: 20px; box-shadow: 0 25px 60px rgba(36, 50, 58, 0.28);">
+      <div style="font-size: 42px; margin-bottom: 8px;">🚪</div>
+      <h2 style="font-family: 'Oswald', sans-serif; font-size: 22px; color: var(--red-text); margin-bottom: 4px;">ABANDON SQUAD?</h2>
+      <p style="font-size: 11.5px; color: var(--muted); margin-bottom: 20px; line-height: 1.4;">Are you sure you want to leave the war room? You will be returned to the lobby.</p>
+      
+      <div style="display: flex; gap: 10px;">
+        <button type="button" id="cancelLeaveBtn" style="flex: 1; border: 1px solid var(--box-blue-border); background: white; color: var(--ink); font-family: 'Oswald', sans-serif; font-size: 11px; font-weight: 700; border-radius: 10px; cursor: pointer; padding: 10px; transition: 0.2s;">CANCEL</button>
+        <button type="button" id="confirmLeaveBtn" style="flex: 1; background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); font-family: 'Oswald', sans-serif; font-size: 11px; font-weight: 700; border-radius: 10px; cursor: pointer; padding: 10px; transition: 0.2s;">YES, LEAVE</button>
+      </div>
     </section>
   </div>
 

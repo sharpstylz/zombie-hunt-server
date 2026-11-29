@@ -902,74 +902,160 @@ h1 strong { display: block; color: #d63d2a; font-weight: 400; margin-left: 40px;
 
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-/* =========================================================
-   STRICT MOBILE RESPONSIVE FIX (NO-WRAP & NO-SCROLL)
-========================================================= */
-@media (max-width: 900px) {
-  html, body {
-    height: 100dvh;
-    overflow: hidden;
-    overscroll-behavior-y: none;
-  }
+/* Desktop par action grid hide rakhein */
+.mobile-action-grid {
+  display: none;
+}
 
-  .topbar {
-    padding: 5px 2vw;
-    min-height: 55px;
-    flex-wrap: nowrap;
-  }
+/* =========================================================
+   STRICT MOBILE RESPONSIVE FIX (PERFECT VERTICAL STACK)
+========================================================= */
+
+/* Desktop par action grid ko hide rakhein */
+.mobile-action-grid {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  html, body { height: auto; overflow-y: auto; overflow-x: hidden; }
+
+  /* 1. TOP NAVBAR */
+  .topbar { padding: 8px 4vw; min-height: 60px; flex-wrap: nowrap; }
   .brand { gap: 6px; }
   .brand-mark { width: 32px; height: 32px; border-radius: 8px; }
   .brand-name { font-size: 18px; line-height: 18px; }
   .brand-sub { font-size: 6px; letter-spacing: 1px; }
   
-  .top-hub-actions { gap: 4px; flex-wrap: nowrap; }
-  .wallet-pill { padding: 4px 6px; font-size: 11px; }
-  .wallet-plus-btn { padding: 2px 6px; font-size: 9px; }
-  .hub-icon-btn { padding: 5px 8px; font-size: 9px; gap: 4px; }
-  .hub-icon-btn span { display: none; }
+  /* Mobile me desktop wale buttons chhipayenge */
+  .desktop-nav-btn { display: none !important; }
   
+  .wallet-pill { margin-left: auto; margin-right: 10px; font-size: 11px; padding: 4px 8px; }
+  .wallet-plus-btn { padding: 2px 6px; font-size: 9px; }
   .profile-btn { padding: 3px 8px 3px 3px; gap: 4px; }
   .profile-btn .avatar { width: 26px; height: 26px; }
   .profile-name-home { max-width: 60px; font-size: 11px; }
 
+  /* 2. HOME CONTAINER & MAGIC FLEXBOX */
   .home {
-    grid-template-columns: 1fr;
-    padding: 10px 4vw 80px; 
-    height: calc(100dvh - 55px);
-    gap: 8px;
-    align-content: start;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 15px 5vw 40px !important; 
+    gap: 12px !important;
+    height: auto !important;
   }
   
-  .hero { max-width: 100%; text-align: center; }
-  .eyebrow { font-size: 8px; padding: 4px 10px; margin: 0 auto 8px; }
-  h1 { font-size: 44px; margin: 0 0 8px; text-align: center; }
+  /* MAGIC: is se .hero ke saare bache hue elements free hoke stack ho jayenge */
+  .hero { display: contents; }
+  .eyebrow { display: none; }
+
+  /* 3. REORDERING ELEMENTS (Ekdum tumhari image ki tarah vertical set) */
+  .micro {
+    order: 1;
+    background: rgba(25, 38, 32, 0.08);
+    padding: 12px;
+    border-radius: 18px;
+    font-size: 10px;
+    width: 100%;
+    text-align: center;
+    margin: 0;
+    position: relative !important;
+    bottom: auto !important;
+  }
+  
+  h1 { order: 2; font-size: 60px; margin: 0 0 5px; text-align: center; width: 100%; }
   h1 strong { margin-left: 0; display: inline-block; }
-  .hero-copy { font-size: 12px; margin: 0 auto 12px; max-width: 95%; }
-  
-  .mode-grid { width: 100%; gap: 6px; display: flex; flex-direction: row; }
-  .mode-card { flex: 1; padding: 10px 8px; min-height: 70px; gap: 6px; grid-template-columns: 30px 1fr 10px; border-radius: 12px; }
-  .mode-icon { width: 30px; height: 30px; border-radius: 8px; }
-  .mode-text h2 { font-size: 11px; margin: 1px 0; }
-  .mode-text p { font-size: 8px; }
-  .mode-text small { font-size: 6.5px; }
-  .mode-arrow { font-size: 14px; }
+  .hero-copy { order: 3; font-size: 13px; text-align: center; width: 100%; margin: 0 0 10px; }
 
-  .scene { min-height: auto; max-height: 30vh; margin-top: 10px; transform: scale(0.85); transform-origin: top center; }
-  .scene-card { margin: 0 auto; }
-
-  .arena-btn {
-    position: fixed;
-    bottom: 20px;
-    left: 5vw;
-    width: 90vw;
-    margin-top: 0;
-    padding: 12px 20px;
-    font-size: 16px;
-    z-index: 100;
+ /* 4. MOBILE 4 SQUARE BUTTONS (WITH 3D SHADOWS & HOVER EFFECTS) */
+  .mobile-action-grid {
+    display: flex;
+    order: 4;
+    justify-content: space-between;
+    width: 100%;
+    gap: 10px;
   }
   
-  .micro { position: fixed; bottom: 4px; left: 0; width: 100%; font-size: 8px; margin: 0; }
-  
+  .mobile-action-btn {
+    flex: 1;
+    aspect-ratio: 1 / 0.8;
+    background: #faf3df;
+    border: 2px solid rgba(24, 34, 29, 0.16);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* 3D उठा हुआ शैडो इफ़ेक्ट */
+    box-shadow: 0 4px 0 #d7cdb9, 0 10px 20px rgba(0, 0, 0, 0.12); 
+    cursor: pointer;
+    transition: all 0.2s ease; /* स्मूथ एनिमेशन के लिए */
+  }
+/* होवर करने पर बैकग्राउंड ब्लैक और थोड़ा ऊपर उठना */
+  .mobile-action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #d7cdb9, 0 14px 24px rgba(0, 0, 0, 0.15);
+    background: #192620; /* डार्क/ब्लैक बैकग्राउंड */
+    border-color: #192620;
+  }
+
+  /* होवर पर सर्च वाले SVG आइकन को डार्क बैकग्राउंड पर येलो (गोल्डन) करना */
+  .mobile-action-btn:hover svg {
+    stroke: #f5c85b;
+  }
+
+  /* क्लिक (टैप) करने पर असली बटन की तरह नीचे दबना और ब्लैक ही रहना */
+  .mobile-action-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #d7cdb9, 0 4px 8px rgba(0, 0, 0, 0.1);
+    background: #192620; 
+    border-color: #192620;
+  }
+
+  /* क्लिक करते वक्त भी सर्च आइकन येलो रहे */
+  .mobile-action-btn:active svg {
+    stroke: #f5c85b;
+  }
+
+  /* आइकंस का साइज़ 24px से बढ़ाकर 34px कर दिया (मीडियम-लार्ज) */
+  .mobile-action-btn img { width: 34px; height: 34px; object-fit: contain; }
+  .mobile-action-btn svg { width: 34px; height: 34px; fill: none; stroke: #18201c; stroke-width: 2; }
+
+  /* 5. ARENA BOARD (SCENE) */
+  .scene {
+    order: 5;
+    width: 100%;
+    min-height: auto;
+    max-height: none;
+    margin: 5px 0;
+    transform: none; 
+  }
+  .scene-card { width: 100%; margin: 0; transform: none !important; padding: 12px; }
+  .table { height: 210px; } 
+
+  /* 6. MODE CARDS (2 Column) */
+  .mode-grid { order: 6; display: flex; flex-direction: row; width: 100%; gap: 10px; }
+  .mode-card {
+    flex: 1; padding: 12px 10px; grid-template-columns: 1fr; 
+    text-align: left; align-items: start; min-height: 100px; gap: 6px; border-radius: 16px;
+  }
+  .mode-icon { width: 34px; height: 34px; margin-bottom: 4px; border-radius: 10px; }
+  .mode-text h2 { font-size: 13px; margin: 2px 0; }
+  .mode-text p { font-size: 9px; line-height: 1.3; }
+  .mode-text small { font-size: 7px; }
+  .mode-arrow { position: absolute; right: 12px; bottom: 12px; font-size: 16px; }
+
+  /* 7. ENTER ARENA BUTTON */
+  .arena-btn {
+    order: 7;
+    position: relative; /* Mobile me fixed nahi rakha */
+    width: 100%;
+    left: auto;
+    bottom: auto;
+    padding: 15px 20px;
+    font-size: 16px;
+    margin: 10px 0;
+  }
+
+  /* Others (Modals, etc) */
   .tier-cards-grid { grid-template-columns: 1fr; }
   .daily-grid { grid-template-columns: repeat(4, 1fr); gap: 4px; }
   .daily-day-card { padding: 8px 4px; }

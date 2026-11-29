@@ -54,7 +54,7 @@ body {
 .mini-status { font-size: 7.5px; font-weight: 800; color: #378b6e; display: flex; align-items: center; gap: 4px; }
 .pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: #e95c54; }
 
-.lobby-page { width: min(96vw, 1100px); margin: auto; padding: 20px 8px 45px; position: relative; z-index: 2; display: flex; flex-direction: column; gap: 14px; }
+.lobby-page { width: min(96vw, 1500px); margin: auto; padding: 20px 8px 45px; position: relative; z-index: 2; display: flex; flex-direction: column; gap: 14px; }
 .intro-row { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
 .eyebrow { display: flex; align-items: center; gap: 7px; font-size: 9px; font-weight: 800; letter-spacing: 1.6px; opacity: .65; }
 .eyebrow span:first-child { width: 18px; height: 2px; border-radius: 2px; background: #e95c54; }
@@ -106,17 +106,17 @@ body {
 .squad-counter { font-size: 8.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: rgba(0,0,0,0.06); }
 
 .squad-roster { display: flex; flex-direction: column; gap: 7px; }
-.roster-card { position: relative; display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 11px; background: rgba(255, 255, 255, 0.78); border: 1px solid var(--line); cursor: pointer; transition: 0.15s ease; }
+.roster-card { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; background: rgba(255, 255, 255, 0.78); border: 1px solid var(--line); cursor: pointer; transition: 0.15s ease; }
 .roster-card:hover { background: white; transform: translateX(3px); }
 .roster-card.you-card { background: white; border: 1.5px solid #2e7d5b; box-shadow: 0 4px 14px rgba(46, 125, 91, 0.22); }
-.roster-avatar { width: 32px; height: 32px; border-radius: 50%; overflow: hidden; flex-shrink: 0; border: 1.5px solid rgba(245,200,91,.8); background: #24221e; }
+.roster-avatar { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; flex-shrink: 0; border: 1.5px solid rgba(245,200,91,.8); background: #24221e; }
 .roster-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .roster-info { min-width: 0; flex: 1; }
 .roster-info strong { display: block; font-family: "Oswald", sans-serif; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .roster-info small { display: block; font-size: 7.5px; font-weight: 700; color: var(--muted); }
 .roster-right-icon { font-size: 10px; opacity: 0.45; }
 
-.empty-slot { min-height: 46px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px dashed rgba(45, 40, 33, 0.28); border-radius: 11px; background: rgba(247, 239, 223, 0.45); cursor: pointer; transition: .15s; }
+.empty-slot { min-height: 74px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1.5px dashed rgba(45, 40, 33, 0.28); border-radius: 12px; background: rgba(247, 239, 223, 0.45); cursor: pointer; transition: .15s; }
 .empty-slot:hover { background: rgba(255,255,255,0.7); border-color: #2e7d5b; }
 .empty-slot span { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: rgba(36, 34, 30, 0.08); font-size: 13px; }
 .empty-slot small { font-size: 7.5px; font-weight: 800; letter-spacing: .8px; opacity: .65; }
@@ -206,6 +206,47 @@ body {
   .mode-banner { min-height: 48px; padding: 6px 10px; }
   .mode-icon { width: 28px; height: 28px; font-size: 14px; }
   .mode-info strong { font-size: 11px; }
+
+
+/* 🔥 FIX: Token Pill & Mode Banner Dynamic Fit 🔥 */
+  .mode-banner { 
+    flex-wrap: nowrap !important; /* पिल को नीचे गिरने से रोकेगा */
+    padding: 8px 10px !important;
+    gap: 6px !important;
+  }
+  
+  /* लेफ्ट साइड के टेक्स्ट को सिकुड़ने की परमिशन दी */
+  .mode-banner > div:first-child {
+    flex: 1;
+    min-width: 0; 
+  }
+  
+  /* अगर स्क्रीन बहुत छोटी हो, तो टेक्स्ट बाहर निकलने की बजाय '...' हो जाएगा */
+  .mode-info small, .mode-info strong {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+  }
+
+  /* टोकन पिल को स्क्रीन के हिसाब से कॉम्पैक्ट बनाया */
+  .mode-banner .stat-pill { 
+    margin: 0 !important;
+    padding: 4px 8px !important;
+    border-radius: 14px !important;
+    gap: 4px !important;
+    flex-shrink: 0; /* पिल को पिचकने से बचाएगा */
+    height: fit-content;
+  }
+  
+  .mode-banner .stat-pill img { 
+    width: 16px !important; 
+    height: 16px !important; 
+  }
+  
+  .mode-banner .stat-pill strong { 
+    font-size: 13px !important; 
+  }
 
   /* Perfect 2x2 Grid for Mobile */
   .squads-grid { 

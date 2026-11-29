@@ -24,11 +24,11 @@
   <div class="bg-orb orb-two"></div>
   <div class="bg-orb orb-three"></div>
 
-  <!-- TOPBAR -->
+<!-- TOPBAR -->
   <header class="topbar">
-    <button class="back-btn" id="leaveGameBtn" type="button">
-      <span>←</span>
-      <b>LOBBY</b>
+    <!-- NEW HEADER LEAVE BUTTON -->
+    <button class="header-leave-btn" id="promptLeaveBtn" type="button">
+      <span>🚪</span> LEAVE MATCH
     </button>
 
     <div class="squad-brand">
@@ -40,15 +40,6 @@
     </div>
 
     <div style="display:flex;align-items:center;gap:8px;">
-      <button type="button" id="squadMicBtn" style="border:1px solid var(--line);background:#fff;padding:6px 12px;border-radius:14px;font-family:'Oswald',sans-serif;font-size:10.5px;font-weight:700;cursor:pointer;">
-        🎙️ SQUAD MIC OFF
-      </button>
-      <button type="button" id="squadSpeakerBtn" style="border:1px solid var(--line);background:#fff;padding:6px 10px;border-radius:14px;font-family:'Oswald',sans-serif;font-size:10.5px;font-weight:700;cursor:pointer;">
-        🔊 AUDIO ON
-      </button>
-      <button type="button" id="openEnemySectorsBtn" style="border:1px solid var(--line);background:#24221e;color:#f5c85b;padding:6px 12px;border-radius:14px;font-family:'Oswald',sans-serif;font-size:10.5px;font-weight:700;cursor:pointer;">
-        📡 ENEMY SECTORS
-      </button>
       <div class="round-indicator">
         <small id="roundLabel">ROUND 2</small>
         <strong id="nextRound">2</strong>
@@ -69,6 +60,7 @@
     </div>
 
     <section class="room-columns" style="grid-template-columns: 1fr 1.35fr;">
+
       <!-- LEFT: YOUR 4-PLAYER REAL SQUAD -->
       <div class="panel-box">
         <div class="panel-header">
@@ -81,29 +73,38 @@
 
         <div class="team-grid" id="teamGrid"></div>
 
-        <div class="auto-ready-box">
-          <div class="auto-ready-info">
-            <strong>AUTO-DEPLOY TO ARENA</strong>
-            <small>Automatically ready up after 3s cooldown</small>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="autoReadyToggle">
-            <span class="slider"></span>
-          </label>
+        <!-- सेपरेशन लाइन और एनिमी सेक्टर्स बटन -->
+        <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line);">
+          <button type="button" id="openEnemySectorsBtn" class="enemy-sectors-panel-btn">
+            📡 VIEW ENEMY SECTORS & STANDINGS
+          </button>
         </div>
       </div>
 
       <!-- RIGHT: LARGE ENCRYPTED SQUAD CHAT & VOICE COMMS -->
       <div class="panel-box chat-section">
-        <div class="panel-header">
+     <div class="panel-header" style="align-items: center;">
           <div>
-            <span class="panel-eyebrow">ENCRYPTED SQUAD CHANNEL (HIDDEN FROM OTHER TEAMS)</span>
-            <h2>SQUAD TACTICAL CHAT & VOICE</h2>
+            <span class="panel-eyebrow">ENCRYPTED SQUAD CHANNEL</span>
+            <h2>SQUAD TACTICAL CHAT</h2>
           </div>
-          <span class="live-status">● TEAM ONLY</span>
+          
+          <!-- 🔥 NEW VOICE MENU (TOP RIGHT) 🔥 -->
+          <div style="display: flex; align-items: center; gap: 8px; position: relative;">
+            <span class="live-status">● TEAM ONLY</span>
+            
+            <button type="button" id="voiceMenuBtn" class="compact-voice-btn">
+              🎧 VOICE
+            </button>
+            
+            <!-- Voice Dropdown Options -->
+            <div id="voiceDropdown" class="voice-settings-drop hidden">
+              <button type="button" id="squadMicBtn" class="voice-drop-item">🎙️ MIC OFF</button>
+              <button type="button" id="squadSpeakerBtn" class="voice-drop-item">🔊 AUDIO ON</button>
+            </div>
+          </div>
         </div>
-
-        <div class="chat-messages" id="chatMessages" style="height:260px;"></div>
+        <div class="chat-messages" id="chatMessages" style="height:400px;"></div>
 
         <form class="chat-input-row" id="chatForm">
           <input type="text" id="chatInput" placeholder="Tell your squad who is Zombie or plan next move..." maxlength="150" autocomplete="off" required>
@@ -112,13 +113,24 @@
       </div>
     </section>
 
-    <footer class="room-footer">
-      <button class="leave-btn-left" id="leaveBottomBtn" type="button">LEAVE MATCH</button>
+   <footer class="room-bottom-wrap">
 
-      <div class="footer-btn-row">
-        <button class="action-btn-green" id="actionBtn" type="button" disabled>
-          <span id="actionBtnText">WAIT (3s)</span>
-        </button>
+     <!-- MAIN FOOTER -->
+      <div class="room-footer">
+        <div class="footer-btn-row">
+          <!-- COMPACT AUTO-READY PILL -->
+          <label class="auto-ready-pill auto-ready-box" title="Auto-Deploy to Arena">
+            <span class="pill-icon">⚡ AUTO</span>
+            <div class="switch">
+              <input type="checkbox" id="autoReadyToggle">
+              <span class="slider"></span>
+            </div>
+          </label>
+          
+          <button class="action-btn-green" id="actionBtn" type="button" disabled>
+            <span id="actionBtnText">WAIT (3s)</span>
+          </button>
+        </div>
       </div>
     </footer>
   </main>
@@ -228,7 +240,20 @@
       <button type="button" id="roomFollowPlayerBtn" class="action-btn-green" style="width:100%;margin-top:12px;">+ FOLLOW OPERATIVE</button>
     </section>
   </div>
-
+<!-- MODAL: LEAVE CONFIRMATION -->
+  <div class="modal hidden" id="leaveConfirmModal">
+    <div class="modal-backdrop" id="closeLeaveBackdrop"></div>
+    <section class="modal-box" style="max-width: 320px; text-align: center; padding: 24px;">
+      <div style="font-size: 42px; margin-bottom: 8px;">🚪</div>
+      <h2 style="font-family: 'Oswald', sans-serif; font-size: 22px; color: var(--red); margin-bottom: 4px;">ABANDON SQUAD?</h2>
+      <p style="font-size: 11.5px; color: var(--muted); margin-bottom: 20px; line-height: 1.4;">Are you sure you want to leave the war room? You will be disconnected from your squad and returned to the lobby.</p>
+      
+      <div style="display: flex; gap: 10px;">
+        <button type="button" id="cancelLeaveBtn" style="flex: 1; border: 1px solid var(--line); background: white; color: var(--ink); font-family: 'Oswald', sans-serif; font-size: 11px; font-weight: 700; border-radius: 10px; cursor: pointer; padding: 10px; transition: 0.2s;">CANCEL</button>
+        <button type="button" id="confirmLeaveBtn" style="flex: 1; background: var(--red); color: white; border: 0; font-family: 'Oswald', sans-serif; font-size: 11px; font-weight: 700; border-radius: 10px; cursor: pointer; padding: 10px; box-shadow: 0 4px 12px rgba(233, 92, 84, 0.3); transition: 0.2s;">YES, LEAVE</button>
+      </div>
+    </section>
+  </div>
   <div class="toast" id="toast"></div>
   <script src="team-room.js"></script>
 </body>

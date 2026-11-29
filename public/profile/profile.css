@@ -125,10 +125,15 @@ html, body {
 
 .insta-avatar-column {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
 }
 
-/* AVATAR CIRCLE WITH PINNED BOTTOM-RIGHT VERIFIED ROSETTE */
+.desktop-only-edit { display: flex; }
+.mobile-only-edit { display: none !important; }
+
+/* AVATAR CIRCLE */
 .insta-avatar-outer {
   position: relative;
   width: 164px;
@@ -148,7 +153,6 @@ html, body {
   display: block;
 }
 
-/* Pinned Tick on the 4-o'clock circular rim */
 #avatarPinnedTickSlot .zh-avatar-tick-pin {
   position: absolute !important;
   bottom: 4px !important;
@@ -169,6 +173,8 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
+  max-width: 598px; /* FIX: Locks the wallet pill exactly above the 'Following' box */
   flex-wrap: wrap;
   gap: 14px;
 }
@@ -185,7 +191,7 @@ html, body {
   font-size: 44px;
   letter-spacing: 1.5px;
   line-height: 0.95;
-  color: #18221d;
+  color: #18221d !important;
 }
 
 .callsign-pill {
@@ -198,6 +204,10 @@ html, body {
   padding: 4px 12px;
   border-radius: 20px;
   margin-left: 4px;
+}
+
+#topWalletBtn {
+  margin: 0;
 }
 
 .owner-actions-group,
@@ -253,9 +263,10 @@ html, body {
 }
 
 .message-action-btn {
-  background: #18221d;
-  color: #f5c85b;
-  border-color: #18221d;
+  background: linear-gradient(135deg, #f5c85b, #d49a1a);
+  color: #141c18;
+  border-color: #b38618;
+  font-weight: 900; /* टेक्स्ट को थोड़ा और डार्क और बोल्ड करने के लिए */
 }
 
 /* ROW 2: THE 3 BIG INSTAGRAM COUNTERS (RANK, FOLLOWERS, FOLLOWING) */
@@ -664,12 +675,14 @@ html, body {
   transition: 0.18s;
 }
 
-/* Highlighted row when the player is in the Top 10 Leaderboard! */
 .person-row.me-highlighted-row {
-  background: linear-gradient(135deg, #fff8e1, #e6f7ef);
-  border: 2px solid #d49a1a;
-  box-shadow: 0 8px 22px rgba(212, 154, 26, 0.25);
-  transform: scale(1.015);
+  background: #fff9ed;
+  border: 1.5px solid rgba(24, 34, 29, 0.12);
+  box-shadow: none;
+  transform: none;
+}
+.person-row.me-highlighted-row .person-meta strong {
+  color: #18221d !important;
 }
 
 .person-left {
@@ -827,8 +840,51 @@ html, body {
   .insta-avatar-outer { width: 100px; height: 100px; margin: 0 auto; }
   .insta-title-wrap { justify-content: center; }
   .insta-title-wrap h1 { font-size: 32px; }
-  .insta-name-actions-row { justify-content: center; flex-direction: column; }
-  .owner-actions-group, .visitor-actions-group { justify-content: center; width: 100%; }
+  
+  /* Mobile Edit Button Toggles */
+  .desktop-only-edit { display: none !important; }
+  .mobile-only-edit:not(.hidden) { display: flex !important; } /* FIX: hidden होने पर जबरदस्ती नहीं दिखेगा */
+
+  /* Wallet and Edit Profile Inline for Mobile */
+  .insta-name-actions-row { 
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; 
+    align-items: center;
+    gap: 12px;
+    max-width: 100%; 
+  }
+  
+  .insta-name-actions-row > div:first-child {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 4px;
+  }
+  
+  #topWalletBtn {
+    margin: 0 !important;
+    flex: 1; 
+    justify-content: center;
+    height: 38px;
+    padding: 10px 12px;
+  }
+
+  .owner-actions-group.mobile-only-edit {
+    margin: 0;
+    flex: 2; 
+    width: auto;
+  }
+  
+  .owner-actions-group.mobile-only-edit .insta-action-btn {
+    flex: 1;
+    width: 100%;
+    margin: 0;
+    padding: 10px 12px;
+    height: 38px; 
+  }
+  
+  .visitor-actions-group { justify-content: center; width: 100%; }
   .insta-action-btn { padding: 8px 12px; font-size: 10px; flex: 1; }
   
   .insta-three-counters { grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -837,6 +893,77 @@ html, body {
   .counter-box span { font-size: 8px; }
   
   .telemetry-two-lines { margin: 0 auto; text-align: left; }
-  .achievements-grid { grid-template-columns: 1fr; gap: 12px; }
-  .analytics-cards-grid, .edit-fields-row { grid-template-columns: 1fr; }
+  
+  /* MOBILE ACHIEVEMENTS FIX: 3 In A Row */
+  .achievements-grid { 
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px; 
+  }
+  .ach-card { 
+    padding: 10px 6px; 
+    gap: 6px;
+    border-radius: 14px;
+  }
+  .ach-emblem-wrap { 
+    width: 48px; 
+    height: 48px; 
+    border-radius: 12px;
+    padding: 6px;
+  }
+  .ach-status-tag { 
+    font-size: 7px; 
+    padding: 2px 6px; 
+    white-space: normal; 
+  }
+  .ach-card h3 { 
+    font-size: 11px; 
+    margin: 2px 0;
+  }
+  .ach-card p { 
+    font-size: 8px; 
+    line-height: 1.2;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .ach-card div[style*="background"] { 
+    font-size: 7px !important; 
+    padding: 3px 6px !important;
+  }
+  .ach-card button {
+    font-size: 8px !important; 
+    padding: 6px !important;
+  }
+
+  /* MOBILE COMBAT ANALYTICS FIX: 2 In A Row */
+  .analytics-cards-grid { 
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .analytic-box {
+    padding: 12px; 
+    border-radius: 16px;
+  }
+  .analytic-icon {
+    width: 28px; 
+    height: 28px;
+  }
+  .a-head h3 {
+    font-size: 13px; 
+  }
+  .a-head small {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+  .a-big-val {
+    font-size: 26px; 
+    margin: 6px 0 4px;
+  }
+  .analytic-box p {
+    font-size: 9px; 
+    line-height: 1.3;
+  }
+
+  .edit-fields-row { grid-template-columns: 1fr; }
 }

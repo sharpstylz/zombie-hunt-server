@@ -689,6 +689,9 @@
     },
 
     mountAudioPopoverWidget() {
+      // 🔥 FIX: यह स्पीकर आइकॉन अब सिर्फ और सिर्फ "profile" वाले पेज पर ही लोड होगा!
+      if (!window.location.pathname.includes('/profile/')) return;
+
       if (document.getElementById("zhGlobalAudioWidget")) return;
       const wrap = document.createElement("div");
       wrap.id = "zhGlobalAudioWidget";
@@ -1119,7 +1122,6 @@
     setTimeout(() => {
       window.ZHWallet?.applyEquippedCosmetics();
       window.ZHIcons?.injectCustomBrandIconsEverywhere();
-      window.ZHAds?.checkPageTransitionBannerAd();
       window.ZHNotify?.initGlobalSocketListener();
     }, 140);
 
@@ -2290,88 +2292,13 @@ window.ZHWallet = {
   },
 
   applyEquippedCosmetics() {
-    const eq = this.getEquipped();
-    const isVip = this.isVIP();
-
-    const avatarContainers = document.querySelectorAll("#avatarMini, #miniAvatar, .player-side .profile-avatar, #instaAvatarCircle, .you-card .roster-avatar");
-    const frameMap = {
-      "frame_vip_3d_gold": "cosmetic-frame-vip",
-      "frame_hexagon": "cosmetic-frame-hexagon",
-      "frame_squircle": "cosmetic-frame-squircle",
-      "frame_dual_halo": "cosmetic-frame-dual-halo",
-      "frame_biohazard": "cosmetic-frame-biohazard",
-      "frame_cyber": "cosmetic-frame-cyber"
-    };
-
-    avatarContainers.forEach(el => {
-      Object.values(frameMap).forEach(cls => el.classList.remove(cls));
-      const chosenFrame = eq["AVATAR FRAME"];
-      if (chosenFrame && frameMap[chosenFrame]) {
-        el.classList.add(frameMap[chosenFrame]);
-      } else if (isVip) {
-        el.classList.add("cosmetic-frame-vip");
-      }
-
-      const existingPin = el.querySelector(".zh-avatar-tick-pin");
-      if (isVip) {
-        if (!existingPin && el.id !== "instaAvatarCircle") {
-          el.insertAdjacentHTML("beforeend", window.ZHIcons.renderVerifiedTickHTML("zh-avatar-tick-pin"));
-        }
-      } else if (existingPin) {
-        existingPin.remove();
-      }
-    });
-
-    const nameMap = {
-      "nameplate_royal_gold": "cosmetic-name-royal-gold",
-      "nameplate_cyber_neon": "cosmetic-name-cyber-neon",
-      "nameplate_toxic_venom": "cosmetic-name-toxic-venom",
-      "nameplate_blood_inferno": "cosmetic-name-blood-inferno",
-      "nameplate_frost_diamond": "cosmetic-name-frost-diamond"
-    };
-    const nameEls = document.querySelectorAll("#homeProfileName, #miniName, #playerName, #profileDisplayName, .you-card .roster-info strong");
-    nameEls.forEach(el => {
-      Object.values(nameMap).forEach(cls => el.classList.remove(cls));
-      const chosenNameplate = eq["NAMEPLATE"];
-      if (chosenNameplate && nameMap[chosenNameplate]) {
-        el.classList.add(nameMap[chosenNameplate]);
-      }
-
-      const existingInlineTick = el.querySelector(".zh-inline-vip-tick");
-      if (isVip) {
-        if (!existingInlineTick && el.id !== "profileDisplayName") {
-          el.insertAdjacentHTML("beforeend", window.ZHIcons.renderVerifiedTickHTML("zh-inline-vip-tick"));
-        }
-      } else if (existingInlineTick) {
-        existingInlineTick.remove();
-      }
-    });
-
-    const deckMap = {
-      "deck_bloodmoon": "cosmetic-deck-bloodmoon",
-      "deck_emerald": "cosmetic-deck-emerald",
-      "deck_obsidian": "cosmetic-deck-obsidian",
-      "deck_vintage_ivory": "cosmetic-deck-vintage-ivory"
-    };
-    document.querySelectorAll(".playing-card.card-back, .card-back").forEach(cb => {
-      Object.values(deckMap).forEach(cls => cb.classList.remove(cls));
-      const chosenDeck = eq["CARD SKIN"];
-      if (chosenDeck && deckMap[chosenDeck]) {
-        cb.classList.add(deckMap[chosenDeck]);
-      }
-    });
-
-    const tableMap = {
-      "table_crimson_velvet": "table-crimson-velvet",
-      "table_obsidian_war": "table-obsidian-war"
-    };
-    document.querySelectorAll(".table-zone .table, #battleTableSurface").forEach(tb => {
-      Object.values(tableMap).forEach(cls => tb.classList.remove(cls));
-      const chosenTable = eq["TABLE THEME"];
-      if (chosenTable && tableMap[chosenTable]) {
-        tb.classList.add(tableMap[chosenTable]);
-      }
-    });
+    // ==============================================================
+    // 🔥 STORE DELETED FIX: 
+    // By keeping this function completely empty, the engine will NEVER 
+    // inject the old green "Toxic Venom" names or VIP golden rings 
+    // into the HTML. Everyone gets the default dark, bold, clean UI!
+    // VIP, CP, HX logic all remain 100% active and untouched.
+    // ==============================================================
   },
 
   // Also records every purchase into Founder Revenue Ledger for CEO UPI Wallet!
@@ -2426,136 +2353,6 @@ window.ZHWallet = {
    13. REAL THIRD-PARTY AD NETWORK ENGINE (ADSENSE + ADMOB)
 ========================================================= */
 window.ZHAds = {
-  checkPageTransitionBannerAd() {
-    if (window.location.pathname.includes("-game/")) return;
-    if (window.ZHWallet && window.ZHWallet.isAdFree()) return;
-
-    let count = Number(sessionStorage.getItem("zh_page_switch_count") || 0) + 1;
-    sessionStorage.setItem("zh_page_switch_count", String(count));
-
-    if (count % 3 === 0) {
-      this.showThirdPartySponsoredAd();
-    }
-  },
-
-  async showThirdPartySponsoredAd() {
-    window.ZHWallet?.recordFounderRevenue("3s Interstitial Ad Impression", 0.45, "AD_REVENUE");
-
-    const admobPlugin = window.Capacitor?.Plugins?.AdMob || window.AdMob;
-    if (admobPlugin && typeof admobPlugin.prepareInterstitial === "function") {
-      try {
-        await admobPlugin.prepareInterstitial({
-          adId: window.ZH_CONFIG.ADMOB_INTERSTITIAL_ID,
-          isTesting: false
-        });
-        await admobPlugin.showInterstitial();
-        return;
-      } catch (e) {}
-    }
-
-    if (document.getElementById("zhThirdPartyAdOverlay")) return;
-
-    const sampleExternalSponsors = [
-      {
-        brand: "AMAZON PRIME GAMING",
-        domain: "gaming.amazon.com",
-        headline: "CLAIM FREE IN-GAME LOOT & PC GAMES",
-        sub: "Try Amazon Prime Gaming free for 30 days. Instant delivery.",
-        cta: "INSTALL / VISIT SPONSOR ↗",
-        bg: "linear-gradient(135deg, #0f172a, #1e3a8a)"
-      },
-      {
-        brand: "ROG GAMING PHONES",
-        domain: "rog.asus.com",
-        headline: "165Hz AMOLED • SNAPDRAGON 8 ELITE",
-        sub: "Built for pro esports tournaments. Zero touch latency.",
-        cta: "EXPLORE ROG SERIES ↗",
-        bg: "linear-gradient(135deg, #18181b, #7f1d1d)"
-      },
-      {
-        brand: "SWIGGY INSTAMART",
-        domain: "swiggy.com",
-        headline: "LATE NIGHT GAMING SNACKS IN 10 MINS",
-        sub: "Flat ₹100 OFF + Free Delivery on your first 3 orders.",
-        cta: "ORDER NOW ↗",
-        bg: "linear-gradient(135deg, #431407, #c2410c)"
-      }
-    ];
-    const ad = sampleExternalSponsors[Math.floor(Math.random() * sampleExternalSponsors.length)];
-
-    const overlay = document.createElement("div");
-    overlay.id = "zhThirdPartyAdOverlay";
-    overlay.style.cssText = "position:fixed;inset:0;background:rgba(10,14,12,0.85);backdrop-filter:blur(8px);z-index:9999998;display:grid;place-items:center;padding:16px;font-family:'DM Sans',sans-serif;";
-
-    let remaining = 3;
-    overlay.innerHTML = `
-      <div style="position:relative;background:#ffffff;color:#111827;border-radius:20px;overflow:hidden;max-width:420px;width:100%;box-shadow:0 30px 70px rgba(0,0,0,0.65);border:1px solid #e5e7eb;">
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#f3f4f6;border-bottom:1px solid #e5e7eb;font-size:10px;font-weight:800;color:#4b5563;">
-          <span>Ad • Google AdSense / AdMob Network</span>
-          <button type="button" id="zhThirdPartyCloseBtn" disabled style="min-width:30px;height:26px;border-radius:13px;border:1px solid #d1d5db;background:#e5e7eb;color:#374151;font-family:'Oswald',sans-serif;font-size:11px;font-weight:800;padding:0 9px;cursor:not-allowed;">
-            ${remaining}s
-          </button>
-        </div>
-
-        <div style="padding:16px;">
-          <ins class="adsbygoogle"
-               style="display:block;width:100%;"
-               data-ad-client="${window.ZH_CONFIG.ADSENSE_CLIENT_ID}"
-               data-ad-slot="${window.ZH_CONFIG.ADSENSE_BANNER_SLOT_ID}"
-               data-ad-format="auto"></ins>
-
-          <div style="background:${ad.bg};color:#ffffff;border-radius:14px;padding:22px 18px;text-align:left;box-shadow:inset 0 0 30px rgba(0,0,0,0.3);">
-            <span style="font-size:9px;font-weight:800;letter-spacing:1.4px;color:#fcd34d;display:block;margin-bottom:4px;">${ad.brand} • ${ad.domain}</span>
-            <h3 style="font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:1px;line-height:1.05;margin:0 0 6px;">${ad.headline}</h3>
-            <p style="font-size:12px;color:#e5e7eb;margin:0 0 14px;line-height:1.4;">${ad.sub}</p>
-            <button type="button" id="zhExternalSponsorClickBtn" style="width:100%;padding:10px;border-radius:10px;border:0;background:#ffffff;color:#111827;font-family:'Oswald',sans-serif;font-size:12px;font-weight:900;letter-spacing:0.8px;cursor:pointer;">
-              ${ad.cta}
-            </button>
-          </div>
-        </div>
-
-        <div style="padding:8px 14px;background:#f9fafb;border-top:1px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:#6b7280;">
-          <span>Sponsored Ad Unit</span>
-          <a href="#" id="zhSubtleRemoveAdsLink" style="color:#2563eb;font-weight:800;text-decoration:none;">Remove Ads Today (₹10) ›</a>
-        </div>
-      </div>
-    `;
-    document.body.appendChild(overlay);
-
-    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
-
-    const closeBtn = overlay.querySelector("#zhThirdPartyCloseBtn");
-    const iv = setInterval(() => {
-      remaining--;
-      if (remaining > 0) {
-        closeBtn.textContent = `${remaining}s`;
-      } else {
-        clearInterval(iv);
-        closeBtn.disabled = false;
-        closeBtn.textContent = "✕";
-        closeBtn.style.cursor = "pointer";
-        closeBtn.style.background = "#111827";
-        closeBtn.style.color = "#ffffff";
-      }
-    }, 1000);
-
-    closeBtn.onclick = () => {
-      if (remaining <= 0) overlay.remove();
-    };
-
-    overlay.querySelector("#zhExternalSponsorClickBtn").onclick = () => {
-      window.ZHWallet?.recordFounderRevenue("Sponsored Ad Click (CPC)", 2.50, "AD_REVENUE");
-      overlay.remove();
-    };
-
-    overlay.querySelector("#zhSubtleRemoveAdsLink").onclick = (e) => {
-      e.preventDefault();
-      overlay.remove();
-      window.ZHWallet.initiateINRCheckout("TODAY AD-FREE PASS (TILL MIDNIGHT)", 10, () => {
-        window.ZHWallet.activateDailyAdFree();
-      }, false);
-    };
-  },
 
   async watchRewardedAd(reasonLabel, onCompleteCallback) {
     window.ZHWallet?.recordFounderRevenue("Rewarded Video Ad View", 1.80, "AD_REVENUE");
@@ -2625,3 +2422,4 @@ window.ZHAds = {
     };
   }
 };
+

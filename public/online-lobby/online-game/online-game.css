@@ -32,7 +32,11 @@ body { font-family: "DM Sans", sans-serif; color: var(--ink); background: radial
 .round-box small { font-size: 8px; opacity: .75; }
 .round-box strong { font-size: 18px; line-height: 1; }
 
-.game-layout { width: min(1200px, 100%); margin: 0 auto; padding: 12px 14px 40px; }
+.game-layout { 
+  width: min(1650px, 100vw); 
+  margin: 0 auto; 
+  padding: 16px 14px 40px; 
+}
 .side-panel { margin-bottom: 10px; }
 .panel-card { background: rgba(247, 239, 223, 0.88); border: 1px solid var(--line); border-radius: 17px; box-shadow: var(--shadow); padding: 12px; }
 .panel-heading { display: flex; justify-content: space-between; align-items: center; }
@@ -42,11 +46,11 @@ body { font-family: "DM Sans", sans-serif; color: var(--ink); background: radial
 
 /* 1v1 DUEL CHAT BOX */
 .duel-chat-box { margin-top: 8px; background: white; border: 1px solid var(--line); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
-.duel-chat-header { font-family: "Oswald", sans-serif; font-size: 9.5px; font-weight: 700; color: var(--blue-dark); border-bottom: 1px solid var(--line); padding-bottom: 4px; }
-.duel-chat-messages { height: 95px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; font-size: 10.5px; }
+.duel-chat-header { font-family: "Oswald", sans-serif; font-size: 13px; font-weight: 700; color: var(--blue-dark); border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.duel-chat-messages { height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
 .duel-chat-form { display: flex; gap: 4px; }
-.duel-chat-form input { flex: 1; min-width: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; font-size: 10.5px; }
-.duel-chat-form button { border: 0; background: var(--blue-dark); color: white; padding: 0 10px; border-radius: 8px; font-family: "Oswald", sans-serif; font-size: 10px; font-weight: 700; cursor: pointer; }
+.duel-chat-form input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 10.5px; }
+.duel-chat-form button { border: 0; background: var(--blue-dark); color: white; padding: 0 16px; border-radius: 8px; font-family: "Oswald", sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; }
 
 .info-button { width: 100%; margin-top: 9px; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; background: white; display: flex; align-items: center; gap: 9px; text-align: left; cursor: pointer; }
 .info-button > span { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--red-light); color: var(--red); font-size: 14px; }
@@ -67,13 +71,13 @@ body { font-family: "DM Sans", sans-serif; color: var(--ink); background: radial
 
 .opponent-area { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 8px; position: relative; z-index: 10; }
 .character-side { display: flex; align-items: center; gap: 8px; flex-shrink: 0; z-index: 12; }
-.profile-avatar { width: 48px; height: 48px; border-radius: 50%; border: 2px solid white; background: var(--blue-light); box-shadow: 0 4px 12px rgba(0,0,0,0.12); position: relative; overflow: hidden; cursor: pointer; transition: .2s; }
+.profile-avatar { width: 70px; height: 70px; border-radius: 50%; border: 2px solid white; background: var(--blue-light); box-shadow: 0 4px 12px rgba(0,0,0,0.12); position: relative; overflow: hidden; cursor: pointer; transition: .2s; }
 .profile-avatar.speaking-glow { border-color: #2ecc71 !important; box-shadow: 0 0 0 4px rgba(46,204,113,0.45), 0 0 18px #2ecc71 !important; }
 .profile-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.online-dot { position: absolute; right: 0; bottom: 1px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid white; background: #4da88c; }
-.team-label { display: block; font-size: 7px; font-weight: 800; color: var(--muted); }
-.character-info strong { display: block; font-family: "Oswald", sans-serif; font-size: 15px; }
-.character-info small { display: block; font-size: 7.5px; font-weight: 800; color: var(--blue); }
+.online-dot { display: none; position: absolute; right: 0; bottom: 1px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid white; background: #4da88c; }
+.team-label { display: block; font-size: 10px; font-weight: 800; color: var(--muted); }
+.character-info strong { display: block; font-family: "Oswald", sans-serif; font-size: 20px; }
+.character-info small { display: block; font-size: 10px; font-weight: 800; color: var(--blue); }
 .opponent-hand { flex: 1 !important; min-height: 52px !important; max-width: 65% !important; display: flex !important; flex-direction: row-reverse !important; justify-content: flex-start !important; align-items: center !important; padding: 4px 6px !important; }
 
 .playing-card { width: 100% !important; height: 100% !important; aspect-ratio: 5 / 7 !important; border-radius: 8px !important; border: 1.5px solid rgba(36, 50, 58, .2) !important; background: #fff !important; box-shadow: 0 4px 10px rgba(36, 50, 58, .12) !important; position: relative !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; overflow: hidden !important; user-select: none !important; }
@@ -91,9 +95,9 @@ body { font-family: "DM Sans", sans-serif; color: var(--ink); background: radial
 .card-back::after { content: "☠" !important; color: rgba(250, 246, 238, 0.75) !important; font-size: 14px !important; }
 
 .suit-banner { width: max-content; margin: 0 auto 7px; padding: 4px 12px; border-radius: 30px; background: rgba(255, 255, 255, 0.85); border: 1px solid var(--line); display: flex; align-items: center; gap: 7px; }
-.suit-icon { font-size: 17px; color: var(--red); }
-.suit-banner small { display: block; font-size: 6px; font-weight: 800; color: var(--muted); }
-.suit-banner strong { display: block; font-size: 10px; }
+.suit-icon { font-size: 30px; color: var(--red); }
+.suit-banner small { display: block; font-size: 9px; font-weight: 800; color: var(--muted); }
+.suit-banner strong { display: block; font-size: 14px; }
 
 .table { position: relative; min-height: 245px; border-radius: 28px; padding: 8px; background: radial-gradient(circle at center, rgba(184, 216, 202, .9), rgba(84, 117, 139, .78)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.24), 0 16px 35px rgba(48, 75, 92, .22); }
 .table-inner { height: 100%; min-height: 229px; border-radius: 20px; position: relative; background: radial-gradient(circle at center, rgba(255,255,255,.13), transparent 50%), rgba(38, 72, 85, .38); overflow: hidden; }
@@ -115,9 +119,9 @@ body { font-family: "DM Sans", sans-serif; color: var(--ink); background: radial
 .player-area { margin-top: 8px; }
 .player-card-row { display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
 .player-side .profile-avatar { border-color: var(--mint); }
-.open-cards-btn { width: fit-content; max-width: 340px; min-width: 240px; height: 74px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255, 255, 255, 0.85); display: flex; align-items: center; padding: 6px 10px; gap: 8px; cursor: pointer; }
+.open-cards-btn { width: fit-content; max-width: 340px; min-width: 240px; height: 80px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255, 255, 255, 0.85); display: flex; align-items: center; padding: 6px 10px; gap: 8px; cursor: pointer; }
 .card-preview { max-width: 240px !important; height: 64px !important; flex: 1 !important; display: flex !important; align-items: center !important; overflow: hidden !important; }
-.card-preview .playing-card, .card-preview div { width: 44px !important; aspect-ratio: 5 / 7 !important; flex: 0 0 44px !important; margin-left: -22px !important; border-radius: 6px !important; }
+.card-preview .playing-card, .card-preview div { width: 50px !important; aspect-ratio: 5 / 7 !important; flex: 0 0 50px !important; margin-left: -25px !important; border-radius: 6px !important; }
 .card-preview .playing-card:first-child, .card-preview div:first-child { margin-left: 0 !important; }
 .open-cards-label { width: 60px; text-align: left; }
 .open-cards-label strong { display: block; font-size: 9px; }
@@ -182,69 +186,262 @@ body { font-family: "DM Sans", sans-serif; color: var(--ink); background: radial
 .toast { position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 20px); padding: 9px 16px; border-radius: 30px; background: var(--blue-dark); color: white; font-size: 9px; font-weight: 800; opacity: 0; pointer-events: none; transition: .25s ease; z-index: 999999 !important; }
 .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
-@media (min-width: 760px) {
-  .side-panel { width: 265px; float: right; margin-left: 14px; margin-bottom: 0; }
-  .battle-area { margin-right: 279px; }
-  .table { min-height: 420px; border-radius: 40px; }
-  .table-inner { min-height: 404px; }
-  .played-cards div, .played-cards .playing-card { width: 78px !important; flex: 0 0 78px !important; }
+@media (min-width: 850px) {
+  .side-panel { width: 300px; float: right; margin-left: 14px; margin-bottom: 0; }
+  .battle-area { margin-right: 314px; }
+  .table { min-height: 480px; border-radius: 40px; }
+  .table-inner { min-height: 464px; }
+  .played-cards div, .played-cards .playing-card { width: 10px !important; flex: 0 0 120px !important; }
   .opponent-played { top: 30px; } .player-played { bottom: 30px; }
-  .card-back { width: 44px !important; height: 62px !important; flex: 0 0 44px !important; margin-left: -22px !important; }
+  .card-back { width: 64px !important; height: 82px !important; flex: 0 0 64px !important; margin-left: -32px !important; }
   .selection-grid { grid-template-columns: repeat(5, 1fr); }
 }
+/* 🔥 DESKTOP MASTER OVERRIDES (GUARANTEED TO WORK) 🔥 */
+  
+  /* 1. करंट सूट (♥/♣) का साइज़ */
+  .suit-icon { font-size: 26px !important; }
+  .suit-banner strong { font-size: 15px !important; }
+  .suit-banner small { font-size: 9px !important; }
+
+  /* 2. प्लेयर और टीम के नाम का साइज़ */
+  .team-label { font-size: 10px !important; }
+  .character-info strong { font-size: 22px !important; }
+  .character-info small { font-size: 10px !important; }
+
+ /* 3. Panel Headings (LIVE MATCH STATUS) */
+  .panel-heading h2 { font-size: 24px !important; }
+  .panel-heading small { font-size: 11px !important; }
+  .live-dot { font-size: 12px !important; }
+
+  /* 4. ALL TEAMS STATUS Button */
+  .info-button { padding: 12px 14px !important; margin-top: 14px !important; }
+  .info-button > span { width: 36px !important; height: 36px !important; font-size: 18px !important; }
+  .info-button strong { font-size: 14px !important; }
+  .info-button small { font-size: 10px !important; }
+
+  /* 5. YOUR SQUAD List & Players */
+  .status-title { font-size: 11px !important; margin-bottom: 10px !important; }
+  .status-title b { font-size: 12px !important; }
+  .team-member-item { padding: 8px 12px !important; gap: 12px !important; margin-bottom: 8px !important; }
+  .team-member-item img { width: 38px !important; height: 38px !important; }
+  .team-member-item strong { font-size: 14px !important; }
+  .team-member-item small { font-size: 10px !important; }
+
+  /* 6. 1v1 DUEL CHAT BOX */
+  .duel-chat-box { padding: 12px !important; margin-top: 14px !important; }
+  .duel-chat-header { font-size: 14px !important; margin-bottom: 8px !important; }
+  .duel-chat-messages { height: 200px !important; font-size: 13.5px !important; line-height: 1.4 !important; }
+  .duel-chat-form { gap: 8px !important; }
+  .duel-chat-form input { padding: 10px 12px !important; font-size: 13px !important; border-radius: 10px !important; }
+  .duel-chat-form button { padding: 0 18px !important; font-size: 14px !important; border-radius: 10px !important; }
+
+/* 7. LOCK CARDS वाले डिब्बे को हमेशा के लिए गायब करना */
+  .action-bar { display: none !important; }
+
+/* 8. नीचे शिफ्ट किए गए वॉइस बटन्स (Mic & Audio) का बड़ा डिज़ाइन */
+  .arena-voice-btn {
+    border: 2px solid rgba(45, 40, 33, 0.15);
+    background: #ffffff;
+    padding: 14px 24px;
+    border-radius: 24px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px !important;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--ink);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+    transition: all 0.2s ease;
+  }
+  .arena-voice-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  }
 
 /* =========================================================
-   STRICT MOBILE RESPONSIVE FIX (NO-SCROLL & PERFECT GRID)
+   🔥 STRICT MOBILE RESPONSIVE FIX (PERFECT NO-SCROLL & SCALED UI)
 ========================================================= */
-@media (max-width: 760px) {
+@media (max-width: 850px) {
   html, body {
     height: 100dvh;
     overflow: hidden;
     overscroll-behavior-y: none;
   }
+  
   .game-layout {
+    width: 100%;
     height: calc(100dvh - 64px);
     padding: 6px;
     display: flex;
     flex-direction: column;
     gap: 6px;
   }
-  .side-panel {
-    margin-bottom: 0;
-  }
+  
+/* 🔥 1. SIDE PANEL (Super Compact) 🔥 */
+  .side-panel { margin-bottom: 0; flex-shrink: 0; }
   .panel-card {
-    padding: 8px;
+    padding: 4px 6px !important;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 2px 8px !important;
+    align-items: center;
   }
+
+  .panel-heading { grid-column: 1 / 2; grid-row: 1; }
+  .panel-heading h2 { font-size: 12px !important; margin: 0 !important; }
+  .info-button { grid-column: 1 / 2; grid-row: 2; margin-top: 0 !important; padding: 2px 4px !important; }
+  .info-button > span { width: 16px !important; height: 16px !important; font-size: 10px !important; }
+  .info-button strong { font-size: 9px !important; }
+  .info-button small, .info-button > b { display: none; }
+
+  /* 🔥 2. TEAM STATUS (2x2 Grid) 🔥 */
+  .team-status { grid-column: 1 / 2; grid-row: 3; margin-top: 2px !important; }
+  .status-title { margin-bottom: 2px !important; }
+  
+  #teamMembers, .team-members {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 4px !important;
+    flex-direction: unset !important;
+  }
+  .team-member-item { 
+    padding: 2px 4px !important; 
+    gap: 3px !important; 
+    overflow: hidden !important; 
+    margin-bottom: 0 !important; 
+  }
+  .team-member-item img { 
+    width: 18px !important; 
+    height: 18px !important; 
+    border-radius: 50% !important; /* हमेशा गोल रहेगा */
+    object-fit: cover !important;  /* स्ट्रेच या पिचकने से रोकेगा */
+    flex-shrink: 0 !important; 
+  }
+  .team-member-item strong { 
+    font-size: 9px !important; 
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+  }
+  .team-member-item small { display: none !important; }
+
+  /* 🔥 3. 1v1 DUEL CHAT (Compact & Scrollable) 🔥 */
+  #arenaDuelChatSection {
+    grid-column: 2 / 3;
+    grid-row: 1 / 4;
+    margin-top: 0 !important;
+    border-top: none !important;
+    padding-top: 0 !important;
+    border-left: 1px solid var(--line);
+    padding-left: 10px;
+    display: flex;
+    flex-direction: column;
+  }
+  #arenaDuelChatLog {
+    height: 100px !important;
+    max-height: 100px !important;
+    padding: 4px !important;
+    overflow-y: auto !important;
+    flex: none !important;
+    margin-bottom: 4px !important;
+    font-size: 9.5px !important;
+  }
+  #arenaDuelChatInput { padding: 4px 6px !important; font-size: 9.5px !important; }
+  #arenaDuelChatForm button { padding: 0 8px !important; font-size: 9.5px !important; }
+
+  /* 🔥 2. BATTLE AREA (सेंटर से हटाकर ऊपर की तरफ खिसकाया) */
   .battle-area {
     flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start !important; /* सेंटर की जगह इसे टॉप से शुरू किया */
+    padding-top: 30px !important; /* चैट बॉक्स और ओपोनेंट के बीच का परफेक्ट गैप */
+    gap: 12px; /* बीच के एलिमेंट्स का गैप */
+    min-height: 0;
   }
-  .table { min-height: 180px; padding: 4px; }
-  .table-inner { min-height: 170px; }
-  .playing-card, .played-cards div, .played-cards .playing-card {
-    width: 45px !important;
-    flex: 0 0 45px !important;
+  
+  /* 🔥 3. OPPONENT ROW (प्रोफाइल और नाम बड़े किए) */
+  .opponent-area { margin-bottom: 0; }
+  .profile-avatar { width: 60px !important; height: 60px !important; border: 1.5px solid white; flex-shrink: 0; }
+  .character-info strong { font-size: 16px !important; }
+  .character-info small { font-size: 10px !important; }
+  .team-label { font-size: 9px !important; }
+  
+  /* अपोनेंट के कार्ड्स बड़े किए */
+  .card-back { width: 30px !important; height: 53px !important; flex: 0 0 30px !important; margin-left: -30px !important; aspect-ratio: auto !important; }
+  
+  /* 🔥 4. TABLE AREA */
+  .table-zone { flex: 0 1 auto; display: flex; flex-direction: column; margin: 0; }
+  .table { height: 185px !important; padding: 6px; border-radius: 16px; display: flex; flex-direction: column; justify-content: center; }
+  .table-inner { height: 100%; border-radius: 12px; display: flex; align-items: center; justify-content: center; position: relative; }
+  
+  /* टेबल के अंदर के खेले गए कार्ड्स बड़े किए */
+  .playing-card, .played-cards div, .played-cards .playing-card { width: 50px !important; height: 72px !important; flex: 0 0 50px !important; aspect-ratio: auto !important; }
+  .played-cards { min-height: 64px; width: 100%; }
+  
+  .center-status strong { font-size: 16px !important; }
+  .suit-icon { font-size: 16px !important; }
+  .suit-banner strong { font-size: 10px !important; }
+  .suit-banner small { font-size: 7px !important; margin: 0 0 4px !important; }
+  .totals-board { margin: 0; padding: 4px 8px; }
+  .total-side strong { font-size: 18px !important; }
+  
+ /* 🔥 5. PLAYER ROW (YOUR CARDS और PROFILE पहले की तरह एक साथ) */
+  .player-card-row { 
+    gap: 10px; 
+    margin-bottom: 0; 
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
   }
-  .card-back {
-    width: 28px !important;
-    flex: 0 0 28px !important;
-    margin-left: -14px !important;
+  .player-card-row .open-cards-btn {
+    order: 1 !important;
+    height: 70px !important;
+    min-width: 150px;
+    padding: 4px 8px;
+    flex-shrink: 0;
   }
-  .open-cards-btn {
-    height: 55px;
-    min-width: 180px;
+  .player-card-row .player-side {
+    order: 2 !important;
+    margin-left: 0 !important;
+    flex-shrink: 0;
   }
-  .card-preview .playing-card, .card-preview div {
-    width: 32px !important;
-    flex: 0 0 32px !important;
-    margin-left: -16px !important;
+  .card-preview .playing-card, .card-preview div { 
+    width: 38px !important; 
+    height: 53px !important; 
+    flex: 0 0 38px !important; 
+    margin-left: -18px !important; 
+    aspect-ratio: auto !important; 
   }
-  .profile-avatar { width: 36px; height: 36px; }
-  .character-info strong { font-size: 12px; }
-  .center-status strong { font-size: 16px; }
-  .totals-board { margin: 4px 0; padding: 6px; }
-  .total-side strong { font-size: 20px; }
-  .duel-chat-messages { height: 75px; font-size: 9.5px; }
+  
+  /* 🔥 6. VOICE BUTTONS (सिर्फ ये दोनों सबसे नीचे, एक लेफ्ट और एक राइट) */
+  div:has(> #arenaMicBtn) { 
+    order: 3 !important;
+    width: 100% !important;
+    margin: 8px 0 0 0 !important;
+    margin-left: 0 !important;
+    display: flex !important;
+    justify-content: space-between !important;
+  }
+  
+  .arena-voice-btn { 
+    padding: 8px 18px !important; 
+    font-size: 11px !important; 
+    border-radius: 14px !important; 
+    flex-shrink: 0; 
+  }
+  /* LOCK CARDS को मोबाइल से छुपाया */
+  .action-bar { display: none !important; }
 }
+.selection-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important; /* एक लाइन में 3 कार्ड्स */
+    gap: 8px !important;            /* कार्ड्स के बीच की खाली जगह कम की */
+    max-height: 52vh !important;    /* ग्रिड की हाइट फिक्स की ताकि कार्ड्स लंबे ना खिंचें */
+    padding: 4px !important;
+  }
+.selection-grid .selectable-card .playing-card {
+    width: 100% !important;
+    height: 100% !important;
+    flex: none !important;      
+    max-width: none !important;
+    max-height: none !important;
+  }

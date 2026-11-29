@@ -46,12 +46,7 @@
         <span style="font-family:'Oswald',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.05em;" id="turnTimerText">01:30</span>
       </div>
 
-      <button type="button" id="arenaMicBtn" style="border:1px solid var(--line);background:#fff;padding:5px 10px;border-radius:16px;font-family:'Oswald',sans-serif;font-size:10px;font-weight:700;cursor:pointer;" title="Talk to your 1v1 Opponent">
-        🎙️ MIC OFF
-      </button>
-      <button type="button" id="arenaSpeakerBtn" style="border:1px solid var(--line);background:#fff;padding:5px 10px;border-radius:16px;font-family:'Oswald',sans-serif;font-size:10px;font-weight:700;cursor:pointer;" title="Mute/Unmute Opponent Audio">
-        🔊 AUDIO ON
-      </button>
+      
     </div>
 
     <div class="topbar-right">
@@ -162,6 +157,11 @@
 
       <div class="player-area">
         <div class="player-card-row">
+
+        <div style="display:flex; gap:16px; margin-left:300px; margin-right:auto;">
+          <button type="button" id="arenaMicBtn" class="arena-voice-btn" title="Talk to your 1v1 Opponent">🎙️ MIC OFF</button>
+          <button type="button" id="arenaSpeakerBtn" class="arena-voice-btn" title="Mute/Unmute Opponent Audio">🔊 AUDIO ON</button>
+        </div>
           <button class="open-cards-btn" id="openCardsBtn" type="button">
             <div class="card-preview" id="cardPreview"></div>
             <div class="open-cards-label">

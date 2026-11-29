@@ -375,50 +375,48 @@ $("renameSquadForm")?.addEventListener("submit", event => {
 });
 
 /* =========================================================
-   TOPBAR PROFILE EDIT MODAL (GENDER + GOOGLE + 17 AVATARS)
+   TOPBAR PROFILE EDIT MODAL (Syncs with Profile Page Design)
 ========================================================= */
 let tempSelectedAvatar = profile.avatar;
+let tempSelectedGender = window.ZHAuth ? window.ZHAuth.getGender() : "male"; // 🔥 FIX: Temporary Gender Variable
 
 function renderLobbyProfileModalGrid() {
-  const grid = $("avatarSelectGrid");
+  const grid = $("avatarsGrid");
   if (!grid) return;
   grid.innerHTML = "";
-  const isGoogle = window.ZHAuth ? window.ZHAuth.isGoogleLoggedIn() : false;
-  const gender = window.ZHAuth ? window.ZHAuth.getGender() : "male";
-
-  if ($("lobbyGenderMaleBtn")) {
-    $("lobbyGenderMaleBtn").style.borderColor = gender === "male" ? "#2563eb" : "rgba(0,0,0,0.12)";
-    $("lobbyGenderMaleBtn").style.background = gender === "male" ? "#dbeafe" : "#faf3df";
+  
+  // 🔥 FIX: अब ये सेव्ड जेंडर नहीं, बल्कि टेम्परेरी सिलेक्टेड जेंडर पढ़ेगा
+  const gender = tempSelectedGender; 
+  
+  if ($("btnMale")) {
+    $("btnMale").style.borderColor = gender === "male" ? "#2563eb" : "rgba(24, 34, 29, 0.12)";
+    $("btnMale").style.background = gender === "male" ? "#dbeafe" : "#faf3df";
+    $("btnMale").style.color = gender === "male" ? "#1e40af" : "#18221d";
   }
-  if ($("lobbyGenderFemaleBtn")) {
-    $("lobbyGenderFemaleBtn").style.borderColor = gender === "female" ? "#ec4899" : "rgba(0,0,0,0.12)";
-    $("lobbyGenderFemaleBtn").style.background = gender === "female" ? "#fce7f3" : "#faf3df";
-  }
-  if ($("lobbyGoogleLoginBtn")) {
-    const gUser = window.ZHAuth?.getGoogleUser();
-    $("lobbyGoogleLoginBtn").textContent = isGoogle
-      ? `LINKED: ${gUser?.email || "GOOGLE ACCOUNT"} (17 AVATARS UNLOCKED)`
-      : "SIGN IN WITH GOOGLE (UNLOCK 17 AVATARS)";
+  if ($("btnFemale")) {
+    $("btnFemale").style.borderColor = gender === "female" ? "#ec4899" : "rgba(24, 34, 29, 0.12)";
+    $("btnFemale").style.background = gender === "female" ? "#fce7f3" : "#faf3df";
+    $("btnFemale").style.color = gender === "female" ? "#9d174d" : "#18221d";
   }
 
   for (let i = 1; i <= 17; i++) {
     const avName = `char${i}.jpg`;
-    const btn = document.createElement("div");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    
+    const isSelected = avName === tempSelectedAvatar;
+    
     btn.style.cssText = `
-      position:relative; cursor:pointer; border-radius:50%; overflow:hidden;
-      border:2.5px solid ${isGoogle && avName === tempSelectedAvatar ? '#4da88c' : 'transparent'};
-      width:44px; height:44px; background:#24221e;
+      position:relative; width:100%; aspect-ratio:1/1; border-radius:50%; 
+      border:2.5px solid ${isSelected ? '#d63d2a' : 'transparent'}; 
+      overflow:hidden; cursor:pointer; background:#1c2420; padding:0; 
+      ${isSelected ? 'transform:scale(1.08);' : ''}
     `;
-    btn.innerHTML = `
-      <img src="${AVATAR_PATH}${avName}" style="width:100%;height:100%;object-fit:cover;display:block;${!isGoogle ? 'filter:grayscale(90%) brightness(0.45);' : ''}">
-      ${!isGoogle ? `<span style="position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:11px;">🔒</span>` : ""}
-    `;
-    btn.addEventListener("click", () => {
+    btn.innerHTML = `<img src="${AVATAR_PATH}${avName}" style="width:100%;height:100%;object-fit:cover;display:block;">`;
+    
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
       window.ZHSound?.play("click");
-      if (!isGoogle) {
-        showToast("SIGN IN WITH GOOGLE ABOVE TO UNLOCK ALL 17 AVATARS!");
-        return;
-      }
       tempSelectedAvatar = avName;
       renderLobbyProfileModalGrid();
     });
@@ -429,45 +427,31 @@ function renderLobbyProfileModalGrid() {
 $("openProfileEditBtn")?.addEventListener("click", () => {
   window.ZHSound?.play("click");
   const modal = $("profileEditModal");
-  const input = $("editProfileNameInput");
   if (!modal) return;
-  if (input) input.value = profile.name;
+  
+  const me = window.ZHStats ? window.ZHStats.getLocalPlayerStats() : { handle: "user_01", bio: "" };
+  if ($("usernameInput")) $("usernameInput").value = me.handle.toLowerCase();
+  if ($("nameInput")) $("nameInput").value = profile.name;
+  if ($("bioInput")) $("bioInput").value = me.bio;
+
+  // 🔥 FIX: पॉप-अप खुलते ही असली सेव्ड डेटा को टेम्परेरी मेमोरी में डाल दो
   tempSelectedAvatar = profile.avatar;
+  tempSelectedGender = window.ZHAuth ? window.ZHAuth.getGender() : "male";
+  
   renderLobbyProfileModalGrid();
   modal.classList.remove("hidden");
 });
 
-$("lobbyGenderMaleBtn")?.addEventListener("click", () => {
+$("btnMale")?.addEventListener("click", () => {
   window.ZHSound?.play("click");
-  window.ZHAuth?.setGender("male");
+  tempSelectedGender = "male"; // 🔥 FIX: अब ये तुरंत सेव नहीं करेगा, बस टेम्परेरी चेंज करेगा
   renderLobbyProfileModalGrid();
-  paintTopProfile();
 });
 
-$("lobbyGenderFemaleBtn")?.addEventListener("click", () => {
+$("btnFemale")?.addEventListener("click", () => {
   window.ZHSound?.play("click");
-  window.ZHAuth?.setGender("female");
+  tempSelectedGender = "female"; // 🔥 FIX: अब ये तुरंत सेव नहीं करेगा
   renderLobbyProfileModalGrid();
-  paintTopProfile();
-});
-
-$("lobbyGoogleLoginBtn")?.addEventListener("click", () => {
-  window.ZHSound?.play("click");
-  if (window.ZHAuth?.isGoogleLoggedIn()) return showToast("GOOGLE ACCOUNT ALREADY LINKED");
-  window.ZHAuth?.signInWithGoogle($("editProfileNameInput")?.value.trim() || profile.name);
-});
-
-window.addEventListener("zh_profile_changed", () => {
-  profile = loadProfile();
-  renderLobbyProfileModalGrid();
-  paintTopProfile();
-  if (socket && socket.connected) {
-    socket.emit("update_profile_info", {
-      sessionId: playerSessionId,
-      name: profile.name,
-      avatar: getEffectiveLocalAvatarForServer()
-    });
-  }
 });
 
 function closeProfileEditModal() {
@@ -477,26 +461,41 @@ function closeProfileEditModal() {
 $("closeProfileModalBtn")?.addEventListener("click", closeProfileEditModal);
 $("closeProfileBackdrop")?.addEventListener("click", closeProfileEditModal);
 
-$("profileEditForm")?.addEventListener("submit", (e) => {
+$("saveProfileBtn")?.addEventListener("click", (e) => {
   e.preventDefault();
-  const newName = $("editProfileNameInput")?.value.trim();
-  if (newName) {
-    window.ZHSound?.play("lock");
-    profile.name = newName;
-    profile.avatar = tempSelectedAvatar;
-    localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+  
+  if (!tempSelectedGender) {
+     window.ZHSound?.play("error");
+     if(navigator.vibrate) navigator.vibrate([100, 50, 100]);
+     showToast("PLEASE SELECT YOUR GENDER FIRST!");
+     return;
+  }
 
-    paintTopProfile();
-    closeProfileEditModal();
-    showToast("Profile Updated!");
+  const rawUser = ($("usernameInput")?.value.trim() || "user_01").replace(/^@+/, "").replace(/[^a-zA-Z0-9_]/g, "_").toUpperCase();
+  const newName = $("nameInput")?.value.trim() || "New Operative";
+  const newBio = $("bioInput")?.value.trim() || "Tactical Survivor • Read the cards, outbluff the room.";
 
-    if (socket && socket.connected) {
-      socket.emit("update_profile_info", {
-        sessionId: playerSessionId,
-        name: profile.name,
-        avatar: getEffectiveLocalAvatarForServer()
-      });
-    }
+  window.ZHSound?.play("lock");
+  
+  // 🔥 FIX: SAVE बटन दबने पर ही असली डेटाबेस में जेंडर सेव होगा
+  window.ZHAuth?.setGender(tempSelectedGender);
+  
+  profile.name = newName;
+  profile.avatar = tempSelectedAvatar;
+  localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+  localStorage.setItem("zh_player_username", rawUser);
+  localStorage.setItem("zh_player_bio", newBio);
+
+  paintTopProfile();
+  closeProfileEditModal();
+  showToast("Profile Updated!");
+
+  if (socket && socket.connected) {
+    socket.emit("update_profile_info", {
+      sessionId: playerSessionId,
+      name: profile.name,
+      avatar: profile.avatar
+    });
   }
 });
 

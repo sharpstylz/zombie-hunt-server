@@ -92,7 +92,29 @@ body {
   top: 0;
   z-index: 20;
 }
-
+/* 🔥 HEADER LEAVE BUTTON (BOT ROOM) 🔥 */
+.header-leave-btn {
+  border: 1px solid var(--red-border);
+  background: var(--red-bg);
+  color: var(--red-text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-family: "Oswald", sans-serif;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  z-index: 10;
+}
+.header-leave-btn:hover {
+  background: var(--red-text);
+  color: white;
+  border-color: var(--red-text);
+}
 .game-title {
   text-align: center;
   font-family: "Bebas Neue", sans-serif;
@@ -162,7 +184,7 @@ body {
 
 /* Layout Grid */
 .room-layout {
-  width: min(1300px, calc(100% - 30px));
+  width: min(1550px, calc(100% - 30px));
   margin: 16px auto;
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -527,19 +549,18 @@ body {
   width: min(1300px, calc(100% - 30px));
   margin: 10px auto 25px;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end; /* 🔥 इसे space-between से हटाकर flex-end किया ताकि सब राइट में खिसक जाए */
   align-items: center;
-  gap: 10px;
+  gap: 15px; /* स्टेटस और बटन्स के बीच का गैप */
 }
 
+/* अगर स्टेटस टेक्स्ट लेफ्ट में चाहिए, तो इसे मार्जिन ऑटो दे दो */
 .footer-status {
   color: var(--muted);
   font-size: 8px;
   font-weight: 800;
   letter-spacing: 0.1em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  margin-right: auto; /* 🔥 यह स्टेटस को लेफ्ट में चिपका देगा और बटन्स को राइट में धक्का देगा */
 }
 
 .pulse {
@@ -553,7 +574,7 @@ body {
 
 .footer-buttons {
   display: flex;
-  gap: 10px;
+  gap: 15px;
   align-items: center;
   flex-shrink: 0;
 }
@@ -983,37 +1004,180 @@ body {
   box-shadow: 0 8px 20px rgba(48, 75, 92, 0.3) !important;
   font-size: 11px !important;
 }
+/* 🔥 COMPACT ENEMY SECTORS BUTTON (IN TEAM HEADER) 🔥 */
+.compact-enemy-btn {
+  border: 1px solid var(--box-blue-border);
+  background: white;
+  color: var(--blue-dark);
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.compact-enemy-btn:hover { background: var(--blue-dark); color: white; }
 
+/* 🔥 ROUND SUMMARY GAP FIX 🔥 */
+.team-grid { margin-bottom: 24px !important; } /* टीम मेंबर्स और राउंड 2 के बीच बढ़िया गैप दे दिया */
+
+/* =========================================================
+   🔥 STRICT MOBILE RESPONSIVE FIX (100DVH, 2x2 GRID & CHAT LOCK) 🔥
+========================================================= */
 @media (max-width: 900px) {
+  html, body {
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior-y: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 1. TOPBAR */
+  .header-leave-btn { padding: 4px 10px; font-size: 9px; }
   .topbar {
-    height: 54px;
-    padding: 6px 10px;
+    height: 52px;
+    padding: 5px 3vw;
     gap: 6px;
     flex-wrap: nowrap;
+    flex-shrink: 0;
   }
   .game-title { font-size: 18px; }
-  .round-box { min-width: 52px; padding: 3px 8px; }
-  .round-box strong { font-size: 15px; }
+  .round-box { min-width: 72px; padding: 6px 8px; }
+  .round-box strong { font-size: 14px; }
+  .round-box small { font-size: 11px; }
 
-  .room-layout { grid-template-columns: 1fr; width: calc(100% - 16px); margin: 10px auto; gap: 10px; }
-  .team-panel, .intel-panel, .chat-panel { height: auto; min-height: 240px; max-height: 360px; padding: 12px; border-radius: 14px; }
-  .panel-heading-row h2 { font-size: 16px; }
-  .panel-heading-row small { font-size: 6.5px; letter-spacing: 0.06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; }
 
-  .team-member { padding: 7px 8px; gap: 8px; }
-  .team-member img { width: 32px; height: 32px; }
-  .member-info strong { font-size: 10px; }
-  .member-info small { font-size: 7px; }
-  .status-tag { font-size: 7px !important; white-space: nowrap; }
+  /* 2. SPECTATOR BANNER */
+  .spectator-banner {
+    width: calc(100% - 6vw);
+    margin: 8px auto 0;
+    padding: 8px 10px !important;
+    border-radius: 10px !important;
+    flex-shrink: 0;
+  }
+  .banner-left strong { font-size: 11px; }
+  .banner-left span { font-size: 9px; }
+  .banner-leave-btn { padding: 6px 10px; font-size: 8px; }
 
-  .chat-input input { padding: 7px 10px; font-size: 8.5px; }
-  .chat-input button { padding: 0 11px; font-size: 8px; }
+  /* 3. MAIN LAYOUT LOCK */
+  .room-layout {
+    flex: 1;
+    width: calc(100% - 6vw);
+    margin: 10px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0; /* फ्लेक्सिबल चैट को स्क्रीन से बाहर जाने से रोकेगा */
+    padding: 0;
+  }
 
-  .room-footer, .spectator-banner { width: calc(100% - 16px); flex-wrap: wrap; gap: 8px; }
-  .footer-status { font-size: 7px; max-width: 100%; }
-  .footer-buttons { flex-wrap: nowrap; width: 100%; justify-content: space-between; gap: 6px; }
-  .auto-ready-wrap { padding: 5px 8px; gap: 5px; }
-  .toggle-label { font-size: 7.5px; }
-  .leave-room-btn { padding: 8px 10px; font-size: 8px; }
-  .deploy-btn { padding: 8px 12px; font-size: 8px; }
+  /* 4. SQUAD PANEL & 2x2 GRID */
+  .team-panel {
+    height: auto;
+    flex: none;
+    padding: 12px;
+    border-radius: 14px;
+    max-height: none;
+  }
+  .panel-heading-row { padding-bottom: 6px; }
+  .panel-heading-row h2 { font-size: 16px; margin: 0; }
+  .panel-heading-row small { font-size: 7.5px; }
+
+  .team-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+    margin-top: 8px;
+  }
+  .team-member { padding: 8px; gap: 8px; }
+  .member-avatar-wrap { width: 34px !important; height: 34px !important; }
+  .team-member img { width: 34px; height: 34px; }
+  .member-info strong { font-size: 11px; }
+  .member-info small { font-size: 7.5px; }
+  .status-tag { display: none; } /* फालतू भीड़ से बचने के लिए छिपाया */
+
+  .round-summary { margin-top: 8px; padding: 8px; }
+  .round-summary strong { font-size: 18px; }
+
+  /* 5. CHAT PANEL (Takes remaining space) */
+  .chat-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 12px;
+    border-radius: 14px;
+    max-height: none;
+  }
+  .chat-messages {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 4px;
+    margin-bottom: 0;
+  }
+  .chat-bubble { padding: 8px 10px; font-size: 11px; }
+  .chat-input { margin-top: auto; padding-top: 6px; gap: 6px; }
+  .chat-input input { padding: 10px 12px; font-size: 11px; }
+  .chat-input button { padding: 0 14px; font-size: 10px; }
+
+  /* 6. BOTTOM FOOTER CONTROLS */
+  .room-footer {
+    flex-shrink: 0;
+    width: calc(100% - 6vw);
+    margin: 0 auto 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .footer-status {
+    width: 100%;
+    text-align: center;
+    font-size: 8.5px;
+  }
+  .footer-buttons {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end !important; /* बटन्स को राइट में धकेल दिया */
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .auto-ready-wrap { 
+    padding: 6px 10px; 
+    gap: 6px; 
+    flex: none !important;     /* खिंचाव बंद */
+    width: auto !important;    /* साइज फिक्स */
+    height: 100%;
+    margin: 0;
+  }
+
+  .toggle-label { font-size: 9px; }
+  
+  .leave-room-btn { 
+    padding: 12px 14px; 
+    font-size: 10.5px; 
+    flex: 0.8; 
+    text-align: center; 
+  }
+  .deploy-btn { 
+    padding: 12px 18px !important; 
+    font-size: 10.5px !important; 
+    flex: none !important;     /* खिंचाव बंद */
+    width: auto !important;    /* साइज फिक्स */
+  }
+
+  /* 7. COMPACT MODALS */
+  .modal-box { padding: 16px; max-height: 85vh; }
+  .modal-header h2 { font-size: 18px; margin-bottom: 8px; }
+  .standings-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .standing-card { padding: 6px 8px; }
+  .standing-card strong { font-size: 11px; }
+  
+  .known-list, .roster-list, .pairings-list { max-height: 45vh; }
+  .known-card, .roster-item, .pairing-card { padding: 8px; margin-bottom: 6px; }
+  .roster-item img, .known-top img, .pairing-side img { width: 28px; height: 28px; }
 }

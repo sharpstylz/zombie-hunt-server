@@ -1,200 +1,1381 @@
-/* =========================================================
-   ZOMBIE HUNT — INSTAGRAM-STYLE DM, CALL & MUTE CSS
-   Location: public/messages/messages.css
-========================================================= */
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; font-family: "DM Sans", sans-serif; color: #18221d; background: #efe5ce; overflow-x: hidden; }
+/* 🔥 FIX: body overflow hidden so the topbar never shifts on Desktop! */
+html, body { height: 100%; font-family: "DM Sans", sans-serif; color: #000; background: #efe5ce; overflow: hidden; }
+
+/* =========================================================
+   KILL SWITCH: PERMANENTLY HIDE GLOBAL MUTE BUTTON HERE
+========================================================= */
+body > button[style*="border-radius: 50%"], 
+body > button[style*="z-index: 10000"],
+#globalAudioBtn, 
+.audio-btn, 
+.game-mute-btn {
+  display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important;
+  z-index: -9999 !important; width: 0 !important; height: 0 !important; position: absolute !important;
+  top: -9999px !important; left: -9999px !important;
+}
 
 /* TOP NAV */
-.topbar { height: 76px; padding: 0 4vw; display: flex; align-items: center; justify-content: space-between; background: rgba(246, 238, 218, 0.82); backdrop-filter: blur(20px); border-bottom: 1.5px solid rgba(24, 34, 29, 0.14); }
+.topbar { height: 76px; padding: 0 4vw; display: flex; align-items: center; justify-content: space-between; background: rgba(246, 238, 218, 0.82); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,0,0,0.05); }
 .nav-pill-btn { border: 1.5px solid rgba(24, 34, 29, 0.2); background: rgba(255, 250, 238, 0.92); color: #18221d; padding: 8px 16px; border-radius: 22px; font-family: "Oswald", sans-serif; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; transition: 0.2s; }
 .nav-pill-btn:hover { transform: translateY(-2px); background: #18221d; color: #f5c85b; }
 .dm-brand-head { display: flex; align-items: center; gap: 11px; }
 .brand-dm-icon { width: 34px; height: 34px; object-fit: contain; }
-.dm-title { font-family: "Bebas Neue", sans-serif; font-size: 28px; line-height: 1; }
-.dm-title i { color: #d63d2a; font-style: normal; }
-.dm-sub { font-size: 8.5px; font-weight: 800; letter-spacing: 2px; color: #545e57; }
+.dm-title { font-family: "Bebas Neue", sans-serif; font-size: 28px; line-height: 1; color: #18221d; }
 .top-right-actions { display: flex; gap: 10px; }
 
-/* DM SHELL */
-.dm-page-shell { width: min(1220px, 95vw); height: calc(100vh - 104px); min-height: 540px; margin: 14px auto; background: rgba(252, 246, 230, 0.88); backdrop-filter: blur(20px); border: 2px solid rgba(24, 34, 29, 0.16); border-radius: 26px; display: grid; grid-template-columns: 370px 1fr; overflow: hidden; box-shadow: 0 28px 70px rgba(24, 34, 29, 0.16); }
+/* =========================================================
+   UI SHELL 
+========================================================= */
+.dm-page-shell { 
+  width: 98vw; 
+  max-width: 1400px;
+  height: calc(100vh - 100px); 
+  min-height: 540px; 
+  margin: 12px auto 12px 1vw; 
+  display: flex; 
+  gap: 300px; /* गैप */
+  background: transparent; 
+  border: none; 
+}
 
-/* SIDEBAR */
-.dm-sidebar { border-right: 1.5px solid rgba(24, 34, 29, 0.13); display: flex; flex-direction: column; background: rgba(247, 239, 220, 0.65); min-height: 0; }
-.sidebar-search-box { padding: 16px; border-bottom: 1px solid rgba(24, 34, 29, 0.1); }
-.sidebar-search-box input { width: 100%; padding: 11px 14px; border-radius: 14px; border: 1.5px solid rgba(24, 34, 29, 0.16); background: #fff9ed; font-family: inherit; font-size: 13px; font-weight: 600; outline: none; }
-.sidebar-search-box input:focus { border-color: #2e7d5b; }
+/* ---------------- SIDEBAR (Contacts) ---------------- */
+.dm-sidebar { 
+  width: 340px; 
+  background: #ffffff; 
+  border-radius: 35px; /* Fully rounded */
+  display: flex; 
+  flex-direction: column; 
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06); 
+  overflow: hidden;
+}
 
-.dm-folder-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1.5px solid rgba(24, 34, 29, 0.12); }
-.folder-tab { border: 0; border-bottom: 3px solid transparent; background: transparent; padding: 13px 10px; font-family: "Oswald", sans-serif; font-size: 12.5px; font-weight: 800; letter-spacing: 1.2px; color: #626c65; display: flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer; transition: 0.2s; }
-.folder-tab.active { color: #18221d; border-bottom-color: #18221d; background: rgba(255, 255, 255, 0.45); }
-.tab-count-pill { font-size: 10px; padding: 2px 7px; border-radius: 12px; background: rgba(24, 34, 29, 0.12); color: #18221d; }
-.tab-count-pill.request-pill { background: #d63d2a; color: #ffffff; }
+.sidebar-search-box { padding: 12px; display: flex; align-items: center; }
+.tg-search-wrap { display: flex; align-items: center; background: #f1f1f1; border-radius: 20px; width: 100%; padding: 0 12px; }
+.tg-search-wrap svg { width: 14px; height: 14px; fill: #999; flex-shrink: 0; }
+.tg-search-wrap input { flex: 1; border: none; background: transparent; padding: 8px 10px; font-size: 13px; outline: none; }
 
-.folder-rule-hint { font-size: 10.5px; font-weight: 700; color: #545e57; background: rgba(24, 34, 29, 0.05); padding: 8px 14px; border-bottom: 1px solid rgba(24, 34, 29, 0.08); }
-.dm-thread-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
-.thread-item { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 16px; border: 1.5px solid transparent; background: rgba(255, 251, 240, 0.65); cursor: pointer; transition: 0.16s; }
-.thread-item:hover { background: #fff9ed; border-color: rgba(24, 34, 29, 0.14); }
-.thread-item.active-thread { background: #ffffff; border-color: #18221d; box-shadow: 0 8px 20px rgba(24, 34, 29, 0.08); }
-.thread-avatar-box { width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0; }
-.thread-avatar-box > img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid #18221d; }
+.dm-folder-tabs { display: flex; border-bottom: 1px solid #eaeaea; }
+.folder-tab { flex: 1; border: none; background: transparent; padding: 12px 0; font-size: 13px; font-weight: 700; color: #707579; cursor: pointer; border-bottom: 3px solid transparent; transition: 0.2s; display: flex; justify-content: center; gap: 6px; align-items: center; }
+.folder-tab.active { color: #b38618; border-bottom-color: #b38618; }
+.tab-count-pill { font-size: 10px; padding: 2px 6px; border-radius: 10px; background: #f1f1f1; color: #707579; font-weight: bold; }
+.folder-tab.active .tab-count-pill { background: #b38618; color: #fff; }
+
+.dm-thread-list { flex: 1; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; }
+.dm-thread-list::-webkit-scrollbar { width: 4px; }
+.dm-thread-list::-webkit-scrollbar-thumb { background: #dcdcdc; border-radius: 4px; }
+
+/* 🔥 FIX: Blocked Contact Grayscale Effect */
+.thread-item { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 10px; cursor: pointer; transition: 0.2s; margin-bottom: 2px; user-select: none; -webkit-user-select: none; }
+.thread-item:hover { background: #f4f4f5; }
+.thread-item.active-thread { background: #18221d; }
+.thread-item.is-blocked { filter: grayscale(100%); opacity: 0.55; }
+.thread-item.is-blocked:hover { opacity: 0.8; }
+
+.thread-avatar-box { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; position: relative; }
+.thread-avatar-box > img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .thread-info { flex: 1; min-width: 0; }
-.thread-top-line { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-.thread-top-line strong { font-size: 13.5px; color: #18221d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.thread-time { font-size: 10px; font-weight: 700; color: #778079; flex-shrink: 0; }
-.thread-preview-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 3px; }
-.thread-preview-line p { font-size: 12px; color: #545e57; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.thread-item.unread-thread .thread-preview-line p { font-weight: 800; color: #18221d; }
-.unread-dot { width: 9px; height: 9px; border-radius: 50%; background: #d63d2a; flex-shrink: 0; }
+.thread-top-line { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; }
+.thread-top-line strong { font-size: 14px; font-weight: 600; color: #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display:flex; align-items:center; }
+.active-thread .thread-top-line strong { color: #f5c85b; }
 
-/* CHAT WINDOW */
-.dm-chat-window { display: flex; flex-direction: column; min-height: 0; background: rgba(255, 252, 244, 0.72); }
-.dm-empty-state { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px; gap: 12px; }
-.empty-icon-circle { width: 84px; height: 84px; border-radius: 50%; background: #18221d; display: grid; place-items: center; box-shadow: 0 14px 30px rgba(0,0,0,0.18); }
-.dm-empty-state h2 { font-family: "Bebas Neue", sans-serif; font-size: 36px; }
-.dm-empty-state p { font-size: 13px; color: #545e57; max-width: 380px; }
-.start-chat-cta { border: 0; background: #18221d; color: #f5c85b; padding: 12px 22px; border-radius: 14px; font-family: "Oswald", sans-serif; font-size: 13px; font-weight: 800; cursor: pointer; }
+.thread-time { font-size: 11px; color: #8c8c8c; flex-shrink: 0; }
+.active-thread .thread-time { color: #a0aab2; }
+.thread-preview-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.thread-preview-line p { font-size: 13px; color: #707579; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
+.active-thread .thread-preview-line p { color: #fff; }
 
-.dm-active-conversation { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-.chat-partner-header { height: 76px; padding: 0 22px; border-bottom: 1.5px solid rgba(24, 34, 29, 0.12); background: rgba(255, 250, 238, 0.9); display: flex; align-items: center; justify-content: space-between; }
-.partner-left { display: flex; align-items: center; gap: 12px; cursor: pointer; min-width: 0; }
-.mobile-back-threads { display: none; border: 1px solid rgba(24, 34, 29, 0.2); background: #fff9ed; width: 34px; height: 34px; border-radius: 50%; font-weight: 900; cursor: pointer; }
-.partner-avatar-wrap { position: relative; width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0; }
-.partner-avatar-wrap > img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid #18221d; }
-.partner-name-row { display: flex; align-items: center; gap: 4px; }
-.partner-name-row strong { font-family: "Oswald", sans-serif; font-size: 17px; letter-spacing: 0.6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.partner-meta { min-width: 0; }
-.partner-meta small { display: block; font-size: 11px; font-weight: 700; color: #2e7d5b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.unread-badge { background: #cfd8dc; color: #fff; font-size: 11px; font-weight: bold; padding: 2px 6px; border-radius: 12px; min-width: 20px; text-align: center; }
+.thread-item.unread-thread .unread-badge { background: #b38618; }
+.active-thread.unread-thread .unread-badge { background: #fff; color: #18221d; }
 
-.partner-right-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-.header-action-btn { border: 1.5px solid rgba(24, 34, 29, 0.2); background: #fff9ed; color: #18221d; padding: 7px 12px; border-radius: 11px; font-family: "Oswald", sans-serif; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-.header-action-btn.view-prof-btn { background: #18221d; color: #f5c85b; border-color: #18221d; }
-.header-action-btn.call-btn { background: #2e7d5b; color: #fff; border-color: #2e7d5b; font-size: 13px; }
-.header-action-btn.mute-btn { background: #c94735; color: #fff; border-color: #c94735; font-size: 13px; }
+/* ---------------- RIGHT PANEL ---------------- */
+.dm-chat-window { 
+  flex: 1; display: flex; flex-direction: column; background: transparent; 
+  position: relative; max-width: 820px; 
+}
 
-/* MESSAGES */
-.dm-messages-stream { flex: 1; overflow-y: auto; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
-.msg-row { display: flex; flex-direction: column; max-width: 72%; }
-.msg-row.incoming { align-self: flex-start; align-items: flex-start; }
-.msg-row.outgoing { align-self: flex-end; align-items: flex-end; }
-.msg-bubble { padding: 12px 16px; border-radius: 18px; font-size: 13.5px; line-height: 1.45; font-weight: 500; box-shadow: 0 6px 16px rgba(24, 34, 29, 0.06); }
-.msg-row.incoming .msg-bubble { background: #ffffff; color: #18221d; border: 1.5px solid rgba(24, 34, 29, 0.12); border-bottom-left-radius: 4px; }
-.msg-row.outgoing .msg-bubble { background: linear-gradient(135deg, #1b2a23, #121c17); color: #faf3df; border: 1px solid rgba(245, 200, 91, 0.3); border-bottom-right-radius: 4px; }
-.msg-foot-meta { display: flex; gap: 6px; font-size: 10px; font-weight: 700; color: #6c756e; margin-top: 4px; padding: 0 4px; }
-.seen-receipt { color: #2e7d5b; font-weight: 900; }
-.sent-receipt { color: #8a928c; }
+.dm-empty-state { flex: 1; display: flex; align-items: center; justify-content: center; }
+.dm-empty-pill { background: rgba(0,0,0,0.3); color: #fff; padding: 6px 16px; border-radius: 16px; font-size: 13px; font-weight: 500; backdrop-filter: blur(8px); }
 
-/* REQUEST BANNER & COMPOSER */
-.request-gate-banner { background: #18221d; color: #faf3df; border-top: 2px solid #d4aa36; padding: 16px 22px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.stealth-tag { display: inline-block; font-family: "Oswald", sans-serif; font-size: 9.5px; color: #f5c85b; margin-bottom: 4px; }
-.gate-btn { border: 0; padding: 11px 18px; border-radius: 12px; font-family: "Oswald", sans-serif; font-size: 12px; font-weight: 800; cursor: pointer; }
-.decline-btn { background: rgba(214, 61, 42, 0.2); color: #f87171; }
-.accept-btn { background: linear-gradient(135deg, #2e7d5b, #1e5c41); color: #ffffff; }
+.dm-active-conversation { flex: 1; display: flex; flex-direction: column; height: 100%; position:relative; }
 
-.dm-composer-bar { padding: 14px 20px; background: rgba(255, 250, 238, 0.92); border-top: 1.5px solid rgba(24, 34, 29, 0.12); display: flex; gap: 10px; }
-.dm-composer-bar input { flex: 1; padding: 13px 16px; border-radius: 16px; border: 1.5px solid rgba(24, 34, 29, 0.18); font-size: 13.5px; outline: none; }
-.dm-send-btn { border: 0; background: linear-gradient(135deg, #22332b, #121d18); color: #f5c85b; padding: 0 24px; border-radius: 16px; font-family: "Oswald", sans-serif; font-size: 13px; font-weight: 800; cursor: pointer; flex-shrink: 0; white-space: nowrap; }
+/* Header Box */
+.chat-partner-header { height: 56px; padding: 0 16px; background: #ffffff; border-radius: 35px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 16px rgba(0,0,0,0.06); flex-shrink: 0; z-index: 10; }
+.partner-left { display: flex; align-items: center; gap: 12px; }
+.mobile-back-threads { display: none !important; }
+.partner-avatar-wrap { width: 36px; height: 36px; border-radius: 50%; cursor: pointer;}
+.partner-avatar-wrap img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.partner-meta { display: flex; flex-direction: column; justify-content: center; }
+.partner-meta strong { font-size: 14.5px; font-weight: 600; color: #000; display:flex; align-items:center; }
+.partner-meta small { font-size: 12px; color: #b38618; font-weight: 600;}
 
-/* MODALS */
-.hidden { display: none !important; }
-.modal { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; z-index: 9999; }
-.modal-backdrop { position: absolute; inset: 0; background: rgba(14, 20, 17, 0.75); backdrop-filter: blur(8px); }
-.modal-box { position: relative; z-index: 2; width: min(480px, 100%); max-height: 85vh; overflow-y: auto; background: #f4ead5; border: 2px solid rgba(24, 34, 29, 0.2); border-radius: 26px; padding: 24px; text-align: center; }
-.modal-close { position: absolute; top: 12px; right: 14px; width: 30px; height: 30px; border-radius: 50%; border: 0; font-size: 20px; cursor: pointer; }
-.modal-eyebrow { font-size: 9px; font-weight: 900; letter-spacing: 1.8px; color: #2e7d5b; }
-.quick-roster-list { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+.partner-right-actions { display: flex; align-items: center; gap: 2px; }
+.tg-icon-btn { width: 36px; height: 36px; border-radius: 50%; border: none; background: transparent; display: grid; place-items: center; cursor: pointer; transition: 0.2s; }
+.tg-icon-btn:hover { background: #f4f4f5; }
+.tg-icon-btn svg { width: 18px; height: 18px; fill: #18221d; }
 
-/* MUTE TOGGLE SWITCHES */
-.mute-toggle-row { display: flex; justify-content: space-between; align-items: center; background: #fff9ed; padding: 12px 16px; border-radius: 14px; border: 1.5px solid rgba(24,34,29,0.1); }
+.header-menu-wrap { position: relative; z-index: 100; }
+.header-dropdown { position: absolute; top: 100%; right: 10px; background: #ffffff; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.15); display: flex; flex-direction: column; width: 220px; padding: 8px 0; transform: scale(0.95); opacity: 0; pointer-events: none; transition: 0.15s; }
+.header-dropdown.show { transform: scale(1); opacity: 1; pointer-events: auto; }
+.header-dropdown button { text-align: left; padding: 10px 16px; background: transparent; border: none; font-size: 13px; font-weight: 600; color: #18221d; cursor: pointer; transition: 0.2s; }
+.header-dropdown button:hover { transform: translateY(-2px); background: #f4f4f5; color: #b38618; }
+.header-dropdown button.danger { color: #d63d2a; }
+
+/* Messages Stream */
+.dm-messages-stream { 
+  flex: 1; 
+  overflow-y: auto; 
+  padding: 16px 4px; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 6px; 
+  /* 🔥 Fade Out Effect for Desktop */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 30px, black calc(100% - 30px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 30px, black calc(100% - 30px), transparent 100%);
+}
+.dm-messages-stream::-webkit-scrollbar { width: 6px; }
+.dm-messages-stream::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); border-radius: 10px; }
+
+/* 🔥 FIX: Message Bubbles (Long Press Support) */
+.msg-row { display: flex; flex-direction: column; max-width: 70%; transition: 0.3s; user-select: none; -webkit-user-select: none; }
+.msg-row.incoming { align-self: flex-start; }
+.msg-row.outgoing { align-self: flex-end; cursor: pointer; }
+.msg-row.outgoing:active .msg-bubble { transform: scale(0.98); opacity: 0.9; }
+
+.msg-bubble { position: relative; padding: 6px 10px 8px 12px; font-size: 14.5px; line-height: 1.35; box-shadow: 0 2px 8px rgba(0,0,0,0.08); word-break: break-word; transition: transform 0.15s ease; }
+.msg-row.incoming .msg-bubble { background: #ffffff; color: #000; border-radius: 24px 24px 24px 4px; }
+.msg-row.outgoing .msg-bubble { background: #faf3df; color: #18221d; border-radius: 24px 24px 4px 24px; border: 1px solid rgba(212,154,26,0.2); }
+
+.msg-meta {
+  float: right;
+  margin: 8px -4px -6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  color: #b38618;
+  white-space: nowrap !important;
+}
+.msg-row.incoming .msg-meta { color: #a0aab2; }
+.msg-seen-label { font-size: 10px; font-weight: 700; color: #8c6710; }
+.msg-meta svg { width: 15px !important; height: 15px !important; fill: currentColor; flex-shrink: 0; display: inline-block; }
+
+/* TYPING INDICATOR */
+.typing-indicator-wrap { padding: 4px 16px; margin-bottom: 8px; }
+.typing-bubble { background: #ffffff; padding: 10px 14px; border-radius: 16px 16px 16px 4px; display: inline-flex; gap: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.typing-bubble .dot { width: 6px; height: 6px; background: #a0aab2; border-radius: 50%; animation: typingDot 1.4s infinite ease-in-out; }
+.typing-bubble .dot:nth-child(1) { animation-delay: 0s; }
+.typing-bubble .dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-bubble .dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typingDot { 0%, 60%, 100% { transform: translateY(0); opacity: 0.6; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+/* COMPOSER BOX */
+.dm-composer-bar { padding: 8px 12px; background: #ffffff; border-radius: 35px; display: flex; align-items: center; gap: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); flex-shrink: 0; z-index: 10; }
+.tg-composer-wrap { flex: 1; display: flex; align-items: center; }
+/* 🔥 FIX: Padding badha di taki message aage se start ho */
+.tg-composer-wrap input { flex: 1; border: none; background: transparent; padding: 10px 20px; font-size: 14.5px; outline: none; }
+.dm-send-btn { width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.dm-send-btn svg { width: 24px; height: 24px; fill: #b38618; transition: 0.2s; }
+.dm-send-btn:hover svg { transform: scale(1.1); }
+
+/* Banners */
+.dm-blocked-banner { padding: 16px; background: #ffffff; text-align: center; color: #d63d2a; font-size: 14px; font-weight: bold; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); margin-top: 12px;}
+
+/* =========================================================
+   MUTE OPTIONS MODAL DESIGN
+========================================================= */
+.mute-toggle-row { display: flex; justify-content: space-between; align-items: center; background: #f9f9f9; padding: 12px 16px; border-radius: 14px; }
 .zh-switch { position: relative; display: inline-block; width: 44px; height: 24px; }
 .zh-switch input { opacity: 0; width: 0; height: 0; }
 .zh-slider { position: absolute; cursor: pointer; inset: 0; background: #c6bba4; border-radius: 24px; transition: .4s; }
 .zh-slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: .4s; }
-input:checked + .zh-slider { background: #d63d2a; }
+input:checked + .zh-slider { background: #b38618; }
 input:checked + .zh-slider:before { transform: translateX(20px); }
 
-/* FULL SCREEN CALL OVERLAY */
-.call-overlay { position: fixed; inset: 0; z-index: 999999; display: grid; place-items: center; color: #fff; font-family: "DM Sans", sans-serif; }
-.call-overlay-bg { position: absolute; inset: 0; background: rgba(14,20,17,0.92); backdrop-filter: blur(24px); }
-.call-content { position: relative; z-index: 2; text-align: center; }
-.call-status-tag { font-family: "Oswald", sans-serif; font-size: 14px; letter-spacing: 2px; color: #f5c85b; margin-bottom: 24px; display: block; }
-.call-avatar-pulse { width: 140px; height: 140px; border-radius: 50%; margin: 0 auto 20px; position: relative; }
-.call-avatar-pulse::before { content: ""; position: absolute; inset: -20px; border-radius: 50%; border: 2px solid rgba(245,200,91,0.5); animation: callPulse 1.5s infinite; }
-.call-avatar-pulse img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 4px solid #f5c85b; }
-@keyframes callPulse { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
-#callTargetName { font-family: "Bebas Neue", sans-serif; font-size: 46px; letter-spacing: 1px; margin-bottom: 6px; }
-#callTimerDisplay { font-family: "Oswald", sans-serif; font-size: 18px; color: #a3b0a8; margin-bottom: 40px; }
-.call-controls-row { display: flex; gap: 24px; justify-content: center; align-items: center; }
-.call-btn-circle { width: 64px; height: 64px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; transition: 0.2s; }
-.call-btn-circle:hover { transform: scale(1.1); }
-.call-btn-circle svg { width: 32px; height: 32px; fill: white; }
-.btn-red { background: #d63d2a; box-shadow: 0 8px 24px rgba(214,61,42,0.4); }
-.btn-green { background: #22c55e; box-shadow: 0 8px 24px rgba(34,197,94,0.4); }
-.btn-dark { background: #26352d; color: #fff; font-size: 24px; border: 2px solid rgba(255,255,255,0.2); }
-.btn-dark.mic-off { background: #d63d2a; border-color: #d63d2a; }
+/* =========================================================
+   WHATSAPP-STYLE ADVANCED SEARCH RESULTS UI
+========================================================= */
+.adv-search-item { 
+  padding: 10px 16px; 
+  cursor: pointer; 
+  display: flex; 
+  align-items: center; 
+  gap: 12px; 
+  transition: 0.2s ease; 
+  background: transparent;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.adv-search-item:hover { 
+  background: var(--adv-search-hover, #f0f0f0); 
+}
+.adv-search-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+.adv-search-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start; /* Forces name to left */
+  gap: 2px;
+  min-width: 0; 
+}
+.adv-search-name {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #000000;
+  font-family: "DM Sans", sans-serif;
+  margin: 0;
+  line-height: 1.2;
+  text-align: left;
+  width: 100%;
+}
+.adv-search-text-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  color: #666666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+.adv-search-text-row .msg-highlight { 
+  background: #f5c85b; 
+  color: #000; 
+  font-weight: bold; 
+  border-radius: 3px; 
+  padding: 0 4px;
+}
 
-.toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 20px); background: #18221d; color: #fff3cd; padding: 11px 22px; border-radius: 20px; font-size: 12px; font-weight: 800; opacity: 0; pointer-events: none; transition: .25s; z-index: 10000; }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
+/* MODALS */
+.hidden { display: none !important; }
+.modal { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; z-index: 9999; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(8px); }
+.modal-box { position: relative; z-index: 2; width: min(400px, 100%); background: #ffffff; border-radius: 16px; padding: 24px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+.modal-close { position: absolute; top: 12px; right: 14px; width: 30px; height: 30px; border-radius: 50%; border: 0; background: #f1f1f1; font-size: 16px; cursor: pointer; }
 
-/* BOTTOM-SHEET FIX */
-#threadContextMenu .modal-backdrop { z-index: 10400 !important; }
-.bottom-sheet-menu { position: absolute; bottom: 0; left: 0; right: 0; background: #f4ead5; border-top-left-radius: 28px; border-top-right-radius: 28px; box-shadow: 0 -10px 40px rgba(0,0,0,0.6); transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); z-index: 10500 !important; padding-bottom: max(20px, env(safe-area-inset-bottom)); pointer-events: auto !important; }
-#threadContextMenu:not(.hidden) .bottom-sheet-menu { transform: translateY(0); }
-.sheet-drag-handle { width: 44px; height: 5px; background: rgba(24, 34, 29, 0.15); border-radius: 4px; margin: 12px auto 20px; }
-.context-profile-info { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1.5px solid rgba(24, 34, 29, 0.1); margin-bottom: 12px; }
-.context-profile-info img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid #18221d; }
-.context-profile-info h3 { font-family: "Oswald", sans-serif; font-size: 18px; letter-spacing: 0.5px; color: #18221d; }
-.context-actions-list { display: flex; flex-direction: column; gap: 6px; }
-.context-action-btn { position: relative; z-index: 10505 !important; display: flex; align-items: center; gap: 14px; background: transparent; border: none; width: 100%; text-align: left; padding: 14px 12px; border-radius: 14px; font-family: "Oswald", sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.5px; color: #18221d; cursor: pointer; transition: background 0.15s; }
-.context-action-btn:hover, .context-action-btn:active { background: rgba(24, 34, 29, 0.05); }
-.context-action-btn .icon { font-size: 18px; width: 24px; text-align: center; }
-.context-action-btn.danger-btn { color: #c94735; }
-
+/* DESKTOP RIGHT CLICK MENU & MESSAGE CONTEXT MENU */
+.desktop-context-menu { position: fixed; background: #ffffff; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.2); display: flex; flex-direction: column; width: 220px; padding: 8px 0; z-index: 10000; overflow: hidden; }
+.desktop-context-menu button { text-align: left; padding: 12px 16px; background: transparent; border: none; font-size: 13.5px; font-weight: 600; color: #18221d; cursor: pointer; transition: 0.2s; }
+.desktop-context-menu button:hover { background: #f4f4f5; color: #b38618; }
+.desktop-context-menu button.danger { color: #d63d2a; }
+.desktop-context-menu button.danger:hover { background: #fef2f2; color: #b91c1c; }
 
 /* =========================================================
-   STRICT MOBILE RESPONSIVE FIX (NO TEXT WRAPPING)
+   🔥 STRICT MOBILE RESPONSIVE FIX (PERFECT SCROLL & FLOATING LAYOUT)
 ========================================================= */
 @media (max-width: 860px) {
-  html, body {
-    height: 100dvh;
-    overflow: hidden;
-    overscroll-behavior-y: none;
+  /* 1. Prevent body from scrolling so only chat scrolls */
+  .grain { display: none; }
+  body { 
+    background: linear-gradient(135deg, #a8d5ba, #e5cf92) !important; 
+    background-attachment: fixed !important;
+    overflow: hidden !important; 
   }
-  .topbar {
-    height: 60px;
-    padding: 0 4vw;
-    flex-wrap: nowrap;
-  }
-  .dm-brand-head { gap: 6px; white-space: nowrap; }
-  .brand-dm-icon { width: 24px; height: 24px; }
-  .dm-title { font-size: 20px; white-space: nowrap; }
-  .dm-sub { font-size: 7px; white-space: nowrap; }
-  .nav-pill-btn { padding: 4px 8px; font-size: 9px; white-space: nowrap; }
   
+  .topbar { height: 60px; padding: 0 4vw; flex-shrink: 0; }
+  .dm-title { font-size: 24px; }
+  .brand-dm-icon { width: 28px; height: 28px; }
+
+  /* 1. यह चैट लिस्ट (होम) के लिए है - यहाँ तुमने जो अपना कस्टम छोटा साइज बनाया था, वो डालो */
   .dm-page-shell { 
-    grid-template-columns: 1fr; 
-    height: calc(100dvh - 70px); 
-    width: 100%; 
-    margin: 4px 0; 
-    border-radius: 16px;
+    flex-direction: column; 
+    gap: 0; 
+    width: calc(100% - 100px); 
+    max-width: 100%; 
+    height: calc(100dvh - 60px - 100px); /* Perfect height */
+    margin: 50px auto; 
+    background: transparent;
   }
   
+/* 2. यह चैट ओपन होने के बाद का साइज है - इसे पहले जैसा फुल सेट कर दिया है */
+  .dm-page-shell.mobile-chat-open {
+    width: calc(100% - 32px); 
+    height: calc(100dvh - 60px - 32px); 
+    margin: 16px auto;
+  }
+
+
+  /* 3. Sidebar (Chat List) is now perfectly rounded & floating */
+  .dm-sidebar { 
+    width: 100%; 
+    height: 100%; 
+    border-radius: 24px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+    border-right: none; 
+    background: #ffffff;
+    margin: 0;
+  }
+  
+  .sidebar-search-box { padding: 14px; flex-shrink: 0; }
+  .tg-search-wrap { background: #f1f1f1; border-radius: 24px; padding: 6px 14px; box-shadow: none; }
+  
+  /* Removed padding so border spans 100% full width end-to-end */
+  .dm-folder-tabs { padding: 0; margin-bottom: 4px; flex-shrink: 0; }
+  .folder-tab { font-size: 14px; padding: 14px 0; }
+  
+  .dm-thread-list { padding: 0 8px; flex: 1; overflow-y: auto; }
+  .thread-item { padding: 12px 14px; border-radius: 16px; margin-bottom: 2px; }
+  .thread-item.active-thread { background: #18221d; }
+  .thread-avatar-box { width: 50px; height: 50px; }
+  .thread-top-line strong { font-size: 15px; }
+  
+  /* 4. DM Chat Window Constraints */
+  .dm-chat-window { 
+    max-width: 100%; 
+    background: transparent;
+    padding: 0; 
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
   .dm-page-shell.mobile-chat-open .dm-sidebar { display: none; }
   .dm-page-shell:not(.mobile-chat-open) .dm-chat-window { display: none; }
-  .mobile-back-threads { display: inline-grid; place-items: center; }
+
+  /* 5. Fixed Floating Header (Always at Top) */
+  .chat-partner-header { 
+    border-radius: 24px; 
+    margin: 0 0 10px 0; 
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06); 
+    border: none; 
+    background: #ffffff;
+    height: 60px;
+    padding: 0 12px 0 6px;
+    flex-shrink: 0; 
+    z-index: 10;
+  }
   
-  .chat-partner-header { height: 60px; padding: 0 10px; gap: 8px; }
-  .partner-left { gap: 8px; min-width: 0; }
-  .partner-avatar-wrap { width: 32px; height: 32px; flex-shrink: 0; }
-  .partner-name-row strong { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .partner-meta { min-width: 0; }
-  .partner-meta small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 9px; }
-  .header-action-btn { padding: 4px 6px; font-size: 9px; white-space: nowrap; flex-shrink: 0; }
-  
-  .dm-messages-stream { padding: 12px; }
-  .msg-bubble { font-size: 11px; padding: 8px 12px; }
-  .dm-composer-bar { padding: 8px; gap: 6px; }
-  .dm-composer-bar input { padding: 8px 10px; font-size: 11px; }
-  .dm-send-btn { padding: 0 12px; font-size: 10px; white-space: nowrap; flex-shrink: 0; }
+  .mobile-back-threads { display: flex !important; align-items: center; justify-content: center; width: 40px; height: 40px; background: transparent; border: none; font-size: 22px; cursor: pointer; color: #18221d; }
+  .partner-avatar-wrap { width: 42px; height: 42px; }
+  .partner-meta strong { font-size: 15px; }
+
+  /* 6. Independent Scrollable Messages Stream */
+  .dm-messages-stream {
+    flex: 1; 
+    overflow-y: auto; 
+    padding: 20px 4px; /* ऊपर और नीचे 20px का खाली स्पेस दे दिया */
+    gap: 12px;
+    /* 🔥 ये वो जादुई कोड है जो चैट्स को हेडर से टकराने से पहले गायब कर देगा */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15px, black calc(100% - 15px), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 15px, black calc(100% - 15px), transparent 100%);
+  }
+
+  .msg-bubble { border-radius: 26px; padding: 10px 14px; font-size: 14.5px; box-shadow: 0 2px 5px rgba(0,0,0,0.04); }
+  .msg-row.incoming .msg-bubble { border-bottom-left-radius: 4px; }
+  .msg-row.outgoing .msg-bubble { border-bottom-right-radius: 4px; }
+
+  /* 7. Fixed Floating Input Bar (Always at Bottom) */
+  .dm-composer-bar { 
+    border-radius: 30px; 
+    margin: 10px 0 0 0; 
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08); 
+    border: none; 
+    background: #ffffff;
+    padding: 6px 12px;
+    flex-shrink: 0; 
+    z-index: 10;
+  }
+  .tg-composer-wrap input { font-size: 14.5px; padding: 10px 16px; }
 }
+```[cite: 19, 22]
+
+### 2. `messages.html` (Select All > Delete > Paste)
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZOMBIE HUNT — Encrypted Comms</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="messages.css">
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="../monetization-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../supabase-client.js"></script>
+</head>
+<body>
+  <div class="grain"></div>
+
+  <header class="topbar">
+    <button type="button" class="nav-pill-btn" id="backHubBtn"><span>←</span> <b>BACK</b></button>
+    <div class="dm-brand-head">
+      <img src="../icons/icon-messages.png" alt="Messages" class="brand-dm-icon" onerror="this.style.display='none'">
+      <div class="dm-title">DIRECT <i>COMMS</i></div>
+    </div>
+    <div class="top-right-actions">
+      <button type="button" class="nav-pill-btn" id="newMessageModalBtn"><b>+ NEW CHAT</b></button>
+    </div>
+  </header>
+
+  <main class="dm-page-shell">
+    <!-- LEFT SIDEBAR -->
+    <aside class="dm-sidebar" id="dmSidebarPane">
+      <div class="sidebar-search-box">
+        <div class="tg-search-wrap">
+          <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          <input type="text" id="threadSearchInput" placeholder="Search contacts..." autocomplete="off">
+        </div>
+      </div>
+      <div class="dm-folder-tabs">
+        <button type="button" class="folder-tab active" id="tabPrimaryBtn" data-folder="primary">
+          All Chats <span class="tab-count-pill" id="primaryCountBadge">0</span>
+        </button>
+        <button type="button" class="folder-tab" id="tabRequestsBtn" data-folder="requests">
+          Requests <span class="tab-count-pill" id="requestsCountBadge">0</span>
+        </button>
+      </div>
+      <div class="dm-thread-list" id="dmThreadList"></div>
+    </aside>
+
+    <!-- RIGHT PANE (Chat Window) -->
+    <section class="dm-chat-window" id="dmChatWindowPane">
+      <div class="dm-empty-state" id="dmEmptyState">
+        <span class="dm-empty-pill">Select a chat to start messaging</span>
+      </div>
+
+      <div class="dm-active-conversation hidden" id="dmActiveConversation">
+        <header class="chat-partner-header">
+          <div class="partner-left">
+            <button type="button" class="mobile-back-threads" id="mobileBackThreadsBtn">←</button>
+            <div class="partner-avatar-wrap" id="openPartnerProfileBtn">
+              <img id="partnerAvatarImg" src="../profile/avatars/char14.jpg" alt="Partner">
+            </div>
+            <div class="partner-meta" id="headerPrivacyMenuBtn" style="cursor: pointer; position: relative;">
+              <strong id="partnerDisplayName">VIKRAM_APEX</strong>
+              <small id="partnerSubStats">last seen recently</small>
+              <div class="header-dropdown" id="privacyDropdown" style="top:100%; left:0; width:220px; right:auto; transform-origin: top left;">
+                <button type="button" id="toggleTypingStatusBtn">👁️ Hide Typing Status</button>
+                <button type="button" id="toggleReadReceiptsBtn">✓✓ Turn Off Read Receipts</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="partner-right-actions">
+            <button type="button" class="tg-icon-btn" id="openAdvancedSearchBtn" title="Search in Chat">
+              <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            </button>
+            <button type="button" class="tg-icon-btn" id="startAudioCallBtn" title="Call">
+              <svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+            </button>
+            <div class="header-menu-wrap">
+              <button type="button" class="tg-icon-btn" id="openChatMenuBtn">
+                <svg viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+              </button>
+              <div class="header-dropdown" id="chatHeaderDropdown">
+                <button type="button" id="menuViewProfileBtn">👤 View Profile</button>
+                <button type="button" id="menuMuteToggleBtn">🔕 Mute Options</button>
+                <button type="button" id="menuClearChatBtn" class="danger">🗑️ Delete Chat</button>
+                <button type="button" id="menuBlockToggleBtn" class="danger">🚫 Block User</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="dm-messages-stream" id="dmMessagesStream"></div>
+        
+        <div class="typing-indicator-wrap hidden" id="typingIndicator">
+          <div class="typing-bubble">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+        </div>
+
+        <div class="request-gate-banner hidden" id="dmRequestGateBanner">
+          <p>Accept request from this operative?</p>
+          <div class="gate-btn-row">
+            <button type="button" class="gate-btn decline-btn" id="declineRequestBtn">DELETE</button>
+            <button type="button" class="gate-btn accept-btn" id="acceptRequestBtn">ACCEPT</button>
+          </div>
+        </div>
+
+        <form class="dm-composer-bar" id="dmComposerForm">
+          <div class="tg-composer-wrap">
+            <input type="text" id="dmMessageInput" maxlength="220" placeholder="Write a message..." autocomplete="off">
+          </div>
+          <button type="submit" class="dm-send-btn" id="dmActionBtn">
+            <svg id="micIconSvg" viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>
+            <svg id="sendIconSvg" class="hidden" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </button>
+        </form>
+        
+        <div class="dm-blocked-banner hidden" id="dmBlockedBanner">🚫 You blocked this contact.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 🔥 SIDEBAR RIGHT CLICK / LONG PRESS MENU -->
+  <div class="desktop-context-menu hidden" id="rightClickMenu">
+    <button type="button" id="rcViewProfileBtn">👤 View Profile</button>
+    <button type="button" id="rcMuteOptionsBtn">🔕 Mute Options</button>
+    <button type="button" id="rcClearChatBtn" class="danger">🗑️ Delete Chat</button>
+    <button type="button" id="rcBlockToggleBtn" class="danger">🚫 Block User</button>
+  </div>
+
+  <!-- 🔥 MESSAGE CONTEXT MENU (Right Click / Long Press) -->
+  <div class="desktop-context-menu hidden" id="msgContextMenu">
+    <button type="button" id="mcEditBtn">✏️ Edit Message</button>
+    <button type="button" id="mcUnsendBtn" class="danger">🚫 Unsend (Both Sides)</button>
+    <button type="button" id="mcDeleteBtn" class="danger">🗑️ Delete for Me</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  
+  <!-- MODALS -->
+  <!-- 🔥 CONFIRM DELETE MODAL -->
+  <div class="modal hidden" id="confirmDeleteModal">
+    <div class="modal-backdrop" id="closeConfirmBackdrop"></div>
+    <section class="modal-box" style="max-width:320px;">
+      <h3 style="margin-bottom:12px; font-family:'Oswald',sans-serif; color:#d63d2a; font-size: 22px;">DELETE MESSAGE?</h3>
+      <p style="font-size:13.5px; color:#555; margin-bottom:24px; font-weight:600;">Are you sure you want to delete this message for yourself? It will remain visible to the other operative.</p>
+      <div style="display:flex; gap:12px;">
+        <button type="button" id="cancelDeleteBtn" style="flex:1; padding:12px; border-radius:12px; border:1px solid #ccc; background:#f9f9f9; cursor:pointer; font-weight:bold; color:#333;">NO, CANCEL</button>
+        <button type="button" id="confirmDeleteBtn" style="flex:1; padding:12px; border-radius:12px; border:none; background:#d63d2a; color:#fff; cursor:pointer; font-weight:bold;">YES, DELETE</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal hidden" id="muteSettingsModal">
+    <div class="modal-backdrop" id="closeMuteBackdrop"></div>
+    <section class="modal-box" style="max-width:360px;">
+      <button type="button" class="modal-close" id="closeMuteBtn">×</button>
+      <h2 style="color:#18221d; margin-bottom: 20px;">MUTE SETTINGS</h2>
+      <div class="mute-toggle-row">
+        <div style="text-align:left;">
+          <strong style="display:block;font-size:14px;color:#18221d;">Mute Chat Notifications</strong>
+        </div>
+        <label class="zh-switch"><input type="checkbox" id="muteMessagesToggle"><span class="zh-slider"></span></label>
+      </div>
+      <div class="mute-toggle-row" style="margin-top:12px;">
+        <div style="text-align:left;">
+          <strong style="display:block;font-size:14px;color:#18221d;">Mute Call Notifications</strong>
+        </div>
+        <label class="zh-switch"><input type="checkbox" id="muteCallsToggle"><span class="zh-slider"></span></label>
+      </div>
+    </section>
+  </div>
+
+  <!-- ADVANCED SEARCH MODAL (POP-UP) -->
+  <div class="modal hidden" id="advancedSearchModal">
+    <div class="modal-backdrop" id="closeSearchBackdrop"></div>
+    <section class="modal-box" style="max-width:480px; padding: 0; overflow: hidden; display: flex; flex-direction: column; max-height: 80vh; border-radius: 20px;">
+      <div id="advSearchHeader" style="padding: 16px 20px; border-bottom: 1px solid rgba(0,0,0,0.06); display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 10;">
+        <button type="button" id="closeSearchBtn" style="background: transparent; border: none; font-size: 24px; cursor: pointer; color: #18221d; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin-left: -8px;">←</button>
+        <div class="tg-search-wrap" style="flex:1; background: transparent; padding: 0;">
+          <input type="text" id="advSearchInput" placeholder="Search in chat..." autocomplete="off" style="font-size: 18px; font-weight: 700; color: #18221d; width: 100%; border: none; outline: none; background: transparent;">
+        </div>
+      </div>
+      <div id="advSearchResults" style="flex: 1; overflow-y: auto; padding: 8px 0;">
+        <div style="text-align:center; padding: 40px 20px; color:#a0aab2; font-size:14px; font-weight: 500;">Type a word to find older messages.</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- NEW CHAT MODAL (FIXED SCROLL & BLUR) -->
+  <div class="modal hidden" id="newDmModal">
+    <div class="modal-backdrop" id="closeNewDmBackdrop"></div>
+    <section class="modal-box" style="display: flex; flex-direction: column; max-height: 80vh; overflow: hidden;">
+      <button type="button" class="modal-close" id="closeNewDmBtn">×</button>
+      <h2 style="margin-bottom:16px;">NEW CHAT</h2>
+      <div style="display:flex;gap:8px;margin-bottom:14px;flex-shrink:0;">
+        <input type="text" id="customTargetHandleInput" placeholder="Search contact or enter @handle..." style="flex:1;padding:11px 14px;border-radius:12px;border:1px solid #ccc;outline:none;">
+      </div>
+      <div class="quick-roster-list" id="quickDirectoryList" style="text-align:left;display:flex;flex-direction:column;gap:8px;flex:1;overflow-y:auto;padding-right:6px;"></div>
+    </section>
+  </div>
+
+  <!-- CALL OVERLAY -->
+  <div class="call-overlay hidden" id="activeCallOverlay">
+    <div class="call-overlay-bg" style="position:absolute;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(10px);"></div>
+    <div class="call-content" style="position:relative;z-index:2;text-align:center;color:#fff;">
+      <span id="callStatusTag" style="display:block;margin-bottom:20px;font-size:16px;letter-spacing:1px;">CALLING...</span>
+      <img id="callAvatarImg" src="../profile/avatars/char1.jpg" style="width:120px;height:120px;border-radius:50%;margin-bottom:10px;border:3px solid #b38618;">
+      <h2 id="callTargetName" style="font-size:32px;margin-bottom:8px;">NAME</h2>
+      <p id="callTimerDisplay" style="font-size:18px;color:#ccc;margin-bottom:40px;">00:00</p>
+      <div style="display:flex;justify-content:center;gap:20px;">
+        <button type="button" id="endCallBtn" style="width:60px;height:60px;border-radius:50%;background:#e53935;border:none;cursor:pointer;display:grid;place-items:center;"><svg viewBox="0 0 24 24" style="width:28px;fill:#fff;"><path d="M12 9c-3.3 0-6.4 1.1-8.9 3.2l-2.2-2.2C4.1 7.2 7.9 5.5 12 5.5s7.9 1.7 11.1 4.5l-2.2 2.2C18.4 10.1 15.3 9 12 9z"/></svg></button>
+      </div>
+    </div>
+  </div>
+  
+  <script src="messages.js"></script>
+</body>
+</html>
+```[cite: 20, 23]
+
+### 3. `messages.js` (Select All > Delete > Paste)
+```javascript
+/* =========================================================
+   ZOMBIE HUNT — TELEGRAM-STYLE DM ENGINE (v20 - Ultimate Context Menus)
+   Location: public/messages/messages.js
+========================================================= */
+
+const $ = id => document.getElementById(id);
+const AVATAR_FOLDER = "../profile/avatars/";
+const DM_STORAGE_KEY = "zh_dm_threads_v12"; 
+
+function showToast(msg) {
+  const el = $("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+function escapeHTML(str) {
+  const d = document.createElement("div");
+  d.textContent = String(str ?? "");
+  return d.innerHTML;
+}
+
+let activeFolder = "primary";
+let selectedPartnerHandle = null;
+let contextTargetHandle = null; // Sidebar Chat
+let contextMsgId = null; // Inside Chat Message
+let searchFilterText = "";
+let socket = null;
+let typingTimeout = null;
+let privacySettings = JSON.parse(localStorage.getItem('zh_dm_privacy') || '{"hideTyping": false, "hideReceipts": false}');
+
+function savePrivacy() {
+  localStorage.setItem('zh_dm_privacy', JSON.stringify(privacySettings));
+}
+
+function loadAllThreads() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(DM_STORAGE_KEY));
+    if (saved && typeof saved === "object" && Object.keys(saved).length > 0) return saved;
+  } catch {}
+  return {};
+}
+
+let threadsDB = loadAllThreads();
+function saveThreads() { localStorage.setItem(DM_STORAGE_KEY, JSON.stringify(threadsDB)); }
+
+function formatTimeOnly(ts) {
+  const d = new Date(ts);
+  let h = d.getHours();
+  let m = d.getMinutes();
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  h = h % 12; h = h ? h : 12; 
+  m = m < 10 ? '0'+m : m;
+  return `${h}:${m} ${ampm}`;
+}
+function formatFullDate(ts) {
+  const d = new Date(ts);
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+function getPartnerGender(handle, partnerProfile) {
+  const clean = String(handle || "").trim().toUpperCase();
+  const threadGender = threadsDB[clean]?.gender;
+  if (threadGender === "female" || threadGender === "male") return threadGender;
+  if (partnerProfile && (partnerProfile.gender === "female" || partnerProfile.gender === "male")) {
+    return partnerProfile.gender;
+  }
+  const femaleHandles = ["SHADOW_QUEEN", "VALKYRIE_99", "LUNA_99"];
+  const femaleAvatars = ["char10.jpg", "char11.jpg", "char12.jpg"];
+  if (femaleHandles.includes(clean) || (partnerProfile && femaleAvatars.includes(partnerProfile.avatar))) return "female";
+  return "male";
+}
+
+/* ---------------------------------------------------------
+   🔥 REUSABLE LONG PRESS LOGIC (For Mobile)
+--------------------------------------------------------- */
+function addLongPressListener(element, callback) {
+  let pressTimer;
+  const start = (e) => {
+    if (e.type === 'mousedown' && e.button !== 0) return;
+    pressTimer = setTimeout(() => { callback(e); }, 500);
+  };
+  const cancel = () => { clearTimeout(pressTimer); };
+  
+  element.addEventListener('mousedown', start);
+  element.addEventListener('touchstart', start, {passive: true});
+  element.addEventListener('mouseup', cancel);
+  element.addEventListener('mouseleave', cancel);
+  element.addEventListener('touchend', cancel);
+  element.addEventListener('touchmove', cancel, {passive: true});
+  element.addEventListener('contextmenu', (e) => { e.preventDefault(); callback(e); });
+}
+
+/* ---------------------------------------------------------
+   2. RENDER SIDEBAR THREAD LIST
+--------------------------------------------------------- */
+function renderSidebarThreads() {
+  const listEl = $("dmThreadList");
+  if (!listEl) return;
+
+  const allEntries = Object.values(threadsDB);
+  const primaryThreads = allEntries.filter(t => t.folder === "primary");
+  const requestThreads = allEntries.filter(t => t.folder === "requests");
+
+  if ($("primaryCountBadge")) $("primaryCountBadge").textContent = primaryThreads.length;
+  if ($("requestsCountBadge")) $("requestsCountBadge").textContent = requestThreads.length;
+
+  let visibleThreads = activeFolder === "primary" ? primaryThreads : requestThreads;
+  
+  if (searchFilterText.trim()) {
+    const q = searchFilterText.trim().toLowerCase();
+    visibleThreads = visibleThreads.filter(t => {
+      const pInfo = window.ZHStats.getPublicProfileByHandle(t.handle);
+      return t.handle.toLowerCase().includes(q) || pInfo.name.toLowerCase().includes(q);
+    });
+  }
+
+  visibleThreads.sort((a, b) => (b.messages[b.messages.length - 1]?.time || 0) - (a.messages[a.messages.length - 1]?.time || 0));
+
+  if (visibleThreads.length === 0) {
+    listEl.innerHTML = `<div style="text-align:center;padding:32px 16px;color:#a0aab2;font-size:14px;">No chats found.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = visibleThreads.map(thread => {
+    const p = window.ZHStats.getPublicProfileByHandle(thread.handle);
+    const lastMsg = thread.messages[thread.messages.length - 1] || { text: "No messages", time: Date.now() };
+    const isSelected = selectedPartnerHandle === thread.handle;
+    const hasUnread = thread.unreadCount > 0;
+    const isMuted = window.ZHMute?.isMessageMuted(thread.handle) || window.ZHMute?.isCallMuted(thread.handle);
+    const muteIcon = isMuted ? `<span style="font-size:11px; margin-left:4px;" title="Muted">🔕</span>` : "";
+    const blockedClass = thread.blocked ? "is-blocked" : ""; // 🔥 Grayscale Class
+    
+    return `
+      <div class="thread-item ${isSelected ? "active-thread" : ""} ${hasUnread ? "unread-thread" : ""} ${blockedClass}" data-thread-handle="${escapeHTML(thread.handle)}">
+        <div class="thread-avatar-box"><img src="${AVATAR_FOLDER}${p.avatar}" alt="${escapeHTML(p.name)}"></div>
+        <div class="thread-info">
+          <div class="thread-top-line">
+            <strong>${escapeHTML(p.name)} ${muteIcon}</strong>
+            <span class="thread-time">${formatTimeOnly(lastMsg.time)}</span>
+          </div>
+          <div class="thread-preview-line">
+            <p>${lastMsg.fromMe ? "You: " : ""}${escapeHTML(lastMsg.text)}</p>
+            ${hasUnread ? `<span class="unread-badge">${thread.unreadCount}</span>` : ""}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  // 🔥 SIDEBAR CONTEXT MENU / LONG PRESS
+  listEl.querySelectorAll("[data-thread-handle]").forEach(item => {
+    item.addEventListener("click", () => {
+      window.ZHSound?.play("click");
+      openConversationThread(item.dataset.threadHandle);
+    });
+
+    addLongPressListener(item, (e) => {
+      window.ZHSound?.play("lock");
+      contextTargetHandle = item.dataset.threadHandle;
+      const menu = $("rightClickMenu");
+      if(menu) {
+         menu.classList.remove("hidden");
+         let x = e.pageX || e.changedTouches?.[0]?.pageX || window.innerWidth / 2;
+         let y = e.pageY || e.changedTouches?.[0]?.pageY || window.innerHeight / 2;
+         if (x + 180 > window.innerWidth) x = window.innerWidth - 190;
+         if (y + 200 > window.innerHeight) y = window.innerHeight - 210;
+         menu.style.left = `${x}px`;
+         menu.style.top = `${y}px`;
+         const isBlocked = threadsDB[contextTargetHandle]?.blocked;
+         if($("rcBlockToggleBtn")) $("rcBlockToggleBtn").innerHTML = isBlocked ? "✅ Unblock User" : "🚫 Block User";
+      }
+    });
+  });
+}
+
+// SAFE GLOBAL CLICK LISTENER (Closes all menus)
+document.addEventListener("click", (e) => {
+  if ($("rightClickMenu") && !e.target.closest("#rightClickMenu")) $("rightClickMenu").classList.add("hidden");
+  if ($("msgContextMenu") && !e.target.closest("#msgContextMenu")) $("msgContextMenu").classList.add("hidden");
+  if ($("privacyDropdown") && !e.target.closest("#headerPrivacyMenuBtn")) $("privacyDropdown").classList.remove("show");
+  if ($("chatHeaderDropdown") && !e.target.closest(".header-menu-wrap")) $("chatHeaderDropdown").classList.remove("show");
+});
+
+/* ---------------------------------------------------------
+   3. OPEN CONVERSATION THREAD 
+--------------------------------------------------------- */
+function openConversationThread(handle) {
+  if (!handle) return;
+  const cleanHandle = handle.trim().toUpperCase();
+  const partnerProfile = window.ZHStats.getPublicProfileByHandle(cleanHandle);
+
+  if (!threadsDB[cleanHandle]) {
+    threadsDB[cleanHandle] = {
+      handle: cleanHandle,
+      gender: getPartnerGender(cleanHandle, partnerProfile),
+      folder: "primary",
+      accepted: true,
+      unreadCount: 0,
+      messages: [],
+      blocked: false
+    };
+    saveThreads();
+  }
+
+  selectedPartnerHandle = cleanHandle;
+  const thread = threadsDB[cleanHandle];
+
+  $("dmEmptyState")?.classList.add("hidden");
+  $("dmActiveConversation")?.classList.remove("hidden");
+  document.querySelector(".dm-page-shell")?.classList.add("mobile-chat-open");
+
+  if (thread.accepted && thread.folder === "primary") {
+    thread.unreadCount = 0;
+    if (!privacySettings.hideReceipts) {
+      thread.messages.forEach(m => { if (!m.fromMe) m.seen = true; });
+      socket?.emit("mark_dm_seen", { fromHandle: window.ZHStats.getLocalPlayerStats().handle, toHandle: cleanHandle });
+    }
+    saveThreads();
+  }
+
+  if ($("partnerAvatarImg")) $("partnerAvatarImg").src = AVATAR_FOLDER + partnerProfile.avatar;
+  
+  const isMuted = window.ZHMute?.isMessageMuted(cleanHandle) || window.ZHMute?.isCallMuted(cleanHandle);
+  const muteStr = isMuted ? `<span style="font-size:12px; margin-left:6px;" title="Muted">🔕</span>` : "";
+  if ($("partnerDisplayName")) $("partnerDisplayName").innerHTML = `${partnerProfile.name} ${muteStr}`;
+
+  const isUnacceptedRequest = (thread.folder === "requests" && !thread.accepted);
+  const isBlocked = !!thread.blocked;
+  
+  $("dmRequestGateBanner")?.classList.toggle("hidden", !isUnacceptedRequest || isBlocked);
+  $("dmComposerForm")?.classList.toggle("hidden", isUnacceptedRequest || isBlocked);
+  $("dmBlockedBanner")?.classList.toggle("hidden", !isBlocked);
+  
+  const blockText = isBlocked ? "✅ Unblock User" : "🚫 Block User";
+  if ($("menuBlockToggleBtn")) $("menuBlockToggleBtn").innerHTML = blockText;
+  if ($("toggleTypingStatusBtn")) $("toggleTypingStatusBtn").innerHTML = privacySettings.hideTyping ? "👁️ Show Typing Status" : "👁️ Hide Typing Status";
+  if ($("toggleReadReceiptsBtn")) $("toggleReadReceiptsBtn").innerHTML = privacySettings.hideReceipts ? "✓✓ Turn On Read Receipts" : "✓✓ Turn Off Read Receipts";
+
+  renderMessagesStream(thread);
+  renderSidebarThreads();
+}
+
+function renderMessagesStream(thread, highlightId = null) {
+  const stream = $("dmMessagesStream");
+  if (!stream) return;
+
+  if (!thread.messages || thread.messages.length === 0) {
+    stream.innerHTML = `<div style="margin:auto;background:rgba(0,0,0,0.25);padding:6px 16px;border-radius:16px;color:#fff;font-size:13px;backdrop-filter:blur(8px);">No messages here yet...</div>`;
+    return;
+  }
+
+  stream.innerHTML = thread.messages.map(m => {
+    let displayText = escapeHTML(m.text);
+    const seenHTML = (m.fromMe && m.seen) ? `<span class="msg-seen-label">Seen</span>` : "";
+    const isHigh = highlightId === m.id ? "box-shadow: 0 0 0 3px #f5c85b;" : "";
+    
+    return `
+      <div class="msg-row ${m.fromMe ? "outgoing" : "incoming"}" id="${m.id}" data-msg-id="${m.id}" style="${isHigh}">
+        <div class="msg-bubble">
+          <span class="msg-text-content">${displayText}</span>
+          <div class="msg-meta">
+            ${formatTimeOnly(m.time)}
+            ${seenHTML}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+  
+  if (highlightId) {
+    const el = document.getElementById(highlightId);
+    if(el) {
+       el.scrollIntoView({behavior: 'smooth', block: 'center'});
+       setTimeout(() => el.style.boxShadow = '', 2500);
+    }
+  } else {
+    stream.scrollTop = stream.scrollHeight;
+  }
+
+  // 🔥 MESSAGE LONG PRESS / RIGHT CLICK (For Unsend & Delete)
+  stream.querySelectorAll('.msg-row.outgoing').forEach(msgBox => {
+    addLongPressListener(msgBox, (e) => {
+      window.ZHSound?.play("click");
+      contextMsgId = msgBox.dataset.msgId;
+      const menu = $("msgContextMenu");
+      if(menu) {
+         menu.classList.remove("hidden");
+         let x = e.pageX || e.changedTouches?.[0]?.pageX || window.innerWidth / 2;
+         let y = e.pageY || e.changedTouches?.[0]?.pageY || window.innerHeight / 2;
+         if (x + 200 > window.innerWidth) x = window.innerWidth - 210;
+         if (y + 160 > window.innerHeight) y = window.innerHeight - 170;
+         menu.style.left = `${x}px`;
+         menu.style.top = `${y}px`;
+         
+         // 24 Hour Unsend Logic Check
+         const msgData = thread.messages.find(m => m.id === contextMsgId);
+         const isUnder24Hours = msgData && (Date.now() - msgData.time) < (24 * 60 * 60 * 1000);
+         if($("mcUnsendBtn")) {
+             $("mcUnsendBtn").style.display = isUnder24Hours ? "block" : "none";
+         }
+         if($("mcEditBtn")) {
+             $("mcEditBtn").style.display = isUnder24Hours ? "block" : "none";
+         }
+      }
+    });
+  });
+}
+
+/* ---------------------------------------------------------
+   🔥 NEW: MESSAGE CONTEXT MENU ACTIONS (Unsend, Edit, Delete)
+--------------------------------------------------------- */
+$("mcEditBtn")?.addEventListener("click", () => {
+  $("msgContextMenu").classList.add("hidden");
+  const thread = threadsDB[selectedPartnerHandle];
+  const msgIndex = thread.messages.findIndex(m => m.id === contextMsgId);
+  if(msgIndex > -1) {
+    const msg = thread.messages[msgIndex];
+    const newText = prompt("Edit your message:", msg.text);
+    if (newText !== null && newText.trim() !== "") {
+      thread.messages[msgIndex].text = newText.trim();
+      saveThreads();
+      renderMessagesStream(thread);
+      showToast("Message Edited");
+    }
+  }
+});
+
+$("mcUnsendBtn")?.addEventListener("click", () => {
+  $("msgContextMenu").classList.add("hidden");
+  const thread = threadsDB[selectedPartnerHandle];
+  const msgIndex = thread.messages.findIndex(m => m.id === contextMsgId);
+  if(msgIndex > -1) {
+    thread.messages.splice(msgIndex, 1);
+    saveThreads();
+    renderMessagesStream(thread);
+    showToast("Message Unsent");
+  }
+});
+
+$("mcDeleteBtn")?.addEventListener("click", () => {
+  $("msgContextMenu").classList.add("hidden");
+  $("confirmDeleteModal")?.classList.remove("hidden");
+});
+
+$("cancelDeleteBtn")?.addEventListener("click", () => {
+  $("confirmDeleteModal")?.classList.add("hidden");
+});
+$("closeConfirmBackdrop")?.addEventListener("click", () => {
+  $("confirmDeleteModal")?.classList.add("hidden");
+});
+
+$("confirmDeleteBtn")?.addEventListener("click", () => {
+  $("confirmDeleteModal").classList.add("hidden");
+  const thread = threadsDB[selectedPartnerHandle];
+  const msgIndex = thread.messages.findIndex(m => m.id === contextMsgId);
+  if(msgIndex > -1) {
+    thread.messages.splice(msgIndex, 1);
+    saveThreads();
+    renderMessagesStream(thread);
+    showToast("Deleted for you.");
+  }
+});
+
+/* ---------------------------------------------------------
+   4. COMPOSER: TYPING LOGIC
+--------------------------------------------------------- */
+const dmInput = $("dmMessageInput");
+const micIcon = $("micIconSvg");
+const sendIcon = $("sendIconSvg");
+
+if (dmInput) {
+  dmInput.addEventListener("input", () => {
+    if (dmInput.value.trim().length > 0) {
+      if (micIcon) micIcon.classList.add("hidden");
+      if (sendIcon) sendIcon.classList.remove("hidden");
+      
+      if (socket && socket.connected && selectedPartnerHandle && !privacySettings.hideTyping) {
+         socket.emit("dm_typing", {
+           toSessionId: selectedPartnerHandle,
+           fromName: window.ZHStats.getLocalPlayerStats().handle
+         });
+      }
+    } else {
+      if (micIcon) micIcon.classList.remove("hidden");
+      if (sendIcon) sendIcon.classList.add("hidden");
+    }
+  });
+}
+
+$("dmActionBtn")?.addEventListener("click", (e) => {
+  e.preventDefault();
+  if (!dmInput.value.trim() || !selectedPartnerHandle) {
+    showToast("🎤 Voice Notes feature coming soon!");
+    return;
+  }
+  
+  window.ZHSound?.play("click");
+  const text = dmInput.value.trim();
+  dmInput.value = "";
+  if (micIcon) micIcon.classList.remove("hidden");
+  if (sendIcon) sendIcon.classList.add("hidden");
+  
+  const thread = threadsDB[selectedPartnerHandle];
+  thread.messages.push({ id: `msg_${Date.now()}`, fromMe: true, text, time: Date.now(), seen: false });
+  saveThreads();
+  renderMessagesStream(thread);
+  renderSidebarThreads();
+
+  if (socket && socket.connected) {
+    socket.emit("send_private_dm", {
+      fromSessionId: localStorage.getItem("zh_player_session_id"),
+      fromName: window.ZHStats.getLocalPlayerStats().handle,
+      toSessionId: selectedPartnerHandle,
+      text
+    });
+  }
+});
+
+/* ---------------------------------------------------------
+   5. MENU ACTIONS (SAFE BINDS & INSTANT REFRESH)
+--------------------------------------------------------- */
+$("openPartnerProfileBtn")?.addEventListener("click", () => {
+  if (selectedPartnerHandle) window.location.href = `../profile/profile.html?user=${encodeURIComponent(selectedPartnerHandle)}`;
+});
+
+$("headerPrivacyMenuBtn")?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  $("privacyDropdown")?.classList.toggle("show");
+});
+
+$("toggleTypingStatusBtn")?.addEventListener("click", (e) => {
+   e.stopPropagation();
+   privacySettings.hideTyping = !privacySettings.hideTyping;
+   savePrivacy();
+   $("toggleTypingStatusBtn").innerHTML = privacySettings.hideTyping ? "👁️ Show Typing Status" : "👁️ Hide Typing Status";
+   $("privacyDropdown")?.classList.remove("show");
+});
+
+$("toggleReadReceiptsBtn")?.addEventListener("click", (e) => {
+   e.stopPropagation();
+   privacySettings.hideReceipts = !privacySettings.hideReceipts;
+   savePrivacy();
+   $("toggleReadReceiptsBtn").innerHTML = privacySettings.hideReceipts ? "✓✓ Turn On Read Receipts" : "✓✓ Turn Off Read Receipts";
+   $("privacyDropdown")?.classList.remove("show");
+});
+
+const openMuteOptions = () => {
+  const target = contextTargetHandle || selectedPartnerHandle;
+  if (target && window.ZHMute) {
+    if ($("muteMessagesToggle")) $("muteMessagesToggle").checked = window.ZHMute.isMessageMuted(target);
+    if ($("muteCallsToggle")) $("muteCallsToggle").checked = window.ZHMute.isCallMuted(target);
+  }
+  $("muteSettingsModal")?.classList.remove("hidden");
+  $("rightClickMenu")?.classList.add("hidden");
+  $("chatHeaderDropdown")?.classList.remove("show");
+};
+
+// 🔥 FIX: Permanent Delete Chat Logic (Removes from Sidebar entirely)
+const deleteChatPermanently = () => {
+  const target = contextTargetHandle || selectedPartnerHandle;
+  if (target && threadsDB[target]) {
+    delete threadsDB[target]; // Removed entirely from Database!
+    saveThreads();
+    
+    // If we deleted the active chat, reset UI
+    if (selectedPartnerHandle === target) {
+       selectedPartnerHandle = null;
+       $("dmActiveConversation")?.classList.add("hidden");
+       $("dmEmptyState")?.classList.remove("hidden");
+       document.querySelector(".dm-page-shell")?.classList.remove("mobile-chat-open");
+    }
+    renderSidebarThreads();
+    showToast("Chat permanently deleted.");
+  }
+  $("rightClickMenu")?.classList.add("hidden");
+  $("chatHeaderDropdown")?.classList.remove("show");
+};
+
+const toggleBlock = () => {
+  const target = contextTargetHandle || selectedPartnerHandle;
+  if (target && threadsDB[target]) {
+    threadsDB[target].blocked = !threadsDB[target].blocked;
+    saveThreads();
+    
+    if (selectedPartnerHandle === target) {
+      openConversationThread(target);
+    }
+    
+    showToast(threadsDB[target].blocked ? "User Blocked" : "User Unblocked");
+    renderSidebarThreads(); // 🔥 INSTANT REFRESH SIDEBAR GRAYSCALE
+  }
+  $("rightClickMenu")?.classList.add("hidden"); // 🔥 INSTANT HIDE MENU
+  $("chatHeaderDropdown")?.classList.remove("show");
+};
+
+$("openChatMenuBtn")?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  $("chatHeaderDropdown")?.classList.toggle("show");
+});
+
+$("menuViewProfileBtn")?.addEventListener("click", () => {
+   if (selectedPartnerHandle) window.location.href = `../profile/profile.html?user=${encodeURIComponent(selectedPartnerHandle)}`;
+});
+$("menuMuteToggleBtn")?.addEventListener("click", openMuteOptions);
+$("menuClearChatBtn")?.addEventListener("click", deleteChatPermanently); // Changed to Delete
+$("menuBlockToggleBtn")?.addEventListener("click", toggleBlock);
+
+$("rcViewProfileBtn")?.addEventListener("click", () => {
+   if (contextTargetHandle) window.location.href = `../profile/profile.html?user=${encodeURIComponent(contextTargetHandle)}`;
+});
+$("rcMuteOptionsBtn")?.addEventListener("click", openMuteOptions);
+$("rcClearChatBtn")?.addEventListener("click", deleteChatPermanently); // Changed to Delete
+$("rcBlockToggleBtn")?.addEventListener("click", toggleBlock);
+
+$("muteMessagesToggle")?.addEventListener("change", () => {
+  const target = contextTargetHandle || selectedPartnerHandle;
+  if (target) window.ZHMute.toggleMuteMessages(target);
+  renderSidebarThreads(); 
+  if(selectedPartnerHandle === target) openConversationThread(target); 
+});
+$("muteCallsToggle")?.addEventListener("change", () => {
+  const target = contextTargetHandle || selectedPartnerHandle;
+  if (target) window.ZHMute.toggleMuteCalls(target);
+  renderSidebarThreads();
+  if(selectedPartnerHandle === target) openConversationThread(target);
+});
+$("closeMuteBtn")?.addEventListener("click", () => $("muteSettingsModal")?.classList.add("hidden"));
+$("closeMuteBackdrop")?.addEventListener("click", () => $("muteSettingsModal")?.classList.add("hidden"));
+
+/* ---------------------------------------------------------
+   6. 🔥 ADVANCED POP-UP SEARCH (Partner Gender Theme)
+--------------------------------------------------------- */
+$("threadSearchInput")?.addEventListener("input", (e) => {
+  searchFilterText = e.target.value.trim().toLowerCase();
+  renderSidebarThreads();
+});
+
+$("openAdvancedSearchBtn")?.addEventListener("click", () => {
+  if (!selectedPartnerHandle) return;
+
+  const partnerProfile = window.ZHStats.getPublicProfileByHandle(selectedPartnerHandle);
+  const partnerGender = getPartnerGender(selectedPartnerHandle, partnerProfile);
+  const isFemale = (partnerGender === "female");
+
+  // 🎨 यहाँ से तुम पिंक और ब्लू के शेड्स अपने हिसाब से कम/ज्यादा कर सकते हो:
+  const femaleBgColor = "#fcc7cf";    // लड़की की चैट के लिए पिंक बैकग्राउंड
+  const femaleHoverColor = "#f2acb9"; // लड़की की चैट के लिए पिंक होवर
+  const maleBgColor = "#b8e2f2";      // लड़के की चैट के लिए ब्लू बैकग्राउंड
+  const maleHoverColor = "#89cff0";   // लड़के की चैट के लिए ब्लू होवर
+
+  const bgColor = isFemale ? femaleBgColor : maleBgColor;
+  const hoverColor = isFemale ? femaleHoverColor : maleHoverColor;
+
+  const modalBox = $("advancedSearchModal").querySelector(".modal-box");
+  if (modalBox) modalBox.style.setProperty("background-color", bgColor, "important");
+  if ($("advSearchHeader")) $("advSearchHeader").style.setProperty("background-color", bgColor, "important");
+  if ($("advSearchResults")) $("advSearchResults").style.setProperty("background-color", bgColor, "important");
+  document.documentElement.style.setProperty('--adv-search-hover', hoverColor);
+
+  if ($("advSearchInput")) $("advSearchInput").value = "";
+  if ($("advSearchResults")) $("advSearchResults").innerHTML = `<div style="text-align:center; padding: 40px 20px; color:#a0aab2; font-size:14px; font-weight:500;">Type a word to find older messages.</div>`;
+  $("advancedSearchModal")?.classList.remove("hidden");
+  $("advSearchInput")?.focus();
+});
+
+$("closeSearchBtn")?.addEventListener("click", () => {
+  $("advancedSearchModal")?.classList.add("hidden");
+});
+$("closeSearchBackdrop")?.addEventListener("click", () => {
+  $("advancedSearchModal")?.classList.add("hidden");
+});
+
+$("advSearchInput")?.addEventListener("input", (e) => {
+  const q = e.target.value.trim().toLowerCase();
+  const resBox = $("advSearchResults");
+  if (!resBox) return;
+  
+  if (!q) {
+     resBox.innerHTML = `<div style="text-align:center; padding: 40px 20px; color:#a0aab2; font-size:14px; font-weight:500;">Type a word to find older messages.</div>`;
+     return;
+  }
+  
+  const thread = threadsDB[selectedPartnerHandle];
+  const hits = thread.messages.filter(m => m.text.toLowerCase().includes(q));
+  
+  if (hits.length === 0) {
+     resBox.innerHTML = `<div style="text-align:center; padding: 40px 20px; color:#a0aab2; font-size:14px; font-weight:500;">No messages found for "${escapeHTML(q)}"</div>`;
+     return;
+  }
+  
+  const profileInfo = window.ZHStats.getPublicProfileByHandle(selectedPartnerHandle);
+  const myStats = window.ZHStats.getLocalPlayerStats();
+  
+  resBox.innerHTML = hits.map(m => {
+    let t = escapeHTML(m.text);
+    t = t.replace(new RegExp(q, "gi"), match => `<span class="msg-highlight">${match}</span>`);
+    
+    const senderName = m.fromMe ? myStats.name : profileInfo.name;
+    const senderAvatar = m.fromMe ? myStats.avatar : profileInfo.avatar;
+    const dateFormatted = formatFullDate(m.time); 
+
+    return `
+      <div class="adv-search-item" data-msg-id="${m.id}">
+        <img src="${AVATAR_FOLDER}${senderAvatar}" class="adv-search-avatar" alt="Avatar">
+        <div class="adv-search-content">
+          <h4 class="adv-search-name">${escapeHTML(senderName)}</h4>
+          <div class="adv-search-text-row">
+            <span style="color:#000; font-weight:500;">${t}</span> • <span>${dateFormatted}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).reverse().join("");
+  
+  resBox.querySelectorAll(".adv-search-item").forEach(item => {
+    item.addEventListener("click", () => {
+       $("advancedSearchModal").classList.add("hidden");
+       renderMessagesStream(thread, item.dataset.msgId);
+    });
+  });
+});
+
+/* ---------------------------------------------------------
+   7. FOLDER TABS
+--------------------------------------------------------- */
+document.querySelectorAll(".folder-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    window.ZHSound?.play("click");
+    document.querySelectorAll(".folder-tab").forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    activeFolder = tab.dataset.folder || "primary";
+    renderSidebarThreads();
+  });
+});
+
+/* ---------------------------------------------------------
+   8. NAVIGATION & NEW CHAT
+--------------------------------------------------------- */
+$("mobileBackThreadsBtn")?.addEventListener("click", () => { 
+  document.querySelector(".dm-page-shell")?.classList.remove("mobile-chat-open"); 
+});
+
+$("backHubBtn")?.addEventListener("click", (e) => { 
+  e.preventDefault();
+  window.ZHSound?.play("click");
+  if (window.history && window.history.length > 1) {
+    window.history.back();
+  } else {
+    window.location.href = "../index.html"; 
+  }
+});
+
+function renderNewChatList(query = "") {
+  const list = $("quickDirectoryList");
+  if (!list) return;
+  
+  let roster = window.ZH_CONFIG.TOP_HUNTERS_ROSTER || [];
+  if (query) {
+     roster = roster.filter(r => r.handle.toLowerCase().includes(query) || r.name.toLowerCase().includes(query));
+  }
+  
+  if(roster.length === 0) {
+     list.innerHTML = `<div style="text-align:center;padding:20px;color:#999;font-size:12px;">No operatives found.</div>`;
+     return;
+  }
+
+  list.innerHTML = roster.map(r => {
+    const p = window.ZHStats.getPublicProfileByHandle(r.handle);
+    return `<div style="display:flex;align-items:center;gap:12px;padding:10px;background:#f9f9f9;border-radius:10px;cursor:pointer;" onclick="startNewChat('${p.handle}')"><img src="${AVATAR_FOLDER}${p.avatar}" style="width:40px;height:40px;border-radius:50%;object-fit:cover;"><strong style="font-size:13px;flex:1;color:#000;">${p.name}</strong><span style="color:#b38618;font-size:11px;font-weight:bold;">CHAT</span></div>`;
+  }).join("");
+}
+
+$("newMessageModalBtn")?.addEventListener("click", () => {
+  window.ZHSound?.play("click");
+  if($("customTargetHandleInput")) $("customTargetHandleInput").value = "";
+  renderNewChatList();
+  $("newDmModal")?.classList.remove("hidden");
+});
+
+$("customTargetHandleInput")?.addEventListener("input", (e) => {
+  const q = e.target.value.trim().toLowerCase();
+  renderNewChatList(q);
+});
+
+$("closeNewDmBtn")?.addEventListener("click", () => $("newDmModal")?.classList.add("hidden"));
+$("closeNewDmBackdrop")?.addEventListener("click", () => $("newDmModal")?.classList.add("hidden"));
+
+window.startNewChat = (handle) => {
+  window.ZHSound?.play("lock");
+  $("newDmModal")?.classList.add("hidden");
+  openConversationThread(handle);
+};
+
+$("startAudioCallBtn")?.addEventListener("click", () => {
+  if (!selectedPartnerHandle) return;
+  window.ZHSound?.play("click");
+  const p = window.ZHStats.getPublicProfileByHandle(selectedPartnerHandle);
+  if ($("callTargetName")) $("callTargetName").textContent = p.name.toUpperCase();
+  if ($("callAvatarImg")) $("callAvatarImg").src = AVATAR_FOLDER + p.avatar;
+  $("activeCallOverlay")?.classList.remove("hidden");
+});
+$("endCallBtn")?.addEventListener("click", () => {
+  $("activeCallOverlay")?.classList.add("hidden");
+});
+
+function initDmSocket() {
+  if (typeof io === "undefined") return;
+  socket = io(window.location.origin, { transports: ["websocket", "polling"] });
+  const myId = localStorage.getItem("zh_player_session_id");
+  const myHandle = window.ZHStats.getLocalPlayerStats().handle;
+  socket.emit("join_dm_lobby", { sessionId: myId, handle: myHandle });
+
+  socket.on("receive_private_dm", (data) => {
+    const senderHandle = (data.fromName || "SURVIVOR").toUpperCase();
+    if (senderHandle === myHandle) return;
+
+    if (!threadsDB[senderHandle]) {
+      threadsDB[senderHandle] = { handle: senderHandle, unreadCount: 0, messages: [], blocked: false };
+    }
+
+    const thread = threadsDB[senderHandle];
+    thread.messages.push({ id: `live_${Date.now()}`, fromMe: false, text: data.text, time: Date.now(), seen: (selectedPartnerHandle === senderHandle && !privacySettings.hideReceipts) });
+
+    if (selectedPartnerHandle !== senderHandle) {
+      thread.unreadCount = (thread.unreadCount || 0) + 1;
+    } else if(!privacySettings.hideReceipts) {
+       socket.emit("mark_dm_seen", { fromHandle: myHandle, toHandle: senderHandle });
+    }
+    saveThreads();
+
+    if (selectedPartnerHandle === senderHandle) {
+       if ($("typingIndicator")) $("typingIndicator").classList.add("hidden");
+       renderMessagesStream(thread);
+    }
+    renderSidebarThreads();
+  });
+  
+  socket.on("dm_typing", (data) => {
+    if (data.fromName === selectedPartnerHandle) {
+      if ($("typingIndicator")) $("typingIndicator").classList.remove("hidden");
+      clearTimeout(typingTimeout);
+      typingTimeout = setTimeout(() => {
+        if ($("typingIndicator")) $("typingIndicator").classList.add("hidden");
+      }, 3000);
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initDmSocket();
+  const params = new URLSearchParams(window.location.search);
+  const directTarget = params.get("to");
+
+  if (directTarget) {
+    openConversationThread(directTarget);
+  } else {
+    $("dmActiveConversation")?.classList.add("hidden");
+    $("dmEmptyState")?.classList.remove("hidden");
+    renderSidebarThreads();
+  }
+});
+```[cite: 21, 24]

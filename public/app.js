@@ -1,13 +1,13 @@
 /* =========================================================
    ZOMBIE HUNT — HOME HUB & @USERNAME SEARCH CONTROLLER (app.js)
-   Includes:
-   1. Global Player Search by @username or Display Name
-   2. Instant Follow/Unfollow, Open Public Profile & 1-Click Room Invite
-   3. Strict 7-Day Daily Streak Reset (Miss 1 Day = Reset to Day 1)
-   4. 5-Chapter Cinematic Interactive Walkthrough Guide
-   5. Rewarded Ad (+500 Bounty Tokens with Live 5-Min Cooldown UI)
-   Location: public/app.js
 ========================================================= */
+
+// 🔥 STRICT FIRST-TIME ONBOARDING REDIRECT
+// गेम खुलते ही सबसे पहले यह चेक होगा कि प्रोफाइल सेटअप हुई है या नहीं
+if (!localStorage.getItem("zh_profile_setup_done")) {
+  // अगर नहीं हुई, तो प्लेयर को बिना होम पेज दिखाए सीधा प्रोफाइल पेज पर फेंक दो
+  window.location.replace("profile/profile.html");
+}
 
 const $ = id => document.getElementById(id);
 
@@ -493,6 +493,7 @@ document.querySelectorAll(".ch-pill").forEach(pill => {
   });
 });
 
+// INITIAL RENDER
 updateModeSelectionUI();
 paintProfileAndWallet();
 updateAdButtonUI();

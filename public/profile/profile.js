@@ -1,9 +1,5 @@
 /* =========================================================
-   ZOMBIE HUNT — FULL-PAGE INSTAGRAM PROFILE CONTROLLER v8.0
-   Includes:
-   - Separate @username (Search Handle) & Display Name
-   - 1-Click "⚔️ INVITE TO ROOM" on Public Profiles
-   - Claimable Achievements (+Tokens, +CP & +% HX Boost!)
+   ZOMBIE HUNT — FULL-PAGE INSTAGRAM PROFILE CONTROLLER v9.0
    Location: public/profile/profile.js
 ========================================================= */
 
@@ -22,7 +18,7 @@ function showToast(msg) {
 const urlParams = new URLSearchParams(window.location.search);
 let viewedUserQuery = urlParams.get("user") || null;
 
-let savedLocalProfile = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{"username":"survivor_01","name":"Survivor","avatar":"char1.jpg"}');
+let savedLocalProfile = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{"username":"","name":"","avatar":"char1.jpg"}');
 let tempEditAvatar = savedLocalProfile.avatar || "char1.jpg";
 let activeProfileData = null;
 
@@ -43,11 +39,29 @@ function renderFullProfilePage() {
   if ($("headerTokenCount") && window.ZHWallet) {
     $("headerTokenCount").textContent = window.ZHWallet.getTokens().toLocaleString();
   }
+  
+  if ($("topWalletBtn")) {
+    $("topWalletBtn").classList.toggle("hidden", !isOwn);
+  }
+
   if ($("topHandleTitle")) {
     $("topHandleTitle").textContent = `@${p.handle.toLowerCase()}`;
   }
-  if ($("topVerifiedSlot")) {
-    $("topVerifiedSlot").innerHTML = p.isVIP ? window.ZHIcons.renderVerifiedTickHTML("zh-inline-vip-tick") : "";
+  
+  if ($("backBtnText")) {
+    $("backBtnText").textContent = "BACK";
+  }
+
+  if ($("topVerifiedSlot")) $("topVerifiedSlot").innerHTML = "";
+  if ($("avatarPinnedTickSlot")) $("avatarPinnedTickSlot").innerHTML = "";
+  if ($("nameInlineTickSlot")) $("nameInlineTickSlot").innerHTML = "";
+  if ($("profileDisplayName")) {
+    $("profileDisplayName").style.color = ""; 
+    $("profileDisplayName").className = ""; 
+  }
+  if ($("instaAvatarCircle")) {
+    $("instaAvatarCircle").style.borderColor = ""; 
+    $("instaAvatarCircle").className = "insta-avatar-outer"; 
   }
 
   const avatarSrc = isOwn
@@ -55,29 +69,18 @@ function renderFullProfilePage() {
     : AVATAR_FOLDER + p.avatar;
 
   if ($("profileMainAvatar")) $("profileMainAvatar").src = avatarSrc;
-  if ($("avatarPinnedTickSlot")) {
-    $("avatarPinnedTickSlot").innerHTML = p.isVIP
-      ? window.ZHIcons.renderVerifiedTickHTML("zh-avatar-tick-pin")
-      : "";
-  }
-
-  // Separate Display Name & @username
+  
   if ($("profileDisplayName")) $("profileDisplayName").textContent = p.name.toUpperCase();
-  if ($("profileSubUsernameTag")) $("profileSubUsernameTag").textContent = `@${p.handle.toLowerCase()}`;
-  if ($("nameInlineTickSlot")) {
-    $("nameInlineTickSlot").innerHTML = p.isVIP ? window.ZHIcons.renderVerifiedTickHTML("zh-inline-vip-tick") : "";
-  }
-
+  
   const eq = window.ZHWallet?.getEquipped() || {};
   if ($("profileCallsignBadge")) {
-    $("profileCallsignBadge").textContent = p.isVIP
-      ? "MYTHIC COMMANDER"
-      : (isOwn && eq["KILL BANNER"] === "banner_stalker")
+    $("profileCallsignBadge").textContent = (isOwn && eq["KILL BANNER"] === "banner_stalker")
       ? "⚡ NIGHT STALKER"
       : p.rankTitle;
   }
 
-  $("ownerActionsGroup")?.classList.toggle("hidden", !isOwn);
+  $("ownerActionsGroupDesktop")?.classList.toggle("hidden", !isOwn);
+  $("ownerActionsGroupMobile")?.classList.toggle("hidden", !isOwn);
   $("visitorActionsGroup")?.classList.toggle("hidden", isOwn);
 
   if (!isOwn) {
@@ -96,17 +99,9 @@ function renderFullProfilePage() {
     $("bigFollowingCount").textContent = Number(fCount).toLocaleString();
   }
 
-  const achBonuses = isOwn ? window.ZHStats.getAchievementBonuses() : { bonusCP: 0, bonusHxPercent: 0 };
-
   if ($("profileBioParagraph")) $("profileBioParagraph").textContent = p.bio;
-  if ($("subStatCP")) {
-    $("subStatCP").innerHTML = `${p.cp.toLocaleString()} ${achBonuses.bonusCP > 0 ? `<small style="color:#2e7d5b;">(+${achBonuses.bonusCP} ACH)</small>` : ""}`;
-  }
-  if ($("subStatHX")) {
-    $("subStatHX").innerHTML = `${p.hx.toFixed(2)} ${achBonuses.bonusHxPercent > 0 ? `<small style="color:#2e7d5b;">(+${achBonuses.bonusHxPercent}%)</small>` : ""}`;
-  }
+  
   if ($("subStatMatches")) $("subStatMatches").textContent = p.matches;
-  if ($("subStatWinLoss")) $("subStatWinLoss").textContent = `(${p.duelWins}W / ${p.losses}L)`;
   if ($("subStatKills")) $("subStatKills").textContent = p.kills;
   if ($("subStatCures")) $("subStatCures").textContent = p.cures;
   if ($("subStatTokens")) $("subStatTokens").textContent = `${Number(p.tokens || 5000).toLocaleString()} TOKENS`;
@@ -115,7 +110,6 @@ function renderFullProfilePage() {
   if ($("cardBigHX")) $("cardBigHX").textContent = `${p.hx.toFixed(2)} HX`;
 
   renderAchievementsShowcase(p);
-  if (isOwn) window.ZHWallet?.applyEquippedCosmetics();
 }
 
 function renderAchievementsShowcase(p) {
@@ -194,7 +188,6 @@ function openTop10LeaderboardModal() {
     container.innerHTML = top10.map(player => {
       const isMe = player.isMe;
       const isFollowed = window.ZHStats.isFollowing(player.handle);
-      const tickHtml = player.isVIP ? window.ZHIcons.renderVerifiedTickHTML("zh-inline-vip-tick") : "";
       const avSrc = isMe
         ? (window.ZHAuth ? window.ZHAuth.resolvePlayerAvatarSrc(AVATAR_FOLDER, player.avatar) : AVATAR_FOLDER + player.avatar)
         : AVATAR_FOLDER + player.avatar;
@@ -207,7 +200,7 @@ function openTop10LeaderboardModal() {
               <img src="${avSrc}" alt="${player.name}">
             </div>
             <div class="person-meta">
-              <strong>${player.name.toUpperCase()} ${isMe ? "(YOU)" : ""} ${tickHtml}</strong>
+              <strong>${player.name.toUpperCase()} ${isMe ? "(YOU)" : ""}</strong>
               <small>@${player.handle.toLowerCase()} • CP: <b>${player.cp.toLocaleString()}</b> • HX: <b style="color:#d63d2a;">${player.hx.toFixed(2)}</b></small>
             </div>
           </div>
@@ -253,7 +246,6 @@ function openNetworkModal(mode = "following") {
   } else {
     container.innerHTML = displayList.map(person => {
       const isFollowed = window.ZHStats.isFollowing(person.handle);
-      const tickHtml = person.isVIP ? window.ZHIcons.renderVerifiedTickHTML("zh-inline-vip-tick") : "";
       return `
         <div class="person-row">
           <div class="person-left" data-open-handle="${person.handle}">
@@ -261,7 +253,7 @@ function openNetworkModal(mode = "following") {
               <img src="${AVATAR_FOLDER}${person.avatar}" alt="${person.name}">
             </div>
             <div class="person-meta">
-              <strong>${person.name.toUpperCase()} ${tickHtml}</strong>
+              <strong>${person.name.toUpperCase()}</strong>
               <small>@${person.handle.toLowerCase()} • RANK #${person.globalRankNumber} • ${person.hx.toFixed(2)} HX</small>
             </div>
           </div>
@@ -285,6 +277,7 @@ function bindPersonRowEvents(container) {
       const targetHandle = row.dataset.openHandle;
       $("rankLeaderboardModal")?.classList.add("hidden");
       $("networkListModal")?.classList.add("hidden");
+      
       viewedUserQuery = targetHandle;
       window.history.pushState({}, "", `profile.html?user=${encodeURIComponent(targetHandle)}`);
       renderFullProfilePage();
@@ -335,30 +328,48 @@ $("visitorInviteRoomBtn")?.addEventListener("click", () => {
   }, 700);
 });
 
-$("returnMyProfileBtn")?.addEventListener("click", () => {
-  window.ZHSound?.play("click");
-  viewedUserQuery = null;
-  window.history.pushState({}, "", "profile.html");
-  renderFullProfilePage();
-});
-
-function openEditModal() {
+// 🔥 OPEN EDIT MODAL LOGIC (AUTO-OPEN FOR FIRST TIME USERS)
+function openEditModal(isFirstTime = false) {
   window.ZHSound?.play("click");
   const me = window.ZHStats.getLocalPlayerStats();
-  const gender = window.ZHAuth?.getGender() || "male";
-  const isGoogle = window.ZHAuth?.isGoogleLoggedIn();
+  
+  // Generating a suggested username based on random numbers
+  const randomSuffix = Math.floor(100 + Math.random() * 900);
+  const suggestedUsername = `user_${randomSuffix}`;
 
-  if ($("usernameInput")) $("usernameInput").value = me.handle.toLowerCase();
-  if ($("nameInput")) $("nameInput").value = me.name;
+  if ($("usernameInput")) {
+     $("usernameInput").value = (me.handle === "SURVIVOR_01" || isFirstTime) ? suggestedUsername : me.handle.toLowerCase();
+  }
+  if ($("nameInput")) {
+     $("nameInput").value = (me.name === "Survivor" || isFirstTime) ? "New Operative" : me.name;
+  }
   if ($("bioInput")) $("bioInput").value = me.bio;
-  $("btnMale")?.classList.toggle("selected", gender === "male");
-  $("btnFemale")?.classList.toggle("selected", gender === "female");
 
-  if ($("googleLinkText")) {
-    const gUser = window.ZHAuth?.getGoogleUser();
-    $("googleLinkText").textContent = isGoogle
-      ? `LINKED: ${gUser?.email || "GOOGLE ACCOUNT"} (17 AVATARS UNLOCKED)`
-      : "SIGN IN WITH GOOGLE (UNLOCK 17 AVATARS)";
+  // 🔥 IMPORTANT: Always start with NO gender selected on first setup!
+  $("btnMale")?.classList.remove("selected");
+  $("btnFemale")?.classList.remove("selected");
+  
+  // If editing an existing profile, pre-select the saved gender
+  if (!isFirstTime) {
+      const savedGender = localStorage.getItem("zh_user_gender");
+      tempEditGender = savedGender; // 🔥 FIX: पॉप-अप खुलते ही असली डेटा को टेम्परेरी में डाल दिया
+      if (savedGender === "male") $("btnMale")?.classList.add("selected");
+      if (savedGender === "female") $("btnFemale")?.classList.add("selected");
+  } else {
+      tempEditGender = null; // फर्स्ट टाइम यूज़र के लिए खाली
+  }
+
+  // Lock UI if First Time
+  if (isFirstTime) {
+    if ($("editProfileMainHeading")) $("editProfileMainHeading").textContent = "CREATE YOUR OPERATIVE PROFILE";
+    if ($("saveProfileBtn")) $("saveProfileBtn").textContent = "ENTER GAME";
+    if ($("closeEditModalBtn")) $("closeEditModalBtn").style.display = "none";
+    if ($("closeEditModalBackdrop")) $("closeEditModalBackdrop").style.pointerEvents = "none";
+  } else {
+    if ($("editProfileMainHeading")) $("editProfileMainHeading").textContent = "EDIT PROFILE & @USERNAME";
+    if ($("saveProfileBtn")) $("saveProfileBtn").textContent = "SAVE PROFILE";
+    if ($("closeEditModalBtn")) $("closeEditModalBtn").style.display = "";
+    if ($("closeEditModalBackdrop")) $("closeEditModalBackdrop").style.pointerEvents = "auto";
   }
 
   renderEditAvatarsGrid();
@@ -390,36 +401,57 @@ function renderEditAvatarsGrid() {
   }
 }
 
-$("openEditDrawerBtn")?.addEventListener("click", openEditModal);
+$("openEditDrawerBtnDesktop")?.addEventListener("click", () => openEditModal(false));
+$("openEditDrawerBtnMobile")?.addEventListener("click", () => openEditModal(false));
+
 $("closeEditModalBtn")?.addEventListener("click", () => $("editProfileModal")?.classList.add("hidden"));
 $("closeEditModalBackdrop")?.addEventListener("click", () => $("editProfileModal")?.classList.add("hidden"));
 
+// 🔥 FIX: टेम्परेरी जेंडर मेमोरी
+let tempEditGender = localStorage.getItem("zh_user_gender") || null;
+
 $("btnMale")?.addEventListener("click", () => {
   window.ZHSound?.play("click");
-  window.ZHAuth?.setGender("male");
+  tempEditGender = "male"; // 🔥 सिर्फ टेम्परेरी मेमोरी में डाला
   $("btnMale")?.classList.add("selected");
   $("btnFemale")?.classList.remove("selected");
-  renderFullProfilePage();
 });
 
 $("btnFemale")?.addEventListener("click", () => {
   window.ZHSound?.play("click");
-  window.ZHAuth?.setGender("female");
+  tempEditGender = "female"; // 🔥 सिर्फ टेम्परेरी मेमोरी में डाला
   $("btnFemale")?.classList.add("selected");
   $("btnMale")?.classList.remove("selected");
-  renderFullProfilePage();
 });
 
-$("googleLinkBtn")?.addEventListener("click", () => {
-  window.ZHSound?.play("click");
-  if (window.ZHAuth?.isGoogleLoggedIn()) return showToast("GOOGLE ACCOUNT ALREADY LINKED");
-  window.ZHAuth?.signInWithGoogle($("nameInput")?.value.trim() || savedLocalProfile.name);
-});
-
+// 🔥 SAVE PROFILE LOGIC (COMPULSORY GENDER CHECK)
 $("saveProfileBtn")?.addEventListener("click", () => {
+  // Checking if gender is selected (टेम्परेरी मेमोरी से)
+  if (!tempEditGender) {
+     window.ZHSound?.play("error");
+     if(navigator.vibrate) navigator.vibrate([100, 50, 100]); // Vibrate
+     
+     const switchBox = $("genderSwitchContainer");
+     if(switchBox) {
+         switchBox.style.backgroundColor = "rgba(220, 38, 38, 0.15)";
+         switchBox.style.border = "2px solid #ef4444";
+         setTimeout(() => {
+            switchBox.style.backgroundColor = "";
+            switchBox.style.border = "";
+         }, 600);
+     }
+     
+     showToast("PLEASE SELECT YOUR GENDER FIRST!");
+     return;
+  }
+
   window.ZHSound?.play("lock");
-  const rawUser = ($("usernameInput")?.value.trim() || "survivor_01").replace(/^@+/, "").replace(/[^a-zA-Z0-9_]/g, "_").toUpperCase();
-  const newName = $("nameInput")?.value.trim() || "Survivor";
+  
+  // 🔥 FIX: SAVE बटन दबने पर ही असली डेटाबेस/सिस्टम में जेंडर सेव होगा
+  localStorage.setItem("zh_user_gender", tempEditGender);
+  
+  const rawUser = ($("usernameInput")?.value.trim() || "user_01").replace(/^@+/, "").replace(/[^a-zA-Z0-9_]/g, "_").toUpperCase();
+  const newName = $("nameInput")?.value.trim() || "New Operative";
   const newBio = $("bioInput")?.value.trim() || "Tactical Survivor • Read the cards, outbluff the room.";
 
   savedLocalProfile = { username: rawUser, name: newName, avatar: tempEditAvatar };
@@ -427,10 +459,20 @@ $("saveProfileBtn")?.addEventListener("click", () => {
   localStorage.setItem("zh_player_username", rawUser);
   localStorage.setItem("zh_player_bio", newBio);
 
+  const isFirstTime = !localStorage.getItem("zh_profile_setup_done");
+  localStorage.setItem("zh_profile_setup_done", "true");
+
   $("editProfileModal")?.classList.add("hidden");
-  renderFullProfilePage();
-  showToast(`PROFILE SAVED! (@${rawUser.toLowerCase()})`);
+  
+  // 🔥 Redirect to Home if it's their very first setup
+  if (isFirstTime && !viewedUserQuery) {
+     window.location.href = "../index.html"; 
+  } else {
+     renderFullProfilePage();
+     showToast(`PROFILE SAVED! (@${rawUser.toLowerCase()})`);
+  }
 });
+
 
 document.querySelectorAll(".sec-tab").forEach(tab => {
   tab.addEventListener("click", () => {
@@ -443,14 +485,26 @@ document.querySelectorAll(".sec-tab").forEach(tab => {
   });
 });
 
-$("backHubBtn")?.addEventListener("click", () => {
+$("backHubBtn")?.addEventListener("click", (e) => {
+  e.preventDefault();
   window.ZHSound?.play("click");
-  window.location.href = "../index.html";
+  
+  if (window.history && window.history.length > 1) {
+    window.history.back();
+  } else {
+    window.location.href = "../index.html";
+  }
 });
 
 $("openInboxPageBtn")?.addEventListener("click", () => {
   window.ZHSound?.play("click");
   window.location.href = "../messages/messages.html";
+});
+
+window.addEventListener("popstate", () => {
+  const params = new URLSearchParams(window.location.search);
+  viewedUserQuery = params.get("user") || null;
+  renderFullProfilePage();
 });
 
 window.addEventListener("zh_profile_changed", () => {
@@ -459,4 +513,12 @@ window.addEventListener("zh_profile_changed", () => {
   renderFullProfilePage();
 });
 
-renderFullProfilePage();
+// 🔥 FIRST TIME USER CHECK ON LOAD
+document.addEventListener("DOMContentLoaded", () => {
+  if (!localStorage.getItem("zh_profile_setup_done") && !viewedUserQuery) {
+     // If setup not done, immediately open the modal and prevent closing it
+     setTimeout(() => openEditModal(true), 300);
+  } else {
+     renderFullProfilePage();
+  }
+});

@@ -166,26 +166,52 @@ function initTeamRoomSocket() {
   });
 }
 
+// 🔥 TOGGLE VOICE DROPDOWN MENU 🔥
+
+$("voiceMenuBtn")?.addEventListener("click", (e) => {
+  e.stopPropagation(); // क्लिक को बाहर जाने से रोकेगा
+  if (window.ZHSound) window.ZHSound.play("click");
+  $("voiceDropdown")?.classList.toggle("hidden");
+});
+
+// स्क्रीन पर कहीं भी क्लिक करने से ड्रॉपडाउन बंद हो जाएगा
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("#voiceDropdown") && !e.target.closest("#voiceMenuBtn")) {
+    $("voiceDropdown")?.classList.add("hidden");
+  }
+});
+
+// 🔥 MIC TOGGLE LOGIC 🔥
 $("squadMicBtn")?.addEventListener("click", async () => {
   if (!window.ZHVoice) return;
   const active = await window.ZHVoice.toggleMic();
   const btn = $("squadMicBtn");
   if (btn) {
-    btn.textContent = active ? "🎙️ SQUAD MIC LIVE" : "🎙️ SQUAD MIC OFF";
-    btn.style.background = active ? "#2e7d5b" : "#fff";
-    btn.style.color = active ? "#fff" : "";
+    btn.textContent = active ? "🎙️ MIC LIVE" : "🎙️ MIC OFF";
+    // अगर माइक चालू है तो 'active' क्लास लगाओ (हरा हो जाएगा), नहीं तो हटा दो (येलो रहेगा)
+    if (active) {
+      btn.classList.add("active");
+    } else {
+      btn.classList.remove("active");
+    }
   }
 });
 
+// 🔥 SPEAKER/AUDIO TOGGLE LOGIC 🔥
 $("squadSpeakerBtn")?.addEventListener("click", () => {
   if (!window.ZHVoice) return;
   const unmuted = window.ZHVoice.toggleSpeaker();
   const btn = $("squadSpeakerBtn");
   if (btn) {
-    btn.textContent = unmuted ? "🔊 AUDIO ON" : "🔇 MUTED";
+    btn.textContent = unmuted ? "🔊 AUDIO ON" : "🔇 AUDIO OFF";
+    // अगर ऑडियो चालू है तो 'active' क्लास लगाओ, नहीं तो हटा दो
+    if (unmuted) {
+      btn.classList.add("active");
+    } else {
+      btn.classList.remove("active");
+    }
   }
 });
-
 $("openEnemySectorsBtn")?.addEventListener("click", () => $("enemySectorsModal")?.classList.remove("hidden"));
 $("closeEnemySectorsBtn")?.addEventListener("click", () => $("enemySectorsModal")?.classList.add("hidden"));
 $("closeEnemySectorsBackdrop")?.addEventListener("click", () => $("enemySectorsModal")?.classList.add("hidden"));
@@ -253,11 +279,26 @@ function leaveGameToLobby() {
   localStorage.removeItem("zh_online_room_state");
   localStorage.removeItem("zh_spectator_mode");
   localStorage.removeItem("zh_player_is_alive");
-  window.location.href = "../../../index.html";
+  window.location.href = "../../lobby.html"; 
 }
 
-$("leaveGameBtn")?.addEventListener("click", leaveGameToLobby);
-$("leaveBottomBtn")?.addEventListener("click", leaveGameToLobby);
+// 🔥 LEAVE MATCH CONFIRMATION LOGIC 🔥
+$("promptLeaveBtn")?.addEventListener("click", () => {
+  if (window.ZHSound) window.ZHSound.play("click");
+  $("leaveConfirmModal")?.classList.remove("hidden");
+});
+
+$("closeLeaveBackdrop")?.addEventListener("click", () => {
+  $("leaveConfirmModal")?.classList.add("hidden");
+});
+
+$("cancelLeaveBtn")?.addEventListener("click", () => {
+  if (window.ZHSound) window.ZHSound.play("click");
+  $("leaveConfirmModal")?.classList.add("hidden");
+});
+
+// जब यूजर पक्का "YES, LEAVE" दबायेगा, तब फंक्शन चलेगा
+$("confirmLeaveBtn")?.addEventListener("click", leaveGameToLobby);
 
 function updateActionControls() {
   const btn = $("actionBtn");

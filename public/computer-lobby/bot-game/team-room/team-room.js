@@ -147,9 +147,22 @@ function leaveGameToLobby() {
   window.location.href = "../../lobby.html";
 }
 
-$("leaveGameBtn")?.addEventListener("click", leaveGameToLobby);
-$("leaveBottomBtn")?.addEventListener("click", leaveGameToLobby);
+// 🔥 LEAVE MATCH CONFIRMATION LOGIC 🔥
+$("leaveBottomBtn")?.addEventListener("click", () => {
+  if (window.ZHSound) window.ZHSound.play("click");
+  $("leaveConfirmModal")?.classList.remove("hidden");
+});
 
+$("closeLeaveBackdrop")?.addEventListener("click", () => {
+  $("leaveConfirmModal")?.classList.add("hidden");
+});
+
+$("cancelLeaveBtn")?.addEventListener("click", () => {
+  if (window.ZHSound) window.ZHSound.play("click");
+  $("leaveConfirmModal")?.classList.add("hidden");
+});
+
+$("confirmLeaveBtn")?.addEventListener("click", leaveGameToLobby);
 $("toggleIntelDrawerBtn")?.addEventListener("click", () => $("intelDrawerModal")?.classList.remove("hidden"));
 $("closeIntelDrawerBtn")?.addEventListener("click", () => $("intelDrawerModal")?.classList.add("hidden"));
 $("closeIntelDrawerBackdrop")?.addEventListener("click", () => $("intelDrawerModal")?.classList.add("hidden"));

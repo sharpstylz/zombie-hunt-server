@@ -49,13 +49,6 @@
     </div>
 
     <div style="display:flex;align-items:center;gap:10px;">
-      <div class="stat-pill" style="padding:5px 12px;border-radius:20px;background:#192620;color:#fff3cd;display:flex;align-items:center;gap:6px;">
-        <svg viewBox="0 0 24 24" style="width:15px;height:15px;flex-shrink:0;">
-          <circle cx="12" cy="12" r="9" fill="#f5c85b" stroke="#b38618" stroke-width="2"/>
-          <path d="M9 9h6l-6 6h6" stroke="#18201c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        </svg>
-        <strong id="topWalletTokens" style="font-size:13px;">5,000</strong>
-      </div>
 
       <div class="player-mini" id="openProfileEditBtn" title="Click to Edit Identity & Avatar" style="cursor:pointer;">
         <div class="mini-avatar" id="miniAvatar">
@@ -106,7 +99,7 @@
     </section>
 
     <!-- ARENA SIZE SWITCHER & CUSTOM ROOM LINK BAR -->
-    <section class="mode-banner" style="flex-wrap:wrap;justify-content:space-between;gap:10px;">
+    <section class="mode-banner" style="justify-content:space-between; gap:8px; align-items:center;">
       <div style="display:flex;align-items:center;gap:10px;">
         <div class="mode-icon">⚔</div>
         <div class="mode-info">
@@ -115,11 +108,9 @@
         </div>
       </div>
 
-      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-        <button type="button" class="rename-team-btn mode-switch-pill" data-mode="4P" style="padding:6px 10px;font-size:10px;">4P DUEL</button>
-        <button type="button" class="rename-team-btn mode-switch-pill" data-mode="8P" style="padding:6px 10px;font-size:10px;">8P CLASH</button>
-        <button type="button" class="rename-team-btn mode-switch-pill" data-mode="16P" style="padding:6px 10px;font-size:10px;">16P ARENA</button>
-        <button type="button" class="rename-team-btn" id="copyInviteLinkBtn" style="padding:6px 12px;font-size:10px;background:#2e7d5b;color:#fff;border-color:#2e7d5b;">SHARE ROOM LINK</button>
+       <div class="stat-pill" style="padding:8px 24px;border-radius:24px;background:#192620;color:#fff3cd;display:flex;align-items:center;gap:6px;margin-right: 40px;">
+        <img src="../icons/bounty-token.png" alt="Tokens" style="width:21px; height:21px; object-fit:contain; flex-shrink:0;">
+        <strong id="topWalletTokens" style="font-size:16px;">5,000</strong>
       </div>
     </section>
 
@@ -201,35 +192,46 @@
     </div>
   </main>
 
-  <!-- MODAL 1: PROFILE EDIT MODAL -->
+  <!-- 🔥 MODAL 1: EDIT PROFILE (Same as Profile Page) -->
   <div class="modal hidden" id="profileEditModal">
     <div class="modal-backdrop" id="closeProfileBackdrop"></div>
-    <section class="modal-box rename-box">
-      <button class="modal-close" id="closeProfileModalBtn" type="button">×</button>
-      <span class="modal-eyebrow">IDENTITY CONFIG</span>
-      <h2>EDIT PROFILE</h2>
+    <section class="modal-box" style="width: min(560px, 100%); background: #f4ead5; border: 2px solid rgba(24, 34, 29, 0.2); border-radius: 26px; padding: 26px; text-align: center; box-shadow: 0 32px 80px rgba(0,0,0,0.45);">
+      <button class="modal-close" id="closeProfileModalBtn" type="button" style="position: absolute; top: 14px; right: 16px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(0,0,0,0.08); font-size: 20px; cursor: pointer;">×</button>
+      <span style="font-size: 9px; font-weight: 900; letter-spacing: 1.8px; color: #2e7d5b;">OPERATIVE CUSTOMIZATION</span>
+      <h2 style="font-family: 'Bebas Neue', sans-serif; font-size: 36px; letter-spacing: 1px; margin: 4px 0 12px;">EDIT PROFILE & @USERNAME</h2>
 
-      <!-- GENDER SELECTOR -->
-      <div style="display:flex;gap:8px;margin:8px 0 12px;">
-        <button type="button" id="lobbyGenderMaleBtn" style="flex:1;padding:8px;border-radius:10px;border:2px solid #2563eb;background:#dbeafe;color:#1e40af;font-family:'Oswald',sans-serif;font-weight:700;cursor:pointer;">MALE (BLUE)</button>
-        <button type="button" id="lobbyGenderFemaleBtn" style="flex:1;padding:8px;border-radius:10px;border:2px solid rgba(0,0,0,0.12);background:#faf3df;color:#9d174d;font-family:'Oswald',sans-serif;font-weight:700;cursor:pointer;">FEMALE (PINK)</button>
+      <div style="display:flex; gap:10px; margin: 12px 0;">
+        <button type="button" id="btnMale" style="flex: 1; padding: 10px; border-radius: 12px; border: 2px solid rgba(24, 34, 29, 0.12); background: #faf3df; font-family: 'Oswald', sans-serif; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; color:#18221d;">
+          <span style="width: 10px; height: 10px; border-radius: 50%; background: #3b82f6; box-shadow: 0 0 8px #3b82f6;"></span> MALE (BLUE CHAT)
+        </button>
+        <button type="button" id="btnFemale" style="flex: 1; padding: 10px; border-radius: 12px; border: 2px solid rgba(24, 34, 29, 0.12); background: #faf3df; font-family: 'Oswald', sans-serif; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; color:#18221d;">
+          <span style="width: 10px; height: 10px; border-radius: 50%; background: #f472b6; box-shadow: 0 0 8px #f472b6;"></span> FEMALE (PINK CHAT)
+        </button>
       </div>
 
-      <form id="profileEditForm">
-        <label style="display:block;font-size:9.5px;font-weight:800;margin-bottom:5px;color:var(--muted);">OPERATIVE HANDLE</label>
-        <input type="text" id="editProfileNameInput" maxlength="16" placeholder="Enter name..." autocomplete="off" required style="margin-bottom:10px;">
-
-        <button type="button" id="lobbyGoogleLoginBtn" style="width:100%;padding:10px;border-radius:10px;border:1.5px solid #d1d5db;background:#fff;font-family:'Oswald',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer;margin-bottom:12px;">
-          SIGN IN WITH GOOGLE (UNLOCK 17 AVATARS)
-        </button>
-
-        <label style="display:block;font-size:9.5px;font-weight:800;margin-bottom:6px;color:var(--muted);">17 CHARACTER AVATARS</label>
-        <div class="avatar-select-grid" id="avatarSelectGrid" style="display:grid;grid-template-columns:repeat(6, 1fr);gap:8px;margin-bottom:18px;"></div>
-
-        <div class="modal-btn-row">
-          <button type="submit" class="btn-confirm">SAVE CHANGES</button>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+        <div style="text-align: left;">
+          <label style="display: block; font-size: 9px; font-weight: 900; letter-spacing: 1px; color: #5a635c; margin-bottom: 4px;">UNIQUE @USERNAME</label>
+          <input type="text" id="usernameInput" maxlength="18" placeholder="e.g. user_01" style="width: 100%; padding: 11px 13px; border-radius: 12px; border: 1.5px solid #c6bba4; background: #fff9ed; font-size: 13px; font-weight: 700;">
         </div>
-      </form>
+        <div style="text-align: left;">
+          <label style="display: block; font-size: 9px; font-weight: 900; letter-spacing: 1px; color: #5a635c; margin-bottom: 4px;">DISPLAY NAME</label>
+          <input type="text" id="nameInput" maxlength="18" placeholder="e.g. Survivor" style="width: 100%; padding: 11px 13px; border-radius: 12px; border: 1.5px solid #c6bba4; background: #fff9ed; font-size: 13px; font-weight: 700;">
+        </div>
+      </div>
+
+      <div style="text-align: left; margin-bottom:12px;">
+        <label style="display: block; font-size: 9px; font-weight: 900; letter-spacing: 1px; color: #5a635c; margin-bottom: 4px;">PUBLIC BIO</label>
+        <input type="text" id="bioInput" maxlength="95" placeholder="Your tactical bio..." style="width: 100%; padding: 11px 13px; border-radius: 12px; border: 1.5px solid #c6bba4; background: #fff9ed; font-size: 13px; font-weight: 700;">
+      </div>
+      
+      <div style="display: flex; justify-content: space-between; font-size: 10px; font-weight: 900; margin-bottom: 8px;">
+        <span>SELECT CHARACTER AVATAR</span>
+      </div>
+
+      <div id="avatarsGrid" style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 16px;"></div>
+
+      <button type="button" id="saveProfileBtn" style="width: 100%; padding: 14px; border: 0; border-radius: 14px; background: linear-gradient(135deg, #22332b, #121d18); color: #f5c85b; font-family: 'Oswald', sans-serif; font-size: 14px; font-weight: 800; letter-spacing: 1.5px; cursor: pointer;">SAVE PROFILE</button>
     </section>
   </div>
 
